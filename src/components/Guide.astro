@@ -1,0 +1,32 @@
+---
+import Icon from '@santi020k/lumen-astro/components/Icon'
+import type { Locale } from '../lib/catalog'
+import { copy } from '../lib/copy'
+
+interface Props {
+  lang: Locale
+}
+const t = copy[Astro.props.lang]
+---
+
+<h2 id="guide-title">{t.installTitle}</h2>
+<h3>{t.packsTitle}</h3>
+<ol>
+  <li>
+    {t.stepOne}
+    <div class="stores">
+      <a href="https://apps.apple.com/app/sticker-maker-studio/id1443326857">
+        iPhone · Sticker Maker Studio <Icon name="arrow-up-right" />
+      </a>
+      <a href="https://play.google.com/store/apps/details?id=com.marsvard.stickermakerforwhatsapp">
+        Android · Sticker Maker <Icon name="arrow-up-right" />
+      </a>
+    </div>
+  </li>
+  <li>{t.stepTwo}</li>
+  <li>{t.stepThree}</li>
+  <li>{t.stepFour}</li>
+</ol>
+<p class="tip">{t.guideNote}</p>
+<h3>{t.oneTitle}</h3>
+<p>{t.oneText}</p>

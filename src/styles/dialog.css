@@ -1,0 +1,188 @@
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog.ui-dialog {
+  border-radius: 26px;
+  padding: 24px;
+  border: 0;
+  max-height: calc(100dvh - 24px);
+}
+dialog.ui-dialog::backdrop {
+  background: #19142380;
+  backdrop-filter: blur(4px);
+}
+#guide {
+  max-width: 620px;
+  margin: 56px auto 0;
+  line-height: 1.58;
+}
+#install #guide {
+  margin: 0;
+}
+#install form {
+  float: right;
+}
+#guide h2 {
+  padding-top: 6px;
+  font-size: 1.9rem;
+  max-width: 90%;
+}
+#guide h3 {
+  font-size: 1.3rem;
+  margin: 22px 0 8px;
+}
+#guide ol {
+  padding-left: 22px;
+  margin: 12px 0;
+}
+#guide li {
+  padding-left: 5px;
+  margin: 9px 0;
+}
+#guide li::marker {
+  font-weight: 800;
+}
+.stores {
+  display: grid;
+  gap: 5px;
+  margin: 10px 0;
+}
+.stores a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+}
+.tip {
+  padding: 14px 16px;
+  background: #dcf7ee;
+  border-radius: 12px;
+  font-weight: 530;
+  font-size: 0.95rem;
+}
+.ui-button--icon {
+  border-radius: 50%;
+}
+#preview {
+  width: min(470px, 100vw - 24px);
+  padding: 0 20px 22px;
+}
+#position {
+  font-weight: 700;
+  margin-right: auto;
+}
+.modal-bar {
+  padding: 8px 0;
+  gap: 6px;
+}
+.modal-bar .ui-icon,
+.actions :where(#copy) .ui-icon,
+.chat .ui-icon {
+  --ui-icon-size: 20px;
+}
+:where(#night[aria-pressed="false"]) .ui-icon:last-child,
+:where(#night[aria-pressed="true"]) .ui-icon:first-child {
+  display: none;
+}
+.chat {
+  background-color: #f1ece2;
+  background-image: radial-gradient(#33291b1c 1px, transparent 1px);
+  background-size: 14px 14px;
+  border-radius: 18px;
+  padding: 18px 12px 14px;
+}
+.chat.dark {
+  background-color: #172724;
+  background-image: radial-gradient(#e0f9f719 1px, transparent 1px);
+}
+#question {
+  border-radius: 3px 16px 16px;
+  background: white;
+  box-shadow: 0 1px 2px #0001;
+  width: fit-content;
+  max-width: 85%;
+  padding: 10px 14px;
+  margin-left: 6px;
+  font-weight: 520;
+  font-size: 0.95rem;
+}
+.dark #question {
+  background: #324942;
+  color: white;
+}
+.reply {
+  margin-top: 10px;
+  gap: 8px;
+}
+.reply .ui-button {
+  background: #fff;
+  color: hsl(var(--ink));
+  box-shadow: 0 1px 3px #0001;
+  flex-shrink: 0;
+}
+#picture {
+  width: min(235px, 58vw, 32dvh);
+}
+#picture img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 0 #25160f25);
+}
+.time {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin: 5px 14% 0 auto;
+  width: max-content;
+  font-size: 0.7rem;
+  color: white;
+  background: #13131196;
+  border-radius: 20px;
+  padding: 2px 9px;
+}
+.time .ui-icon {
+  --ui-icon-size: 14px;
+  color: #78e3ff;
+}
+.caption-line {
+  margin: 18px 0;
+  gap: 10px;
+}
+#source {
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: hsl(var(--ink-muted));
+}
+#caption {
+  font-size: 1.58rem;
+  margin-top: 4px;
+}
+#like {
+  position: static;
+  flex-shrink: 0;
+  border: var(--border);
+  width: 46px;
+  height: 46px;
+}
+#like .ui-icon {
+  --ui-icon-size: 23px;
+}
+#preview .actions {
+  gap: 10px;
+}
+#save {
+  flex: 1;
+}
+#copy {
+  width: 48px;
+  height: 48px;
+  border: var(--border);
+  box-shadow: none;
+}
+#feedback:not(:empty) {
+  display: block;
+  margin-top: 12px;
+  text-align: center;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}

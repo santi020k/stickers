@@ -1,0 +1,13 @@
+---
+import { Page } from '@/components/layout'
+import { type Pack, packs } from '../../../lib/catalog'
+
+export function getStaticPaths() {
+  return packs.map(pack => ({ params: { pack: pack.id }, props: { pack } }))
+}
+interface Props {
+  pack: Pack
+}
+---
+
+<Page lang="en" pack={Astro.props.pack} />

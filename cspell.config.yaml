@@ -1,0 +1,58 @@
+version: "0.2"
+language: en,es
+import:
+  - "@cspell/dict-es-es/cspell-ext.json"
+useGitignore: true
+ignorePaths:
+  - node_modules
+  - dist
+  - pnpm-lock.yaml
+words:
+  - santi
+  - commitlint
+  - commitprompt
+  - esbuild
+  - fflate
+  - fontsource
+  - formdata
+  - pnpm
+  - pawl
+  - cloudflare
+  - wastickers
+  - woff
+  - webp
+  - mobile
+  - minimatch
+  - smol
+  - postcss
+  - topbar
+  - pageerror
+  - haspopup
+  - tsconfigs
+  - fede
+  - diablito
+  - guardás
+  - póker
+  - convocá
+  - poné
+  - quórum
+  - contá
+  - sabés
+  - hagámosle
+  - crispetas
+  - probá
+  - quitá
+  - tenés
+  - tocá
+  - querés
+  - instalá
+  - buscá
+  - seleccioná
+  - confirmá
+  - pedile
+  - podés
+  - explorá
+  - descargá
+overrides:
+  - filename: [cspell.config.yaml, src/data/packs.json, src/lib/catalog.ts, tests/gallery.spec.ts]
+    words: [bendicion, conta, hagamosle, mocion, objecion, oposicion, pregon, sesion]

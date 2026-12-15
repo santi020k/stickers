@@ -1,0 +1,72 @@
+---
+import Button from '@santi020k/lumen-astro/components/Button'
+import ButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
+import Dialog from '@santi020k/lumen-astro/components/Dialog'
+import DialogClose from '@santi020k/lumen-astro/components/DialogClose'
+import Icon from '@santi020k/lumen-astro/components/Icon'
+import type { Locale } from '../lib/catalog'
+import { copy } from '../lib/copy'
+
+interface Props {
+  lang: Locale
+}
+const t = copy[Astro.props.lang]
+---
+
+<Dialog id="preview" aria-labelledby="caption" closedby="any">
+  <div class="modal-bar">
+    <span id="position"></span>
+    <Button id="night" size="icon" variant="ghost" aria-label={t.dark} aria-pressed="false">
+      <Icon name="moon" />
+      <Icon name="sun" />
+    </Button>
+    <form method="dialog">
+      <DialogClose type="submit" variant="ghost" size="icon" aria-label={t.close}>
+        <Icon name="x" />
+      </DialogClose>
+    </form>
+  </div>
+  <div class="chat">
+    <p id="question"></p>
+    <div class="reply">
+      <Button size="icon" variant="ghost" id="previous" aria-label={t.previous}>
+        <Icon name="chevron-left" />
+      </Button>
+      <div id="picture"></div>
+      <Button size="icon" variant="ghost" id="next" aria-label={t.next}>
+        <Icon name="chevron-right" />
+      </Button>
+    </div>
+    <span class="time" aria-hidden="true">
+      4:20 <Icon name="check-check" />
+    </span>
+  </div>
+  <div class="caption-line">
+    <div>
+      <a id="source" href="/"></a>
+      <h2 aria-live="polite" id="caption">
+        {t.preview}
+      </h2>
+    </div>
+    <Button class="heart" variant="ghost" size="icon" id="like" aria-label={t.favorite} aria-pressed="false">
+      <Icon name="heart" />
+    </Button>
+  </div>
+  <div class="actions">
+    <ButtonLink id="save" class="primary" href="/" download>
+      <Icon name="download" />
+      {t.save}
+    </ButtonLink>
+    <Button
+      id="copy"
+      variant="outline"
+      size="icon"
+      title={t.copyLink}
+      aria-label={t.copyLink}
+      data-copied={t.copied}
+    >
+      <Icon name="link" />
+    </Button>
+  </div>
+  <output id="feedback"></output>
+</Dialog>

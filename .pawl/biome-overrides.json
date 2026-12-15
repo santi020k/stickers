@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "config": "biome.json",
+  "overridesHash": "a7ad39cb8be01c3e01b1deb1ee045d65b44848a6cc58bd72fe6ac35a44297005",
+  "globals": [],
+  "generation": {
+    "version": "1.0.0",
+    "inputs": "2146c87b8162e46077aad4c4e9375b0403ebb6b404834fcf565990e8759661c8",
+    "config": "83f20c021a89286bbd5c2b88d571d46fe3b4a843b6833ab37e35f56c54d41c3d"
+  }
+}

@@ -1,0 +1,92 @@
+.topbar {
+  min-height: 92px;
+}
+.brand {
+  gap: 9px;
+  letter-spacing: -0.065em;
+  font: 800 2.2rem / 1 var(--display);
+}
+.brand img {
+  width: 1.38em;
+}
+.brand em,
+.note {
+  font: 700 1.41rem / 1 var(--marker);
+  color: hsl(var(--ink));
+  letter-spacing: -0.03em;
+  transform: rotate(-5deg);
+}
+.brand em {
+  margin-top: 0.45em;
+}
+nav {
+  gap: 30px;
+}
+nav,
+.back,
+.guide-link {
+  font-weight: 680;
+  font-size: 0.96rem;
+}
+.guide-link,
+.back,
+.saved {
+  gap: 8px;
+}
+.guide-link,
+.back {
+  min-height: 44px;
+}
+.guide-link .ui-icon,
+.saved .ui-icon,
+.back .ui-icon {
+  --ui-icon-size: 1.22rem;
+}
+.guide-link:hover,
+.back:hover,
+footer :where(a):hover,
+#source:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.saved {
+  border: var(--border);
+  border-radius: 32px;
+  padding: 10px 16px;
+  background: white;
+}
+.saved[aria-current],
+.saved:hover {
+  background: #ffebf0;
+  border-color: #ffccdc;
+}
+.saved:where([aria-current]) svg,
+.saved:where(:has(#liked-total:not(:empty))) svg {
+  fill: #ff6383;
+}
+#liked-total:empty {
+  display: none;
+}
+.languages {
+  gap: 2px;
+  border-radius: 28px;
+  padding: 4px;
+  background: #efede8;
+}
+.languages a {
+  display: grid;
+  place-items: center;
+  font-weight: 750;
+  min-width: 40px;
+  min-height: 32px;
+  border-radius: 24px;
+  font-size: 0.82rem;
+  color: hsl(var(--ink-muted));
+}
+.languages a[aria-current] {
+  background: hsl(var(--ink));
+  color: white;
+}
+.languages a:hover:not([aria-current]) {
+  background: #fff;
+}

@@ -1,0 +1,378 @@
+@media (max-width: 1130px) {
+  .wall {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .summary {
+    padding: 15px 56px 20px 17px;
+  }
+  .round {
+    width: 43px;
+    height: 43px;
+    right: 15px;
+    bottom: 21px;
+  }
+  .summary h2 {
+    font-size: clamp(1.3rem, 2.35vw, 1.8rem);
+  }
+  .summary p {
+    font-size: 0.86rem;
+    gap: 5px;
+  }
+  .packs {
+    gap: 16px;
+  }
+}
+@media (max-width: 910px) {
+  :root {
+    --pad: 24px;
+  }
+  .topbar {
+    min-height: 80px;
+  }
+  .brand {
+    font-size: 1.94rem;
+  }
+  .brand em {
+    font-size: 1.19rem;
+  }
+  nav {
+    gap: 17px;
+    font-size: 0.88rem;
+  }
+  nav .guide-link {
+    font-size: 0.88rem;
+  }
+  .filters {
+    gap: 7px;
+  }
+  .filter.ui-button {
+    --ui-button-padding: 8px 12px;
+    font-size: 0.87rem;
+  }
+  .wall {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .pack {
+    border-radius: 20px;
+  }
+  .summary {
+    padding-left: 15px;
+    padding-right: 55px;
+  }
+  .round {
+    width: 38px;
+    height: 38px;
+    bottom: 19px;
+    right: 12px;
+  }
+  .round .ui-icon {
+    --ui-icon-size: 18px;
+  }
+  .hero .art {
+    width: 40%;
+  }
+  .detail .actions {
+    gap: 10px;
+  }
+}
+@media (max-width: 800px) {
+  .summary h2 {
+    font-size: 1.16rem;
+  }
+  .summary p {
+    font-size: 0.8rem;
+  }
+  .saved {
+    padding: 10px;
+    border-radius: 30px;
+  }
+  .saved > span:nth-child(2) {
+    display: none;
+  }
+  .filters,
+  .packs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--pad));
+    padding: 6px var(--pad);
+    scroll-padding: var(--pad);
+  }
+  .filter,
+  .pack {
+    scroll-snap-align: start;
+  }
+  .filters {
+    margin-block: 10px 14px;
+  }
+}
+@media (max-width: 720px) {
+  :root {
+    --pad: 20px;
+    --ui-radius-card: 18px;
+  }
+  .featured {
+    padding-top: 26px;
+  }
+  .topbar {
+    min-height: 70px;
+  }
+  nav {
+    gap: 10px;
+  }
+  nav .guide-link span:not(.ui-icon) {
+    display: none;
+  }
+  nav .guide-link {
+    width: 35px;
+    justify-content: center;
+  }
+  nav :where(.guide-link) .ui-icon {
+    --ui-icon-size: 22px;
+  }
+  .brand {
+    gap: 6px;
+    font-size: 1.78rem;
+  }
+  .brand em {
+    font-size: 1.1rem;
+  }
+  .languages a {
+    font-size: 0.74rem;
+    min-width: 32px;
+    min-height: 29px;
+  }
+  .saved {
+    padding: 8px;
+  }
+  .packs {
+    display: flex;
+    gap: 14px;
+    margin-top: 12px;
+    scroll-snap-type: x mandatory;
+  }
+  .pack {
+    flex: none;
+    width: clamp(260px, 76vw, 330px);
+    border-radius: 23px;
+  }
+  .summary {
+    padding: 10px 61px 19px 18px;
+  }
+  .summary h2 {
+    font-size: 1.55rem;
+  }
+  .summary p {
+    font-size: 0.88rem;
+    margin-top: 4px;
+  }
+  .round {
+    height: 44px;
+    width: 44px;
+    right: 17px;
+    bottom: 20px;
+  }
+  .round .ui-icon {
+    --ui-icon-size: 20px;
+  }
+  .wall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  h1,
+  .gallery h2 {
+    font-size: 1.8rem;
+    gap: 9px;
+  }
+  .count {
+    font-size: 0.88rem;
+    padding: 6px 9px;
+  }
+  .gallery {
+    margin-top: 30px;
+  }
+  .note {
+    display: none;
+  }
+  .gallery .section-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .search {
+    width: 100%;
+  }
+  .search .ui-input {
+    height: 45px;
+  }
+  .search kbd {
+    display: none;
+  }
+  .tile .heart {
+    right: 0;
+    top: 0;
+    --ui-button-min-height: 36px;
+    width: 36px;
+    height: 36px;
+  }
+  .tile .heart .ui-icon {
+    --ui-icon-size: 17px;
+  }
+  .sticker {
+    padding: 22% 8% 8%;
+  }
+  footer .shell {
+    justify-content: center;
+  }
+  .hero {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 22px 22px;
+  }
+  .hero .art {
+    width: min(100%, 370px);
+  }
+  .hero-content {
+    order: 0;
+    max-width: none;
+    width: 100%;
+  }
+  .hero-content h1 {
+    font-size: 2.3rem;
+  }
+  .hero-content p:not(.metadata) {
+    font-size: 1rem;
+  }
+  .detail .actions {
+    margin-top: 16px;
+    justify-content: space-between;
+  }
+  .detail .guide-link {
+    font-size: 0.88rem;
+  }
+  .primary.ui-button {
+    font-size: 0.94rem;
+    padding: 10px 17px;
+  }
+  .addition {
+    gap: 6px;
+    font-size: 0.91rem;
+  }
+}
+@media (max-width: 520px) {
+  .brand {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 6px;
+    row-gap: 0;
+    font-size: 1.51rem;
+  }
+  .brand img {
+    grid-row: span 2;
+    width: 40px;
+  }
+  .brand em {
+    font-size: 1rem;
+    transform: rotate(-3deg);
+    margin-top: 0;
+  }
+  .filters {
+    margin-block: 8px 12px;
+  }
+  .wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sticker {
+    padding: 17% 10% 8%;
+  }
+  .tile .heart {
+    top: 2px;
+    right: 2px;
+    min-width: 42px;
+    min-height: 42px;
+  }
+  .tile .heart .ui-icon {
+    --ui-icon-size: 19px;
+  }
+  .gallery h2,
+  h1 {
+    font-size: 1.65rem;
+  }
+  .detail .actions {
+    gap: 4px;
+  }
+  .detail .actions .primary {
+    width: 100%;
+  }
+  .detail .actions .guide-link {
+    justify-content: center;
+    width: 100%;
+  }
+  .hero {
+    padding-bottom: 12px;
+  }
+  .actions .primary.ui-button {
+    font-size: 0.9rem;
+  }
+  #preview {
+    padding-inline: 14px;
+  }
+  .reply {
+    gap: 2px;
+  }
+}
+@media (max-width: 375px) {
+  :root {
+    --pad: 13px;
+  }
+  nav {
+    gap: 6px;
+  }
+  .brand {
+    font-size: 1.33rem;
+    column-gap: 3px;
+  }
+  .brand img {
+    width: 34px;
+  }
+  .brand em {
+    font-size: 0.92rem;
+  }
+  #liked-total {
+    display: none;
+  }
+  .languages {
+    padding: 2px;
+  }
+  .languages a {
+    min-width: 28px;
+  }
+  .summary h2 {
+    font-size: 1.35rem;
+  }
+}
+@media (min-width: 721px) and (max-width: 970px) {
+  .summary {
+    padding-right: 9px;
+  }
+  .summary h2 {
+    font-size: clamp(1.1rem, 2.4vw, 1.42rem);
+  }
+  .round {
+    width: 37px;
+    height: 37px;
+    bottom: 10px;
+    right: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art img,
+  .tile,
+  .sticker img,
+  .ui-button,
+  .round {
+    transition: none;
+  }
+}

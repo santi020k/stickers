@@ -1,0 +1,49 @@
+---
+import Image from '@santi020k/lumen-astro/components/Image'
+import { imageUrl, type Pack } from '../lib/catalog'
+
+interface Props {
+  pack: Pack
+}
+const { pack } = Astro.props
+---
+
+<div class="art" aria-hidden="true">
+  <svg
+    class="doodles"
+    viewBox="0 0 400 212"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="3.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    {pack.color === 'gold' && (
+      <>
+        <path d="m37 97 15 6m-11-23 14 12m-3-24 11 16m143-49 7-16m3 21 14-10" />
+        <path class="glint" d="M357 106q1 18 16 20-17 2-20 21 0-19-15-22 15-1 19-19Z" />
+        <path class="glint" d="M159 16q1 12 11 14-10 1-13 13-1-11-11-13 11-2 13-14Z" />
+        <path d="m24 177 9-10 5 11 10-12m301-119 4-9m11 19 8-4" />
+      </>
+    )}
+    {pack.color === 'lilac' && (
+      <>
+        <path class="glint" d="M59 32q1 17 16 20-17 1-20 19-1-17-15-20 15-1 19-19Z" />
+        <path d="m171 36-9-13m20 10-2-17m12 18 6-13M355 92l16-9m-13 19 18-1m-27 11 11 6M19 157q8-17 15-5t15-3" />
+        <path class="glint" d="M332 154q1 10 11 13-10 0-13 13-2-12-12-13 11-2 14-13Z" />
+      </>
+    )}
+    {pack.color === 'mint' && (
+      <>
+        <path d="m33 52 15 8m-6-22 13 14m1-21 5 13m271 121 14 8m-6-18 18 2m-16-13 12-4M200 43q-3-19 6-19t5 11-13-1-8-14" />
+        <path
+          class="glint"
+          d="M359 48q1 13 13 16-13 1-15 16-1-13-14-16 13-2 16-16ZM41 117q0 13 11 14-12 1-14 16-1-13-12-16 11-1 15-14Z"
+        />
+      </>
+    )}
+  </svg>
+  {pack.cover.map(id => (
+    <Image radius="none" loading="eager" width={512} height={512} src={imageUrl(id)} alt="" />
+  ))}
+</div>

@@ -1,0 +1,64 @@
+.art {
+  width: 100%;
+  position: relative;
+  aspect-ratio: 400 / 212;
+  user-select: none;
+}
+.art img {
+  position: absolute;
+  width: 45%;
+  top: 10%;
+  transform: rotate(-10deg);
+  left: 9.75%;
+  filter: drop-shadow(0 5px 0 #20191b25) drop-shadow(0 4px 5px #29182f14);
+  transition: transform 0.24s ease;
+}
+.art img + img {
+  transform: rotate(10deg);
+  left: auto;
+  right: 9.5%;
+  top: 7%;
+}
+.doodles {
+  color: var(--pencil);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+}
+.glint {
+  fill: white;
+  stroke-width: 2.75px;
+}
+.lilac .art img,
+.mint .art img {
+  width: 41.25%;
+}
+.lilac .art img:where(:first-of-type),
+.mint .art img:where(:first-of-type) {
+  left: 7.4%;
+  top: 14%;
+  transform: rotate(-6deg);
+}
+.lilac .art img + img,
+.mint .art img + img {
+  right: 7.4%;
+  top: 10%;
+  transform: rotate(6deg);
+}
+@media (hover: hover) {
+  .pack-link:hover .art img:where(:first-of-type) {
+    transform: rotate(-14deg) translate(-2%, -3%);
+  }
+  .pack-link:hover .art img + img {
+    transform: rotate(15deg) translate(3%, -2%);
+  }
+
+  :is(.lilac, .mint) .pack-link:hover .art img:where(:first-of-type) {
+    transform: rotate(-8deg) translate(-2%, -3%);
+  }
+  :is(.lilac, .mint) .pack-link:hover .art img + img {
+    transform: rotate(8deg) translate(2%, -3%);
+  }
+}

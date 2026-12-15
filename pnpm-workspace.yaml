@@ -1,0 +1,17 @@
+allowBuilds:
+  sharp: true
+overrides:
+  sharp: ^0.35.6
+  # Use patched matchers for Astro Doctor and the build tools.
+  "glob@>=9.0.0 <14.0.2": ^14.0.6
+  "minimatch@>=7.0.0 <11.0.1": ^11.0.9
+  # SVGO 4 and css-select 6 still request the vulnerable selector parser.
+  "css-what@>=7.0.0 <8.1.0": 8.1.0
+  # Keep other transitive security fixes within their existing major/minor contracts.
+  fast-uri@3: ^3.1.8
+  js-yaml@4: ^4.3.2
+  brace-expansion@5: ^5.0.12
+  smol-toml@1: ^1.9.1
+  postcss-selector-parser@7: ^7.1.7
+  # Commitprompt 1.1 bundles the 21.2 rule engine. Keep its config on that minor until both support 21.3.
+  "@santi020k/commitprompt@1.1.0>@commitlint/config-conventional": 21.2.4

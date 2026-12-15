@@ -1,0 +1,528 @@
+[
+  {
+    "id": "el-duo",
+    "name": "El Dúo",
+    "project": "El Culto",
+    "color": "gold",
+    "cover": ["cafe", "fiesta"],
+    "es": "Lito, el Diablito, arma el parche. Fede, el Devoto, te guarda puesto.",
+    "en": "Lito, el Diablito, gets everyone together. Fede, el Devoto, saves you a seat.",
+    "extra": null,
+    "topics": [],
+    "stickers": [
+      {
+        "id": "devoto",
+        "es": "El guiño de Fede",
+        "en": "Fede winks",
+        "mood": "social",
+        "keywords": "guiño wink sí yes fede devoto",
+        "prompt": {
+          "es": "¿Me guardás el secreto?",
+          "en": "Can you keep a secret?"
+        }
+      },
+      {
+        "id": "diablito",
+        "es": "La sonrisa de Lito",
+        "en": "Lito grins",
+        "mood": "social",
+        "keywords": "sonrisa diablo travieso idea lito smile devil",
+        "prompt": {
+          "es": "¿Qué estás tramando?",
+          "en": "What are you plotting?"
+        }
+      },
+      {
+        "id": "pregon",
+        "es": "Fede llama al parche",
+        "en": "Fede calls the crew",
+        "mood": "plans",
+        "keywords": "invitación salir megáfono planes invite announce",
+        "prompt": {
+          "es": "¿Quién convoca al parche?",
+          "en": "Who’s getting everyone together?"
+        }
+      },
+      {
+        "id": "fiesta",
+        "es": "Lito está de fiesta",
+        "en": "Lito celebrates",
+        "mood": "celebrate",
+        "keywords": "fiesta celebración feliz party happy dance",
+        "prompt": {
+          "es": "¡Nos dieron el viernes libre!",
+          "en": "We got Friday off!"
+        }
+      },
+      {
+        "id": "cafe",
+        "es": "Fede te guarda puesto",
+        "en": "Fede saves you a seat",
+        "mood": "plans",
+        "keywords": "café coffee descanso mañana break",
+        "prompt": {
+          "es": "¿Sí nos tomamos ese café?",
+          "en": "Still up for coffee?"
+        }
+      },
+      {
+        "id": "gaming",
+        "es": "Lito pide otra partida",
+        "en": "Lito wants one more game",
+        "mood": "plans",
+        "keywords": "gamers gaming juego videojuegos game",
+        "prompt": {
+          "es": "¿Una última y ya?",
+          "en": "One last game?"
+        }
+      },
+      {
+        "id": "tech",
+        "es": "Fede trabaja en el portátil",
+        "en": "Fede works on his laptop",
+        "mood": "meme",
+        "keywords": "tech trabajo programar código work laptop code",
+        "prompt": {
+          "es": "¿Quién arregla el bug?",
+          "en": "Who’s fixing the bug?"
+        }
+      },
+      {
+        "id": "poker",
+        "es": "Lito muestra sus cartas",
+        "en": "Lito shows his cards",
+        "mood": "plans",
+        "keywords": "póker cartas revancha poker cards",
+        "prompt": {
+          "es": "¿Hoy sí hay revancha?",
+          "en": "Rematch tonight?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "el-consejo",
+    "name": "El Consejo",
+    "project": "El Culto",
+    "color": "lilac",
+    "cover": ["invoco-al-consejo", "presente"],
+    "es": "Pedí pruebas, convocá al parche y poné el plan a votación.",
+    "en": "Call for evidence, gather the crew and put plans to a vote. Stickers are in Spanish.",
+    "extra": {
+      "file": "el-consejo-extra.wastickers",
+      "start": 20
+    },
+    "topics": [],
+    "stickers": [
+      {
+        "id": "sin-objeciones",
+        "es": "Sin objeciones",
+        "en": "No objections",
+        "mood": "yes",
+        "keywords": "aprobar acuerdo si ok agree",
+        "prompt": {
+          "es": "¿Entonces el viernes?",
+          "en": "Friday it is?"
+        }
+      },
+      {
+        "id": "dare-el-veredicto",
+        "es": "Daré el veredicto",
+        "en": "I’ll give the verdict",
+        "mood": "council",
+        "keywords": "juez juicio martillo judge gavel",
+        "prompt": {
+          "es": "¿Y entonces qué decidieron?",
+          "en": "So what’s the verdict?"
+        }
+      },
+      {
+        "id": "objecion",
+        "es": "¡Objeción!",
+        "en": "Objection!",
+        "mood": "no",
+        "keywords": "oposición desacuerdo objection angry enojo",
+        "prompt": {
+          "es": "Que pague el que llegó tarde.",
+          "en": "Last one here picks up the bill."
+        }
+      },
+      {
+        "id": "manifiesta-tu-oposicion",
+        "es": "Manifiesta tu oposición",
+        "en": "State your objection",
+        "mood": "no",
+        "keywords": "protesta oposición desacuerdo disagree",
+        "prompt": {
+          "es": "¿Y si no estoy de acuerdo?",
+          "en": "What if I disagree?"
+        }
+      },
+      {
+        "id": "el-consejo-ha-decidido",
+        "es": "El Consejo ha decidido",
+        "en": "The Council has decided",
+        "mood": "council",
+        "keywords": "decisión veredicto fallo decided",
+        "prompt": {
+          "es": "¿Ya votaron todos?",
+          "en": "Has everyone voted?"
+        }
+      },
+      {
+        "id": "me-atrapaste",
+        "es": "Me atrapaste. ¡Yo soy el Consejo!",
+        "en": "You got me. I am the Council!",
+        "mood": "meme",
+        "keywords": "atrapado confesión caught yo",
+        "prompt": {
+          "es": "Vos sos el que decide, ¿cierto?",
+          "en": "You’re the one who decides, right?"
+        }
+      },
+      {
+        "id": "mocion-denegada",
+        "es": "Moción denegada",
+        "en": "Motion denied",
+        "mood": "no",
+        "keywords": "rechazo no negado denegar rejected",
+        "prompt": {
+          "es": "¿Madrugamos el domingo?",
+          "en": "Early start on Sunday?"
+        }
+      },
+      {
+        "id": "voto-silencioso",
+        "es": "Fede brinda en silencio",
+        "en": "Fede makes a silent toast",
+        "mood": "celebrate",
+        "keywords": "brindis vino salud toast cheers wine",
+        "prompt": {
+          "es": "¡Por los que sí llegaron!",
+          "en": "Cheers to everyone who showed up!"
+        }
+      },
+      {
+        "id": "has-invocado-al-consejo",
+        "es": "Has invocado al Consejo",
+        "en": "You’ve summoned the Council",
+        "mood": "council",
+        "keywords": "invocación llamar convocar summon",
+        "prompt": {
+          "es": "Necesito un veredicto.",
+          "en": "I need a ruling."
+        }
+      },
+      {
+        "id": "mocion-aprobada",
+        "es": "Moción aprobada",
+        "en": "Motion approved",
+        "mood": "yes",
+        "keywords": "sí aceptar aprobado yes approved ok",
+        "prompt": {
+          "es": "¿Pedimos otra pizza?",
+          "en": "Another pizza?"
+        }
+      },
+      {
+        "id": "se-abre-la-sesion",
+        "es": "Se abre la sesión",
+        "en": "The session is open",
+        "mood": "council",
+        "keywords": "abrir sesión reunión start meeting",
+        "prompt": {
+          "es": "Listo, ya estamos todos.",
+          "en": "Okay, everyone’s here."
+        }
+      },
+      {
+        "id": "a-votar",
+        "es": "¡A votar!",
+        "en": "Time to vote!",
+        "mood": "council",
+        "keywords": "votar votación encuesta vote poll",
+        "prompt": {
+          "es": "¿Cine o bolos?",
+          "en": "Movies or bowling?"
+        }
+      },
+      {
+        "id": "me-abstengo",
+        "es": "Me abstengo",
+        "en": "I abstain",
+        "mood": "no",
+        "keywords": "abstener neutral no votar abstain",
+        "prompt": {
+          "es": "A vos te toca desempatar.",
+          "en": "You’re the tiebreaker."
+        }
+      },
+      {
+        "id": "que-conste-en-acta",
+        "es": "Que conste en acta",
+        "en": "Let the record show",
+        "mood": "council",
+        "keywords": "acta anotar recordar minutes notes",
+        "prompt": {
+          "es": "Yo invito la próxima.",
+          "en": "Next one’s on me."
+        }
+      },
+      {
+        "id": "no-hay-quorum",
+        "es": "No hay quórum",
+        "en": "No quorum",
+        "mood": "no",
+        "keywords": "dormir sueño reunión solo sleepy quorum",
+        "prompt": {
+          "es": "¿Solo llegamos dos?",
+          "en": "Just the two of us?"
+        }
+      },
+      {
+        "id": "se-levanta-la-sesion",
+        "es": "Se levanta la sesión",
+        "en": "Session adjourned",
+        "mood": "council",
+        "keywords": "adiós fin cierre sesión bye end",
+        "prompt": {
+          "es": "Bueno, quedó para el sábado.",
+          "en": "Okay, Saturday it is."
+        }
+      },
+      {
+        "id": "exijo-pruebas",
+        "es": "Exijo pruebas",
+        "en": "I demand proof",
+        "mood": "council",
+        "keywords": "duda pruebas evidencia chisme proof doubt",
+        "prompt": {
+          "es": "¡Esta vez sí fui puntual!",
+          "en": "I was on time for once!"
+        }
+      },
+      {
+        "id": "apoyo-la-mocion",
+        "es": "Apoyo la moción",
+        "en": "I second the motion",
+        "mood": "yes",
+        "keywords": "apoyar acuerdo sí aprobar agree ok",
+        "prompt": {
+          "es": "Propongo pedir postre.",
+          "en": "I vote for dessert."
+        }
+      },
+      {
+        "id": "quien-cae",
+        "es": "¿Quién cae?",
+        "en": "Who’s coming?",
+        "mood": "plans",
+        "keywords": "salir planes invitar parche invite",
+        "prompt": {
+          "es": "Hay concierto esta noche.",
+          "en": "There’s a show tonight."
+        }
+      },
+      {
+        "id": "de-una",
+        "es": "¡De una!",
+        "en": "Count me in!",
+        "mood": "yes",
+        "keywords": "sí listo vamos de una yes ok",
+        "prompt": {
+          "es": "¿Vamos por helado?",
+          "en": "Ice cream?"
+        }
+      },
+      {
+        "id": "invoco-al-consejo",
+        "es": "¡Invoco al Consejo!",
+        "en": "I summon the Council!",
+        "mood": "council",
+        "keywords": "invocar convocatoria invocación llamar summon",
+        "prompt": {
+          "es": "Urgente, hay que desempatar.",
+          "en": "Quick, we need a tiebreaker."
+        }
+      },
+      {
+        "id": "presente",
+        "es": "¡Presente!",
+        "en": "Here!",
+        "mood": "yes",
+        "keywords": "presente aquí yo mano here me",
+        "prompt": {
+          "es": "¿Quién sigue despierto?",
+          "en": "Who’s still up?"
+        }
+      },
+      {
+        "id": "el-consejo-delibera",
+        "es": "El Consejo delibera",
+        "en": "The Council is deliberating",
+        "mood": "council",
+        "keywords": "deliberar pensar decisión esperar thinking wait",
+        "prompt": {
+          "es": "¿Ya tienen respuesta?",
+          "en": "Got an answer yet?"
+        }
+      },
+      {
+        "id": "caso-cerrado",
+        "es": "¡Caso cerrado!",
+        "en": "Case closed!",
+        "mood": "council",
+        "keywords": "cerrar fin juicio caso end done",
+        "prompt": {
+          "es": "Listo, te debo una.",
+          "en": "Fine, I owe you one."
+        }
+      },
+      {
+        "id": "tengo-otra-idea",
+        "es": "Tengo otra idea",
+        "en": "I have another idea",
+        "mood": "plans",
+        "keywords": "idea bombillo pensar propuesta lightbulb",
+        "prompt": {
+          "es": "Se agotaron las boletas.",
+          "en": "Tickets sold out."
+        }
+      },
+      {
+        "id": "a-ver-conta",
+        "es": "A ver, contá",
+        "en": "Go on, let’s hear it",
+        "mood": "social",
+        "keywords": "contar chisme escuchar oído gossip listen",
+        "prompt": {
+          "es": "¿Sabés de qué me enteré?",
+          "en": "Guess what I just heard?"
+        }
+      },
+      {
+        "id": "y-el-plan-b",
+        "es": "¿Y el plan B?",
+        "en": "What’s plan B?",
+        "mood": "plans",
+        "keywords": "duda pregunta alternativa problema question backup",
+        "prompt": {
+          "es": "Está lloviendo en la cancha.",
+          "en": "The field is flooded."
+        }
+      },
+      {
+        "id": "hagamosle",
+        "es": "¡Hagámosle!",
+        "en": "Let’s do it!",
+        "mood": "yes",
+        "keywords": "sí hagamos vamos juntos puño yes fist bump",
+        "prompt": {
+          "es": "¿Nos vamos de viaje?",
+          "en": "Road trip?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "memes-del-parche",
+    "name": "Memes del parche",
+    "project": "El Culto",
+    "color": "mint",
+    "cover": ["todo-bien", "yo-viendo-el-chisme"],
+    "es": "Fede dice que todo bien. Lito ya sacó las crispetas.",
+    "en": "Fede says everything’s fine. Lito’s already got the popcorn. Stickers are in Spanish.",
+    "extra": null,
+    "topics": ["meme"],
+    "stickers": [
+      {
+        "id": "mucho-texto",
+        "es": "Mucho texto",
+        "en": "Too long, didn’t read",
+        "mood": "meme",
+        "keywords": "leer biblia largo aburrido carta text long",
+        "prompt": {
+          "es": "Te lo resumo en 18 audios.",
+          "en": "Let me explain in 18 voice notes."
+        }
+      },
+      {
+        "id": "es-cine",
+        "es": "Es cine",
+        "en": "Absolute cinema",
+        "mood": "meme",
+        "keywords": "película cine gafas excelente movie cinema",
+        "prompt": {
+          "es": "Y al final sí se casaron.",
+          "en": "And they got married in the end."
+        }
+      },
+      {
+        "id": "todo-bien",
+        "es": "Todo bien",
+        "en": "This is fine",
+        "mood": "meme",
+        "keywords": "fuego quemar incendio estrés fine fire",
+        "prompt": {
+          "es": "¿Cómo va la entrega de hoy?",
+          "en": "How’s that deadline going?"
+        }
+      },
+      {
+        "id": "no-lo-se-rick",
+        "es": "No lo sé, Rick",
+        "en": "I don’t know, Rick",
+        "mood": "no",
+        "keywords": "meme duda mentira sospecha doubt fake",
+        "prompt": {
+          "es": "Ya casi salgo, te lo juro.",
+          "en": "I swear I’m almost ready."
+        }
+      },
+      {
+        "id": "mi-primera-chamba",
+        "es": "Mi primera chamba",
+        "en": "My first day on the job",
+        "mood": "meme",
+        "keywords": "trabajo error programar portátil job work laptop",
+        "prompt": {
+          "es": "¿Quién borró la base de datos?",
+          "en": "Who deleted the database?"
+        }
+      },
+      {
+        "id": "se-tenia-que-decir",
+        "es": "Se tenía que decir",
+        "en": "Someone had to say it",
+        "mood": "meme",
+        "keywords": "opinión verdad micrófono truth microphone",
+        "prompt": {
+          "es": "La piña sí va en la pizza.",
+          "en": "Pineapple belongs on pizza."
+        }
+      },
+      {
+        "id": "que-bendicion",
+        "es": "Qué bendición",
+        "en": "What a blessing",
+        "mood": "celebrate",
+        "keywords": "amor corazón gracias bendición lindo love heart thanks",
+        "prompt": {
+          "es": "Te guardé la última empanada.",
+          "en": "I saved you the last empanada."
+        }
+      },
+      {
+        "id": "yo-viendo-el-chisme",
+        "es": "Yo viendo el chisme",
+        "en": "Me watching the drama unfold",
+        "mood": "meme",
+        "keywords": "chisme crispetas drama popcorn tea gossip",
+        "prompt": {
+          "es": "Se armó la pelea en el grupo.",
+          "en": "The group chat is kicking off."
+        }
+      }
+    ]
+  }
+]

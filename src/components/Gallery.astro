@@ -1,0 +1,131 @@
+---
+import Button from '@santi020k/lumen-astro/components/Button'
+import Icon from '@santi020k/lumen-astro/components/Icon'
+import Image from '@santi020k/lumen-astro/components/Image'
+import Input from '@santi020k/lumen-astro/components/Input'
+import { gallery, imageUrl, type Locale, type Pack, packs, route } from '../lib/catalog'
+import { copy } from '../lib/copy'
+
+interface Props {
+  lang: Locale
+  pack?: Pack | undefined
+}
+const { lang, pack } = Astro.props
+const t = copy[lang]
+const items = gallery(pack).map(item => {
+  const parent = packs.find(set => set.stickers.includes(item))
+  if (!parent) throw new Error(`Missing pack for ${item.id}`)
+  const mood = ['no', 'yes', 'social'].includes(item.mood) ? 'reactions' : item.mood
+  return { item, parent, topics: [mood, ...parent.topics] }
+})
+const filters = [
+  { id: 'all', icon: 'layout-grid' },
+  { id: 'reactions', icon: 'face-slightly-smiling' },
+  { id: 'meme', icon: 'face-grinning' },
+  { id: 'plans', icon: 'coffee' },
+  { id: 'celebrate', icon: 'party-popper' },
+  { id: 'council', icon: 'gavel' }
+] as const
+---
+
+<section id="gallery" class="gallery" aria-labelledby="gallery-title" tabindex="-1">
+  <div class="section-row">
+    <h2 id="gallery-title">
+      <a href="#gallery" id="exit-favorites" aria-label={t.browse} title={t.browse} hidden>
+        <Icon name="arrow-left" />
+      </a>
+      <span id="gallery-label" data-favorites={t.favorites}>
+        {pack ? 'Stickers' : t.all}
+      </span>
+      <span class="count" aria-live="polite" aria-atomic="true">
+        {items.length}
+      </span>
+    </h2>
+    <div class="search interactive">
+      <Icon name="search" />
+      <Input
+        type="search"
+        id="query"
+        placeholder={t.search}
+        aria-label={t.search}
+        autocomplete="off"
+        maxlength="100"
+      />
+      <kbd aria-hidden="true">/</kbd>
+      <Button variant="ghost" size="icon" id="clear" aria-label={t.clear} hidden>
+        <Icon name="x" />
+      </Button>
+    </div>
+  </div>
+  <div class="filters interactive" role="group" aria-label={t.filter}>
+    {filters.map(
+      ({ id, icon }, index) =>
+        (id === 'all' || items.some(s => s.topics.includes(id))) && (
+          <Button
+            class="filter"
+            data-filter={id}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+            variant="ghost"
+          >
+            <Icon name={icon} />
+            {t.moods[index]}
+          </Button>
+        )
+    )}
+  </div>
+  <div class="wall">
+    {items.map(({ item, parent, topics }, index) => (
+      <article
+        class="tile"
+        data-id={item.id}
+        data-topics={topics.join(' ')}
+        data-pack={parent.name}
+        data-text={[item.es, item.en, parent.name, parent.project, item.keywords].join(' ')}
+        data-prompt={item.prompt[lang]}
+        data-caption={item[lang]}
+        data-page={route(lang, parent)}
+      >
+        <a
+          class="sticker"
+          href={imageUrl(item.id)}
+          download={'santi020k-' + item.id + '.webp'}
+          title={item[lang]}
+        >
+          <Image
+            radius="none"
+            width={512}
+            height={512}
+            loading={index < 12 ? 'eager' : 'lazy'}
+            src={imageUrl(item.id)}
+            alt={item[lang]}
+          />
+        </a>
+        <Button
+          class="heart interactive"
+          variant="ghost"
+          size="icon"
+          aria-pressed="false"
+          aria-label={t.favorite + ' · ' + item[lang]}
+        >
+          <Icon name="heart" />
+        </Button>
+      </article>
+    ))}
+  </div>
+  <div id="empty" hidden>
+    <Icon name="search-x" size="xl" />
+    <h3>{t.empty}</h3>
+    <p>{t.tryAgain}</p>
+    <Button id="reset" variant="outline">
+      {t.reset}
+    </Button>
+  </div>
+  <div id="empty-saved" hidden>
+    <Icon name="heart" size="xl" />
+    <h3>{t.noFavorites}</h3>
+    <p>{t.tapHeart}</p>
+    <Button id="browse" variant="outline">
+      {t.browse}
+    </Button>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+{
+  "name": "@santi020k/stickers",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stickers by Santi020k. A bilingual gallery of sticker packs and individual reactions for WhatsApp.",
+  "homepage": "https://stickers.santi020k.com",
+  "repository": "github:santi020k/stickers",
+  "license": "UNLICENSED",
+  "author": "Santiago Molina (https://santi020k.com)",
+  "type": "module",
+  "scripts": {
+    "build": "astro build",
+    "check": "astro check",
+    "dev": "astro dev",
+    "doctor": "astro-doctor --fail-on warning",
+    "format": "pawl fix --max-warnings 0",
+    "lint": "pawl check --ci --max-warnings 0",
+    "lint:sync": "pawl sync",
+    "preview": "astro preview",
+    "quality": "pnpm run verify",
+    "spellcheck": "cspell --no-progress --gitignore \"**/*.{md,json,astro,ts,mjs,css,yml,yaml}\"",
+    "test": "pnpm run test:assets && playwright test",
+    "test:assets": "node --test scripts/*.test.mjs",
+    "verify": "pnpm run lint && pnpm run spellcheck && pnpm run check && pnpm run build && pnpm run test && pnpm run doctor && pnpm audit --audit-level=low"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/bricolage-grotesque": "^5.2.0",
+    "@fontsource-variable/caveat": "^5.2.0",
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@santi020k/lumen-astro": "6.1.0",
+    "astro": "7.5.1",
+    "fflate": "^0.8.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@biomejs/biome": "2.6.10",
+    "@cspell/dict-es-es": "^3.0.9",
+    "@playwright/test": "1.66.0",
+    "@santi020k/astro-doctor": "1.7.0",
+    "@santi020k/commitprompt": "1.1.0",
+    "@santi020k/pawl": "1.0.0",
+    "@santi020k/pawl-policy": "1.0.0",
+    "@types/node": "^22.0.0",
+    "cspell": "^10.7.0",
+    "sharp": "0.35.6",
+    "typescript": "6.0.3"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

@@ -1,0 +1,254 @@
+function get<E extends HTMLElement>(selector: string, kind: { new (): E }) {
+  const el = document.querySelector(selector)
+  if (!(el instanceof kind)) throw new Error(`Missing ${selector}`)
+  return el
+}
+
+const storageKey = 'santi020k.stickers.favorites.v1'
+function readSaved(): Set<string> {
+  try {
+    const ids: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '[]')
+    if (Array.isArray(ids)) return new Set(ids.filter((id): id is string => typeof id === 'string'))
+  } catch {
+    // A blocked or corrupt store still allows session-only favorites.
+  }
+  return new Set()
+}
+
+function normalize(text: string) {
+  return text
+    .normalize('NFD')
+    .replace(/\p{M}+/gu, '')
+    .toLowerCase()
+    .replace(/[^\p{L}\d]+/gu, ' ')
+    .trim()
+}
+
+const cards = [...document.querySelectorAll<HTMLElement>('article.tile')]
+const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')]
+const search = get('#query', HTMLInputElement)
+const clear = get('#clear', HTMLButtonElement)
+const savedLink = get('.saved', HTMLAnchorElement)
+const gallery = get('#gallery', HTMLElement)
+const label = get('#gallery-label', HTMLElement)
+const defaultTitle = label.textContent
+const preview = get('#preview', HTMLDialogElement)
+const like = get('#like', HTMLButtonElement)
+const download = get('#save', HTMLAnchorElement)
+const feedback = get('#feedback', HTMLOutputElement)
+const copyButton = get('#copy', HTMLButtonElement)
+const next = get('#next', HTMLButtonElement)
+const prev = get('#previous', HTMLButtonElement)
+const night = get('#night', HTMLButtonElement)
+const guide = get('#install', HTMLDialogElement)
+const onHome = Boolean(document.querySelector('.featured'))
+let saved = readSaved()
+let filter = 'all'
+let matches = cards
+let selection: HTMLElement | undefined
+let isFavorites = false
+
+function results() {
+  const terms = normalize(search.value).split(' ')
+  clear.hidden = !search.value
+  get('kbd', HTMLElement).hidden = Boolean(search.value)
+  label.textContent = isFavorites ? (label.dataset.favorites ?? '') : defaultTitle
+  get('#exit-favorites', HTMLAnchorElement).hidden = !isFavorites
+  if (isFavorites) savedLink.setAttribute('aria-current', 'location')
+  else savedLink.removeAttribute('aria-current')
+  get('#liked-total', HTMLElement).textContent = saved.size ? String(saved.size) : ''
+  for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.filter === filter))
+  matches = cards.filter(card => {
+    const active = saved.has(card.dataset.id ?? '')
+    const text = normalize(card.dataset.text ?? '')
+    const byTopic = filter === 'all' || card.dataset.topics?.split(' ').includes(filter)
+    const inScope = (!isFavorites || active) && byTopic
+    card.hidden = !(inScope && terms.every(term => text.includes(term)))
+    card.querySelector('button')?.setAttribute('aria-pressed', String(active))
+    return !card.hidden
+  })
+  const emptyList = isFavorites && !cards.some(card => saved.has(card.dataset.id ?? ''))
+  get('.count', HTMLElement).textContent = String(matches.length)
+  get('#empty', HTMLElement).hidden = Boolean(matches.length) || emptyList
+  get('#empty-saved', HTMLElement).hidden = !emptyList
+}
+
+function favorite(card: HTMLElement) {
+  const id = card.dataset.id
+  if (!id) return
+  if (saved.has(id)) saved.delete(id)
+  else saved.add(id)
+  try {
+    localStorage.setItem(storageKey, JSON.stringify([...saved]))
+  } catch {
+    // Favorites remain available on this page if private browsing blocks writes.
+  }
+  results()
+  if (card.hidden && !preview.open) gallery.focus({ preventScroll: true })
+}
+
+function show(card: HTMLElement) {
+  const link = card.querySelector('a')
+  const picture = card.querySelector('img')
+  if (!link || !picture) return
+  selection = card
+  const { prompt, caption, pack, page, id } = card.dataset
+  get('#position', HTMLElement).textContent = `${matches.indexOf(card) + 1} / ${matches.length}`
+  get('#question', HTMLElement).textContent = prompt ?? ''
+  get('#caption', HTMLElement).textContent = caption ?? ''
+  const source = get('#source', HTMLAnchorElement)
+  source.textContent = pack ?? ''
+  source.href = page ?? '/'
+  const img = new Image(512, 512)
+  img.alt = ''
+  img.src = picture.getAttribute('src') ?? picture.src
+  get('#picture', HTMLElement).replaceChildren(img)
+  download.href = link.href
+  download.download = link.download
+  like.setAttribute('aria-pressed', String(saved.has(id ?? '')))
+  prev.disabled = matches.length <= 1
+  next.disabled = matches.length <= 1
+  feedback.value = ''
+  if (!preview.open) preview.showModal()
+}
+
+function move(step: number) {
+  if (!selection || !matches.length) return
+  const target = matches[(matches.indexOf(selection) + step + matches.length) % matches.length]
+  if (target) show(target)
+}
+
+function toggleSavedView(value: boolean) {
+  isFavorites = value
+  search.value = ''
+  filter = 'all'
+  results()
+  gallery.focus({ preventScroll: true })
+  gallery.scrollIntoView({ block: 'start' })
+}
+
+function followLink() {
+  if (location.hash === '#guide') guide.showModal()
+  if (onHome && (location.hash === '#favorites' || isFavorites)) toggleSavedView(location.hash === '#favorites')
+  const target = cards.find(card => location.hash === `#sticker-${card.dataset.id}`)
+  if (target) {
+    filter = 'all'
+    search.value = ''
+    results()
+    show(target)
+  }
+}
+
+for (const card of cards) {
+  const sticker = card.querySelector('a')
+  const heart = card.querySelector('button')
+  if (sticker && typeof preview.showModal === 'function') {
+    sticker.setAttribute('aria-haspopup', 'dialog')
+    sticker.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      show(card)
+    })
+  }
+  heart?.addEventListener('click', () => favorite(card))
+}
+for (const button of filters) {
+  button.addEventListener('click', () => {
+    filter = button.dataset.filter ?? 'all'
+    results()
+  })
+}
+
+function reset() {
+  filter = 'all'
+  search.value = ''
+  results()
+  search.focus()
+}
+
+get('#reset', HTMLButtonElement).addEventListener('click', reset)
+get('#browse', HTMLButtonElement).addEventListener('click', () => {
+  location.hash = 'gallery'
+})
+search.addEventListener('input', results)
+clear.addEventListener('click', () => {
+  search.value = ''
+  results()
+  search.focus()
+})
+if (onHome)
+  savedLink.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    location.hash = isFavorites ? 'gallery' : 'favorites'
+  })
+window.addEventListener('hashchange', followLink)
+window.addEventListener('storage', event => {
+  if (event.key === storageKey || event.key === null) {
+    saved = readSaved()
+    results()
+    if (preview.open && selection) {
+      if (matches.includes(selection)) show(selection)
+      else preview.close()
+    }
+  }
+})
+like.addEventListener('click', () => {
+  if (!selection) return
+  const index = matches.indexOf(selection)
+  favorite(selection)
+  if (!matches.length) preview.close()
+  else if (selection.hidden) {
+    const replacement = matches[index % matches.length]
+    if (replacement) show(replacement)
+  } else show(selection)
+})
+prev.addEventListener('click', () => move(-1))
+next.addEventListener('click', () => move(1))
+night.addEventListener('click', () => {
+  const active = get('.chat', HTMLElement).classList.toggle('dark')
+  night.setAttribute('aria-pressed', String(active))
+})
+async function copyLink() {
+  if (!selection) return
+  const url = `${location.origin + location.pathname}#sticker-${selection.dataset.id}`
+  try {
+    await navigator.clipboard.writeText(url)
+    feedback.value = copyButton.dataset.copied ?? url
+  } catch {
+    feedback.value = url
+  }
+}
+copyButton.addEventListener('click', () => {
+  void copyLink()
+})
+preview.addEventListener('close', () => {
+  if (location.hash.startsWith('#sticker-')) history.replaceState(null, '', location.pathname + location.search)
+  if (selection?.hidden) gallery.focus({ preventScroll: true })
+})
+document.addEventListener('keydown', event => {
+  if (guide.open || event.metaKey || event.ctrlKey || event.altKey) return
+  if (preview.open) {
+    if (event.key === 'ArrowRight') move(1)
+    if (event.key === 'ArrowLeft') move(-1)
+  } else if (event.key === '/' && event.target !== search) {
+    event.preventDefault()
+    search.focus()
+  }
+})
+if (typeof guide.showModal === 'function') {
+  guide.append(get('#guide', HTMLElement))
+  for (const link of document.querySelectorAll('.guide-link')) {
+    link.setAttribute('aria-haspopup', 'dialog')
+    link.addEventListener('click', event => {
+      event.preventDefault()
+      guide.showModal()
+    })
+  }
+  guide.addEventListener('close', () => {
+    if (location.hash === '#guide') history.replaceState(null, '', location.pathname + location.search)
+  })
+}
+document.documentElement.classList.add('ready')
+results()
+followLink()
