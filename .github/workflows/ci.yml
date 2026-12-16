@@ -13,7 +13,9 @@ permissions:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Review bots edit the description while checks run. Let those checks finish, because
+  # a cancelled run leaves a failed gate on the commit.
+  cancel-in-progress: ${{ github.event.action != 'edited' }}
 
 jobs:
   web:
