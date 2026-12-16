@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises'
-import { expect, test } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 import { unzipSync } from 'fflate'
 import stickerMaker from '../src/data/sticker-maker.json' with { type: 'json' }
 import { all, home, imageUrl, packs, packUrl, route } from '../src/lib/catalog'
@@ -7,12 +7,21 @@ import { copy } from '../src/lib/copy'
 
 const published: Readonly<Record<string, string | undefined>> = stickerMaker
 
+async function expectExternalTabs(page: Page) {
+  const external = 'a[href^="https://"]'
+  const newTab = '[target="_blank"][rel~="noopener"][rel~="noreferrer"]'
+  await expect(page.locator(`.stores ${external}, footer ${external}`)).toHaveCount(4)
+  await expect(page.locator(`${external}:not(${newTab})`)).toHaveCount(0)
+  await expect(page.locator(`a[target]:not(${external})`)).toHaveCount(0)
+}
+
 for (const lang of ['es', 'en'] as const) {
   const t = copy[lang]
   test(`${lang} gallery links to every pack and its individual files`, async ({ page, request }) => {
     const errors: string[] = []
     page.on('pageerror', error => errors.push(error.message))
     await page.goto(home(lang))
+    await expectExternalTabs(page)
     await expect(page.locator('html')).toHaveAttribute('lang', lang)
     await expect(page.locator('.tile')).toHaveCount(all.length)
     await expect(page.locator('.ui-icon:empty')).toHaveCount(0)
@@ -44,6 +53,22 @@ for (const lang of ['es', 'en'] as const) {
       )
     })
     expect(errors).toEqual([])
+  })
+  test(`${lang} opening Sticker Maker leaves the gallery in the original tab`, async ({ context, page }) => {
+    await page.goto(home(lang))
+    const install = page.locator('.install-pack[href^="https://"]').first()
+    const destination = await install.getAttribute('href')
+    if (!destination) throw new Error('Missing published pack URL')
+    await expect(install).toHaveAccessibleDescription(t.newTab)
+    await context.route(destination, intercept =>
+      intercept.fulfill({ contentType: 'text/html', body: 'Sticker Maker' })
+    )
+    const [tab] = await Promise.all([context.waitForEvent('page'), install.click()])
+    await expect(tab).toHaveURL(destination)
+    await expect(tab.locator('body')).toHaveText('Sticker Maker')
+    expect(await tab.evaluate(() => window.opener === null)).toBe(true)
+    await tab.close()
+    await expect(page).toHaveURL(home(lang))
   })
   test(`${lang} previews a conversation and saves the selected sticker`, async ({ page }) => {
     await page.goto(home(lang))
@@ -225,6 +250,7 @@ for (const lang of ['es', 'en'] as const) {
   test(`${lang} pack pages keep the installation guide and Council add-on accessible`, async ({ page }) => {
     await Array.fromAsync(packs, async pack => {
       await page.goto(route(lang, pack))
+      await expectExternalTabs(page)
       await expect(page.locator('h1')).toHaveText(pack.name)
       await expect(page.locator('.tile')).toHaveCount(pack.stickers.length)
       await expect(page.locator('.languages a:not([aria-current])')).toHaveAttribute(
@@ -299,6 +325,7 @@ test('pack downloads, individual links and instructions work without scripts', a
   const context = await browser.newContext({ javaScriptEnabled: false })
   const page = await context.newPage()
   await page.goto('/')
+  await expectExternalTabs(page)
   await expect(page.locator('.pack .round')).toHaveCount(packs.length)
   await expect(page.locator('.pack .install-pack')).toHaveCount(packs.length)
   await expect(page.locator('.sticker[download]')).toHaveCount(all.length)

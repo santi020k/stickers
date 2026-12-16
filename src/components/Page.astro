@@ -5,6 +5,7 @@ import Dialog from '@santi020k/lumen-astro/components/Dialog'
 import DialogClose from '@santi020k/lumen-astro/components/DialogClose'
 import Icon from '@santi020k/lumen-astro/components/Icon'
 import Image from '@santi020k/lumen-astro/components/Image'
+import Link from '@santi020k/lumen-astro/components/Link'
 import SkipLink from '@santi020k/lumen-astro/components/SkipLink'
 import MetadataHead from '@santi020k/og/astro/head'
 import { composeJsonLd, serializeJsonLd, webPageSchema } from '@santi020k/og/schema'
@@ -207,16 +208,16 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
       <div class="shell">
         <span>
           {t.site}{' '}
-          <a href="https://santi020k.com">
+          <Link href="https://santi020k.com" newTab variant="inherit" aria-description={t.newTab}>
             santi020k <Icon name="arrow-up-right" />
-          </a>
+          </Link>
         </span>
         <a class="guide-link" aria-label={t.help} href="#guide">
           {t.help}
         </a>
-        <a href="https://cult.santi020k.com/#stickers">
+        <Link href="https://cult.santi020k.com/#stickers" newTab variant="inherit" aria-description={t.newTab}>
           El Culto <Icon name="arrow-up-right" />
-        </a>
+        </Link>
       </div>
     </footer>
     <Preview lang={lang} />
