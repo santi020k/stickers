@@ -40,7 +40,7 @@
     "prepush": "bash scripts/prepush.sh",
     "preview": "astro preview",
     "quality": "quality check --require-checks --fail-level warning",
-    "spellcheck": "cspell --config cspell.config.yaml --no-progress --gitignore --dot \"**/*.{md,mdx,json,astro,ts,js,mjs,css,yml,yaml,webmanifest}\"",
+    "spellcheck": "tilde check",
     "test": "pnpm run test:ci && pnpm run test:e2e",
     "test:assets": "node --test scripts/packs.test.mjs",
     "test:ci": "node --test scripts/*.test.mjs",
@@ -50,7 +50,7 @@
   },
   "lint-staged": {
     "*.{js,mjs,cjs,jsx,ts,tsx,mts,cts,astro,css,json,jsonc,webmanifest,md,markdown,yml,yaml}": "pawl check --max-warnings 0",
-    "*.{md,mdx,json,astro,js,mjs,cjs,ts,mts,cts,jsx,tsx,css,yml,yaml,webmanifest}": "cspell --config cspell.config.yaml --no-progress --gitignore --dot --no-must-find-files"
+    "*": "tilde check"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",
@@ -73,7 +73,6 @@
     "@santi020k/pawl-policy": "1.0.0",
     "@types/node": "^22.0.0",
     "chrome-launcher": "1.2.3",
-    "cspell": "^10.7.0",
     "knip": "6.56.0",
     "lighthouse": "13.8.0",
     "lint-staged": "17.7.0",

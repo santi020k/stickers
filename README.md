@@ -75,14 +75,19 @@ If you use the Doppler CLI, run `doppler login --scope .` and `doppler setup` fr
 the repository root. [`doppler.yaml`](doppler.yaml) selects `stickers/dev`.
 The gallery builds and runs without Doppler.
 
-`pnpm run commit` opens Commitprompt for staged changes. Quality runs Pawl and CSpell
+`pnpm run commit` opens Commitprompt for staged changes. Quality runs Pawl and Tilde
 on staged files and validates the commit message. Before a push, Quality checks the
 full project unless it verifies a clean, single fast-forward update that changes only
 `README.md`, `AGENTS.md` or `docs/`. For those pushes it scans source files for private
 links and skips the site build and browser tests. New branches and dirty checkouts
 always take the full path.
 Check an existing hooks path before installing in a checkout with custom hooks.
-VS Code recommends Dep Beacon, Biome, Astro and Code Spell Checker.
+VS Code recommends Dep Beacon, Biome and Astro.
+
+Tilde checks spelling in English and Spanish. It is a native tool, so `pnpm install` does not
+add it: follow its [installation guide](https://github.com/santi020k/tilde#install) and use the
+version pinned in the [CI workflow](.github/workflows/ci.yml). Add accepted words to
+[`tilde.toml`](tilde.toml).
 
 The Spanish gallery lives at `/`. Prefix a page with `/en/` for English. Press `/` to search, use the arrow keys to switch stickers in a preview and press Escape to close it. A link such as `/#sticker-tengo-otra-idea` opens the corresponding preview directly.
 
@@ -115,7 +120,7 @@ pnpm run preview
 ```
 
 Quality runs [the repository policy](quality.yml) in parallel and reports Pawl findings
-by file and rule. It can reuse successful CSpell, Knip, Astro Doctor, Pawl and configuration
+by file and rule. It can reuse successful Tilde, Knip, Astro Doctor, Pawl and configuration
 checks in `.quality/cache/`. Run `pnpm run quality --no-cache` for a fresh result or
 `pnpm run verify` to run the suite serially without the native CLI.
 

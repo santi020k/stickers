@@ -13,7 +13,9 @@ permissions:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Review bots edit the description while checks run. Let those checks finish, because
+  # a cancelled run leaves a failed gate on the commit.
+  cancel-in-progress: ${{ github.event.action != 'edited' }}
 
 jobs:
   web:
@@ -42,6 +44,15 @@ jobs:
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: printf '%s\n' "$PR_TITLE" | pnpm exec commitprompt validate --json
+
+      - name: Install pinned Tilde
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error \
+            https://raw.githubusercontent.com/santi020k/tilde/31b12bfa08be3f2730e941f7c46494a8ff5dc6f6/install.sh \
+            --output "$RUNNER_TEMP/install-tilde.sh"
+          TILDE_INSTALL_DIR="$RUNNER_TEMP/tilde-bin" sh "$RUNNER_TEMP/install-tilde.sh" santi020k/tilde v0.1.0
+          echo "$RUNNER_TEMP/tilde-bin" >> "$GITHUB_PATH"
 
       - name: Verify repository
         uses: santi020k/quality@0a63ab1801cb6f777dfc8d9cfc673eb2494279a4 # v3.0.0
