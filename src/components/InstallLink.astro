@@ -15,13 +15,16 @@ const { lang, pack, card, extra } = Astro.props
 const t = copy[lang]
 const published: Readonly<Record<string, string | undefined>> = links
 const id = extra && pack.extra ? pack.extra.file.replace(/\.wastickers$/u, '') : pack.id
-const href = published[id] ?? (card ? `${route(lang, pack)}#guide` : '#guide')
+const stickerMakerUrl = published[id]
+const href = stickerMakerUrl ?? (card ? `${route(lang, pack)}#guide` : '#guide')
 const label = extra ? t.installExtra : t.install
 ---
 
 <ButtonLink
   class="install-pack"
   href={href}
+  newTab={Boolean(stickerMakerUrl)}
+  aria-description={stickerMakerUrl ? t.newTab : undefined}
   ariaLabel={card ? `${label} · ${pack.name}` : label}
 >
   {!card && <Icon name="message-circle-plus" />}
