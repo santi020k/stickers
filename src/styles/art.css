@@ -31,18 +31,15 @@
   fill: white;
   stroke-width: 2.75px;
 }
-.lilac .art img,
-.mint .art img {
+:is(.hero, .pack):not(.gold) .art img {
   width: 41.25%;
 }
-.lilac .art img:where(:first-of-type),
-.mint .art img:where(:first-of-type) {
+:is(.hero, .pack):not(.gold) .art img:where(:first-of-type) {
   left: 7.4%;
   top: 14%;
   transform: rotate(-6deg);
 }
-.lilac .art img + img,
-.mint .art img + img {
+:is(.hero, .pack):not(.gold) .art img + img {
   right: 7.4%;
   top: 10%;
   transform: rotate(6deg);
@@ -55,10 +52,10 @@
     transform: rotate(15deg) translate(3%, -2%);
   }
 
-  :is(.lilac, .mint) .pack-link:hover .art img:where(:first-of-type) {
+  :is(.hero, .pack):not(.gold) .pack-link:hover .art img:where(:first-of-type) {
     transform: rotate(-8deg) translate(-2%, -3%);
   }
-  :is(.lilac, .mint) .pack-link:hover .art img + img {
+  :is(.hero, .pack):not(.gold) .pack-link:hover .art img + img {
     transform: rotate(8deg) translate(2%, -3%);
   }
 }

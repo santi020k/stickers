@@ -11,3 +11,10 @@ dist/
 test-results/
 playwright-report/
 .work/
+!.env.example
+.og/
+.lighthouseci/
+.pawl/backups/
+.pnpm-store/
+.quality/cache/
+quality.sarif

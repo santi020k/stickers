@@ -1,0 +1,125 @@
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, symlink, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import test from 'node:test'
+import { check, exitCode } from '@santi020k/pawl'
+
+const workspace = async context => {
+  const dir = await mkdtemp(join(tmpdir(), 'stickers-tooling-'))
+  context.after(() => rm(dir, { force: true, recursive: true }))
+  return dir
+}
+
+test('Pawl detects a broken import and an inaccessible Astro link with the shared policy', async context => {
+  const root = await workspace(context)
+  await mkdir(join(root, '.pawl'))
+  const inputs = [
+    '.gitignore',
+    'wrangler.jsonc',
+    'package.json',
+    'pnpm-workspace.yaml',
+    'pawl.config.mjs',
+    'biome.json',
+    '.pawl/biome-overrides.json'
+  ]
+  await Promise.all(inputs.map(file => copyFile(file, join(root, file))))
+  await symlink(join(process.cwd(), 'node_modules'), join(root, 'node_modules'), 'junction')
+  const files = [join(root, 'broken.ts'), join(root, 'page.astro')]
+  await writeFile(files[0], "import './missing.ts'\n")
+  await writeFile(files[1], '---\ndebugger\n---\n<a href="/"></a>\n')
+  const result = await check({ root, files })
+  assert.equal(result.maxWarnings, 0)
+  assert.equal(exitCode(result, true), 1, JSON.stringify(result.findings))
+  const rules = new Set(result.findings.map(finding => finding.engineRule))
+  for (const rule of ['correctness/noUnresolvedImports', 'suspicious/noDebugger', 'a11y/useAnchorContent']) {
+    assert.ok(rules.has(rule), rule)
+  }
+})
+
+test('the commit check accepts a Conventional Commit and rejects an unstructured title', () => {
+  const validate = input => spawnSync('pnpm', ['run', 'commit:check'], { input, encoding: 'utf8' })
+  const valid = validate('test(gallery): verify the sticker archive')
+  assert.equal(valid.status, 0, valid.stderr)
+  assert.equal(JSON.parse(valid.stdout).valid, true)
+  const invalid = validate('update stickers')
+  assert.equal(invalid.status, 1)
+  assert.equal(JSON.parse(invalid.stdout).valid, false)
+})
+
+test('Astro and the metadata audit share one validated origin with an optional public fallback', async context => {
+  const cwd = await workspace(context)
+  const config = new URL('./site-url.mjs', import.meta.url).href
+  const script = `import { siteUrl } from '${config}'; console.log(siteUrl)`
+  const origin = env =>
+    spawnSync(process.execPath, ['--input-type=module', '--eval', script], { cwd, env, encoding: 'utf8' })
+  assert.equal(origin({}).stdout.trim(), 'https://stickers.santi020k.com')
+  await writeFile(join(cwd, '.env'), 'PUBLIC_SITE_URL=https://preview.example.org/\n')
+  assert.equal(origin({}).stdout.trim(), 'https://preview.example.org')
+  assert.equal(origin({ SITE_URL: 'https://site.example.org' }).stdout.trim(), 'https://site.example.org')
+  assert.notEqual(origin({ SITE_URL: 'https://example.org/path' }).status, 0)
+})
+
+test('CI, deployment and the standalone installer use the same pinned Quality release', async () => {
+  const version = (await readFile('.quality-version', 'utf8')).trim()
+  const directory = '.github/workflows'
+  const names = (await readdir(directory)).filter(name => /\.ya?ml$/u.test(name))
+  const workflows = await Promise.all(names.map(name => readFile(join(directory, name), 'utf8')))
+  const ci = workflows.join('\n')
+  const refs = [...ci.matchAll(/uses: santi020k\/quality(?:\/actions\/setup-pnpm)?@(\S+)(.*)/gu)]
+  const revision = refs[0]?.[1]
+  assert.match(revision, /^[a-f0-9]{40}$/u)
+  for (const [, sha, comment] of refs) {
+    assert.equal(sha, revision)
+    assert.equal(comment.trim(), `# v${version}`)
+  }
+  for (const workflow of workflows.filter(source => source.includes('uses: santi020k/quality@'))) {
+    assert.equal(workflow.match(/\bversion: v(\S+)/u)?.[1], version)
+  }
+  assert.ok(ci.includes(`santi020k/quality/${revision}/install.sh`))
+  assert.ok(ci.includes(`santi020k/quality v${version}`))
+})
+
+test('CI and production install both browsers outside the checkout and only CI reuses Quality results', async () => {
+  const ci = await readFile('.github/workflows/ci.yml', 'utf8')
+  const deployment = await readFile('.github/workflows/deploy-web.yml', 'utf8')
+  const [build, deploy] = deployment.split('\n  deploy:\n')
+  for (const job of [ci, build]) {
+    const steps = job.split('\n      - ')
+    const setup = steps.findIndex(step => step.includes('uses: santi020k/quality/actions/setup-pnpm@'))
+    const verify = steps.findIndex(step => step.includes('uses: santi020k/quality@'))
+    assert.ok(setup >= 0 && verify > setup)
+    assert.match(steps[setup], /node-version-file: "?\.node-version"?/u)
+    assert.ok(steps[setup].includes(`PLAYWRIGHT_BROWSERS_PATH: \${{ runner.temp }}/ms-playwright`))
+    assert.ok(steps[setup].includes('playwright-browsers: chromium webkit'))
+    assert.doesNotMatch(job, /playwright install/u)
+    assert.ok(steps[verify].includes('changed-only: "false"'))
+    assert.ok(steps[verify].includes('require-checks: "true"'))
+  }
+  assert.ok(ci.includes('quality-cache: "true"'))
+  assert.ok(ci.includes(`quality-cache-path: \${{ runner.temp }}/quality-cache`))
+  assert.ok(ci.includes('quality-cache-key: stickers-ci'))
+  assert.ok(ci.includes('quality-cache-save: default-branch'))
+  assert.ok(ci.includes('prune-cache: "true"'))
+  assert.doesNotMatch(deployment, /quality-cache/u)
+  assert.ok(build.includes('no-cache: "true"'))
+  assert.doesNotMatch(deploy, /playwright-browsers|pnpm run build/u)
+})
+
+test('only the verified artifact publish step receives and checks production credentials', async () => {
+  const workflow = await readFile('.github/workflows/deploy-web.yml', 'utf8')
+  const [build, deploy] = workflow.split('\n  deploy:\n')
+  assert.match(deploy, /environment:\s+name: production/u)
+  const steps = deploy.split('\n      - ')
+  const verify = steps.findIndex(step => step.includes('node scripts/website-artifact.mjs verify'))
+  const publish = steps.findIndex(step => step.includes('pnpm exec wrangler pages deploy dist'))
+  assert.ok(verify >= 0 && publish > verify)
+  const [upload] = steps.splice(publish, 1)
+  assert.doesNotMatch([build, ...steps].join('\n'), /secrets\.CLOUDFLARE_/u)
+  const guards = upload.split('pnpm exec wrangler')[0]
+  for (const key of ['CLOUDFLARE_ACCOUNT_ID', 'CLOUDFLARE_API_TOKEN']) {
+    assert.ok(upload.includes(`${key}: \${{ secrets.${key} }}`))
+    assert.ok(guards.includes(`\${${key}:?`))
+  }
+})

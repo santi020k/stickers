@@ -1,14 +1,39 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { strFromU8, unzipSync } from 'fflate'
 import sharp from 'sharp'
 import packs from '../src/data/packs.json' with { type: 'json' }
+import stickerMaker from '../src/data/sticker-maker.json' with { type: 'json' }
 
 const open = async name => unzipSync(await readFile(`public/downloads/${name}`))
 const entry = index => `${String(index + 1).padStart(3, '0')}.webp`
 const count = archive => Object.keys(archive).filter(key => key.endsWith('.webp')).length
+const downloads = packs.flatMap(pack => [`${pack.id}.wastickers`, ...(pack.extra ? [pack.extra.file] : [])])
+
+test('release downloads match the catalog packs and add-ons exactly', async () => {
+  const entries = await readdir('public/downloads', { withFileTypes: true })
+  const archives = entries.filter(file => file.name.endsWith('.wastickers'))
+  for (const archive of archives) {
+    assert.ok(archive.isFile(), archive.name)
+    assert.match(archive.name, /^[a-z0-9][a-z0-9-]*\.wastickers$/u)
+  }
+  assert.deepEqual(archives.map(archive => archive.name).toSorted(), downloads.toSorted())
+})
+
+test('Sticker Maker links point to distinct public pages for known packs or add-ons', () => {
+  const pages = new Set()
+  for (const [id, link] of Object.entries(stickerMaker)) {
+    assert.ok(downloads.includes(`${id}.wastickers`), id)
+    const url = new URL(link)
+    assert.ok(['https://getstickerpack.com', 'https://www.getstickerpack.com'].includes(url.origin), id)
+    assert.equal(url.href, url.origin + url.pathname, id)
+    assert.match(url.pathname, /^\/stickers\/[^/]+\/?$/u, id)
+    pages.add(url.pathname.replace(/\/$/u, ''))
+  }
+  assert.equal(pages.size, Object.keys(stickerMaker).length)
+})
 
 test('El Culto contains 44 individually addressable stickers across three packs', () => {
   const collection = packs.filter(pack => pack.project === 'El Culto')
@@ -18,6 +43,32 @@ test('El Culto contains 44 individually addressable stickers across three packs'
   )
   const ids = packs.flatMap(pack => pack.stickers.map(sticker => sticker.id))
   assert.equal(ids.length, new Set(ids).size)
+})
+
+test('Santi020k packs have distinct tray icons and the expected sticker counts', async () => {
+  const personal = packs.filter(pack => pack.project === 'Santi020k')
+  assert.deepEqual(
+    personal.map(pack => [pack.id, pack.stickers.length]),
+    [
+      ['zero', 12],
+      ['modo-apps', 16],
+      ['modo-ci', 12],
+      ['la-manada', 12],
+      ['noah', 12],
+      ['modo-aleja', 8],
+      ['con-aleja', 8],
+      ['modo-papa', 8],
+      ['modo-santi', 8],
+      ['modo-dev', 8]
+    ]
+  )
+  const icons = await Promise.all(
+    personal.map(async pack => {
+      const files = await open(`${pack.id}.wastickers`)
+      return files['cover.png']
+    })
+  )
+  assert.equal(new Set(icons.map(icon => createHash('sha256').update(icon).digest('hex'))).size, personal.length)
 })
 
 for (const pack of packs) {
@@ -39,6 +90,15 @@ for (const pack of packs) {
         assert.ok(image.length <= 100000)
         const info = await sharp(image).metadata()
         assert.deepEqual([info.format, info.width, info.height, info.hasAlpha], ['webp', 512, 512, true])
+        if (pack.project === 'Santi020k') {
+          const alpha = await sharp(image).extractChannel('alpha').raw().toBuffer()
+          const margin = 16
+          const inside = position => position >= margin && position < 512 - margin
+          assert.ok(
+            alpha.every((opacity, pixel) => opacity === 0 || (inside(pixel % 512) && inside(Math.floor(pixel / 512)))),
+            sticker.id
+          )
+        }
         unique.add(createHash('sha256').update(image).digest('hex'))
       })
     )

@@ -1,26 +1,88 @@
 # Stickers by Santi020k
 
-A bilingual Astro gallery for `stickers.santi020k.com`. Browse El Culto's 44 stickers, preview a reaction in a light or dark chat, and download an individual WebP or a whole WhatsApp pack.
+A bilingual Astro gallery for `stickers.santi020k.com`. Browse 148 stickers by Santi020k and El Culto, preview a reaction in a light or dark chat, and download an individual WebP or a whole WhatsApp pack.
 
-![El Dúo, El Consejo and Memes del parche](public/share.png)
+![Stickers by Santi020k and El Culto](public/share.png)
 
 | Pack             | Stickers | Spanish page               |
 | ---------------- | -------: | -------------------------- |
+| Zero             |       12 | `/packs/zero/`             |
+| Modo apps        |       16 | `/packs/modo-apps/`        |
+| Modo CI          |       12 | `/packs/modo-ci/`          |
+| La manada        |       12 | `/packs/la-manada/`        |
+| Noah             |       12 | `/packs/noah/`             |
+| Modo Aleja       |        8 | `/packs/modo-aleja/`       |
+| Con Aleja        |        8 | `/packs/con-aleja/`        |
+| Modo papá        |        8 | `/packs/modo-papa/`        |
+| Modo Santi       |        8 | `/packs/modo-santi/`       |
+| Modo dev         |        8 | `/packs/modo-dev/`         |
 | El Dúo           |        8 | `/packs/el-duo/`           |
 | El Consejo       |       28 | `/packs/el-consejo/`       |
 | Memes del parche |        8 | `/packs/memes-del-parche/` |
+
+Zero brings the felt ferret from the Santi020k website to the chat, complete with headphones and the violet underscore. La manada includes three solo reactions for each of Noah, Emma and Kloeh, plus three group stickers. Noah has his own pack with 12 more solo reactions. The Pets filter finds all three packs. Search a dog's name to see every sticker featuring that dog.
+
+Modo apps brings together Lu from Lumen UI, the PostLens camera, the Between Contractions timer and the RoadScore car. Search for a project by name to find its four reactions or [download all 16](public/downloads/modo-apps.wastickers).
+
+Modo CI follows a code change from the first bug to the final merge. Astro Doctor checks the project’s pulse, Pawl cleans up the code and Quality runs the tests. Search for each tool by name to find its four reactions or [download all 12](public/downloads/modo-ci.wastickers).
+
+Modo Aleja features eight solo reactions, from a wink to a sleepy sigh. Con Aleja includes four reactions with Santi, two of Aleja on her own and two with the baby. Search for `Aleja` to find all 16 or use the pack name to narrow the results.
+
+Modo papá features Santi’s glasses, blond streak and bow tie from his website portraits. Four stickers show him with his baby and four show him on his own. Search for `bebé` or `baby` to find all seven baby stickers across Modo papá, Con Aleja and Modo apps.
+
+Modo Santi covers everyday chat, from a wave to a coffee break. Modo dev follows a developer through code reviews, releases and production incidents. Search for `Santi020k` to see all ten personal packs or use the Dev filter to find Modo CI alongside team chat reactions from Santi, Zero and Lu.
 
 The El Consejo page also offers an eight-sticker add-on for people who already have the original 20. The full pack includes these eight. Downloads and the installation guide work without JavaScript. Favorites stay in local browser storage.
 
 ## Local development
 
-Use the Node.js version in `.node-version` and the pnpm version in `package.json`.
+Use Node.js from `.node-version`, pnpm from `package.json` and
+[Quality CLI v3.0.0](https://github.com/santi020k/quality/releases/tag/v3.0.0)
+from [`.quality-version`](.quality-version). The Git hooks require the same CLI version.
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm exec playwright install chromium webkit
+pnpm run test:e2e:install
+pnpm exec quality --version
+```
+
+If the CLI is missing or another project needs a different version, install the
+checksum-verified release in this checkout on macOS or Linux. Repeat after removing
+`node_modules`. Skip this step if the version above already matches.
+
+```sh
+curl --proto '=https' --tlsv1.2 -fsSL \
+  https://raw.githubusercontent.com/santi020k/quality/0a63ab1801cb6f777dfc8d9cfc673eb2494279a4/install.sh \
+  | QUALITY_INSTALL_DIR="$PWD/node_modules/.bin" sh -s -- santi020k/quality "v$(cat .quality-version)"
+```
+
+Install the hooks after selecting the CLI. When the local binary exists, the hooks
+resolve Quality through pnpm so Git uses the same release as `pnpm run quality`.
+
+```sh
+pnpm run hooks:install
+pnpm run hooks:status
 pnpm run dev
 ```
+
+Local development needs no secrets. The site defaults to `https://stickers.santi020k.com`.
+For a different origin, copy [`.env.example`](.env.example) to `.env` and set
+`SITE_URL` or its fallback `PUBLIC_SITE_URL`. These control canonical links, the sitemap,
+robots and social metadata. Leave `PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID` blank to keep
+analytics disabled. Never put deployment credentials in a public variable.
+
+If you use the Doppler CLI, run `doppler login --scope .` and `doppler setup` from
+the repository root. [`doppler.yaml`](doppler.yaml) selects `stickers/dev`.
+The gallery builds and runs without Doppler.
+
+`pnpm run commit` opens Commitprompt for staged changes. Quality runs Pawl and CSpell
+on staged files and validates the commit message. Before a push, Quality checks the
+full project unless it verifies a clean, single fast-forward update that changes only
+`README.md`, `AGENTS.md` or `docs/`. For those pushes it scans source files for private
+links and skips the site build and browser tests. New branches and dirty checkouts
+always take the full path.
+Check an existing hooks path before installing in a checkout with custom hooks.
+VS Code recommends Dep Beacon, Biome, Astro and Code Spell Checker.
 
 The Spanish gallery lives at `/`. Prefix a page with `/en/` for English. Press `/` to search, use the arrow keys to switch stickers in a preview and press Escape to close it. A link such as `/#sticker-tengo-otra-idea` opens the corresponding preview directly.
 
@@ -32,13 +94,78 @@ The Spanish gallery lives at `/`. Prefix a page with `/en/` for English. Press `
 4. Run `pnpm run test:assets` to validate archive metadata, cover art and images. Each pack contains 3 to 30 transparent 512 × 512 WebP files of at most 100,000 bytes each, a 96 × 96 PNG icon named `cover.png`, `title.txt` and `author.txt`.
 5. Review both languages and add tests for any new behavior in `tests/gallery.spec.ts`.
 
-## Checks and static hosting
+## Sticker Maker
+
+Browse the published packs on [Santi020k’s Sticker Maker profile](https://getstickerpack.com/publisher/santi020k). The **Install on WhatsApp** button on each pack card and detail page opens its public Sticker Maker page. Until a link is available, the button opens the installation guide with the selected pack’s download and links to the iPhone and Android apps. The separate download button always serves the original archive.
+
+In the [Sticker Maker](https://getstickerpack.com/) dashboard, choose **Import .wastickers file** and select the pack from `public/downloads/`. If the import fails, open the archive as a ZIP and create the pack manually using `title.txt`, `cover.png` and the numbered WebP files in order. Check the name, tray icon and stickers before submitting the pack for review. After approval, verify the public page and add its full URL to [sticker-maker.json](src/data/sticker-maker.json) under the archive name without `.wastickers`. The El Consejo add-on has its own key, `el-consejo-extra`. Rebuild the site to pick up new links.
+
+## GitHub releases
+
+Commit the catalog and its `.wastickers` files together. Publish a [GitHub release](https://github.com/santi020k/stickers/releases/new) or pre-release for that commit. The [Attach sticker packs workflow](.github/workflows/release.yml) checks the tagged archives against the catalog and uploads each pack and add-on as a separate release asset. Drafts and tag pushes alone leave the workflow idle.
+
+If an upload is interrupted, rerun the workflow. It skips files with matching names and SHA-256 checksums and stops on a conflicting file without overwriting it.
+
+## Verification
 
 ```sh
 pnpm run quality
+pnpm run lighthouse
 pnpm run preview
 ```
 
-The quality command runs Pawl, spelling and Astro checks, builds the site, tests the archives and browser interactions, runs Astro Doctor and audits dependencies. Run `pnpm run build` before a standalone `pnpm run test` or `pnpm run preview`.
+Quality runs [the repository policy](quality.yml) in parallel and reports Pawl findings
+by file and rule. It can reuse successful CSpell, Knip, Astro Doctor, Pawl and configuration
+checks in `.quality/cache/`. Run `pnpm run quality --no-cache` for a fresh result or
+`pnpm run verify` to run the suite serially without the native CLI.
 
-Cloudflare Pages can serve the static `dist/` directory produced by `pnpm run build`. The build emits the public catalog at `/catalog.json` and the original sticker bytes at `/stickers/<id>.webp`. The file `public/_headers` configures downloads and caching. CI verifies the repository without deploying it.
+Each full run audits dependencies and checks the catalog and committed social card
+before the build can regenerate files. Once the Node tests and Astro type checks pass,
+Quality runs `ci:check --site` through `verify --site` for a fresh build, metadata and
+privacy checks, and Playwright on Chromium and mobile WebKit.
+
+- Run `pnpm run lint:sync` after changing [Pawl policy](pawl.config.mjs). Review both generated Biome files.
+- Run `pnpm run generate:og` after replacing [the original share image](public/share.png).
+  Include [the generated manifest](public/og/manifest.json) with the image. Santi OG
+  checks that the versioned URL matches the image and audits every bilingual route.
+- Run `pnpm run build` before standalone browser tests, Lighthouse or preview. The build
+  checks source files and static output for private WhatsApp links. Use
+  `pnpm run check:privacy --source-only` to check the source alone.
+- Lighthouse runs five routes three times in Chrome and saves reports under `.lighthouseci/`.
+  Set `CHROME_PATH` if Chrome is outside the standard locations.
+
+CI checks pull request titles with Commitprompt and selects the full suite. Only
+the default branch saves Quality results for other runs. Production runs every check
+without reusing results. Both workflows cache the Playwright browsers. The
+`Quality gate` check also requires a successful [impact plan](quality-impact.json).
+The plan records which checks a change affects without skipping verification.
+
+## Cloudflare Pages
+
+The static output in `dist/` includes `/catalog.json`, the original sticker bytes at
+`/stickers/<id>.webp` and the download and caching rules from [public/_headers](public/_headers).
+
+[Deploy Web](.github/workflows/deploy-web.yml) runs on website changes pushed to
+`main` or a manual run on `main`. It verifies the site, retains the build for seven days
+and checks its digest, commit, workflow run and current website inputs before publishing.
+Retry a failed deployment job to reuse the tested files. If website inputs have changed,
+start a new run on the latest `main`.
+
+1. Use the Cloudflare Pages project named by the GitHub repository variable
+   `CLOUDFLARE_PAGES_PROJECT_NAME` (default `stickers`) with the domain `stickers.santi020k.com`.
+2. Restrict the GitHub `production` environment to `main` and require `Quality gate` on that branch.
+3. Store `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in Doppler under `stickers/prd`.
+   Scope the token to Cloudflare Pages edit access on the account that owns the site.
+   Configure one GitHub Actions sync to `santi020k/stickers`, environment `production`,
+   with both values as secrets. Only the Wrangler publish step receives them.
+4. To enable analytics, set the optional public beacon ID as a repository variable
+   named `PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID`. Leave it unset to keep the default policy.
+
+Rotate credentials in Doppler. The next sync overwrites direct edits in GitHub.
+Check **Config Syncs** in `stickers/prd` for **In Sync**, then run
+`gh secret list --repo santi020k/stickers --env production` to confirm both names.
+This lists metadata only. A successful deployment verifies the credentials.
+
+For an intentional manual upload of an already verified build, authenticated Wrangler
+supports `pnpm run deploy:preview` for a preview and `pnpm run deploy` for production.
+Publishing a GitHub release attaches the pack archives independently of Pages.

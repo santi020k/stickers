@@ -1,5 +1,1279 @@
 [
   {
+    "id": "zero",
+    "name": "Zero",
+    "project": "Santi020k",
+    "color": "iris",
+    "cover": ["zero-te-escucho", "zero-funciono"],
+    "es": "Zero, el hurón de fieltro de Santi020k, tiene una respuesta para todo. Hasta para cuando no encuentra nada.",
+    "en": "Zero, the Santi020k felt ferret, has a reply for everything. Even when the search comes up empty.",
+    "extra": null,
+    "topics": ["pets"],
+    "stickers": [
+      {
+        "id": "zero-te-escucho",
+        "es": "Te escucho",
+        "en": "I’m listening",
+        "mood": "social",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet audífonos música oído headphones music listen",
+        "prompt": {
+          "es": "¿Te puedo mandar un audio de diez minutos?",
+          "en": "Can I send you a ten-minute voice note?"
+        }
+      },
+      {
+        "id": "zero-que",
+        "es": "¿Qué?",
+        "en": "What?",
+        "mood": "no",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet sorpresa duda reacción surprised confused",
+        "prompt": {
+          "es": "La reunión era ayer.",
+          "en": "The meeting was yesterday."
+        }
+      },
+      {
+        "id": "zero-cero-estres",
+        "es": "Cero estrés",
+        "en": "No stress",
+        "mood": "social",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet siesta tranquilo calma relax chill nap",
+        "prompt": {
+          "es": "Voy un poquito tarde.",
+          "en": "I’m running a little late."
+        }
+      },
+      {
+        "id": "zero-listo",
+        "es": "¡Listo!",
+        "en": "All set!",
+        "mood": "yes",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet vale hecho bien guion bajo done ready check underscore",
+        "prompt": {
+          "es": "¿Ya empacaste todo?",
+          "en": "All packed?"
+        }
+      },
+      {
+        "id": "zero-no-aparece",
+        "es": "404 · No aparece",
+        "en": "404 · Not found",
+        "mood": "dev",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet error perdido búsqueda resultados buscar missing search lost",
+        "prompt": {
+          "es": "¿Encontraste el archivo que te pasé?",
+          "en": "Did you find the file I sent you?"
+        }
+      },
+      {
+        "id": "zero-cargando",
+        "es": "Cargando…",
+        "en": "Loading…",
+        "mood": "dev",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet pensando espera procesando cerebro loading thinking wait",
+        "prompt": {
+          "es": "¿Cuánto es diecisiete por ocho?",
+          "en": "What’s seventeen times eight?"
+        }
+      },
+      {
+        "id": "zero-modo-foco",
+        "es": "Modo foco",
+        "en": "Focus mode",
+        "mood": "dev",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet trabajo código portátil concentrado programar laptop coding busy",
+        "prompt": {
+          "es": "¿Otra llamada o te dejo trabajar?",
+          "en": "Another call or should I let you work?"
+        }
+      },
+      {
+        "id": "zero-funciono",
+        "es": "¡Funcionó!",
+        "en": "It worked!",
+        "mood": "celebrate",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet logro éxito victoria celebrar success win finally",
+        "prompt": {
+          "es": "¿Probaste apagarlo y volverlo a prender?",
+          "en": "Did you turn it off and on again?"
+        }
+      },
+      {
+        "id": "zero-holi",
+        "es": "¡Holi!",
+        "en": "Hi there!",
+        "mood": "social",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet hola saludo buenos días guiño hello wave wink",
+        "prompt": {
+          "es": "¿Hay alguien por aquí?",
+          "en": "Anyone here?"
+        }
+      },
+      {
+        "id": "zero-un-cafe",
+        "es": "¿Un café?",
+        "en": "Coffee?",
+        "mood": "plans",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet tinto tintico pausa mañana coffee mug break",
+        "prompt": {
+          "es": "Nos queda media hora antes de entrar.",
+          "en": "We’ve got half an hour before we go in."
+        }
+      },
+      {
+        "id": "zero-te-extrano",
+        "es": "Te extraño",
+        "en": "I miss you",
+        "mood": "social",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet amor corazón cariño distancia love heart hug",
+        "prompt": {
+          "es": "Encontré una foto de nuestro primer viaje.",
+          "en": "I found a photo from our first trip."
+        }
+      },
+      {
+        "id": "zero-buenas-noches",
+        "es": "Buenas noches",
+        "en": "Good night",
+        "mood": "social",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet luna dormir sueño descanso feliz noche moon sleepy bedtime",
+        "prompt": {
+          "es": "Mañana seguimos con el chisme.",
+          "en": "We’ll catch up on the gossip tomorrow."
+        }
+      }
+    ]
+  },
+  {
+    "id": "modo-apps",
+    "name": "Modo apps",
+    "project": "Santi020k",
+    "color": "apricot",
+    "cover": ["lumen-ya-se", "postlens-esa-es"],
+    "es": "Lu de Lumen UI tiene una idea. PostLens pide otra foto, Between Contractions manda un abrazo y RoadScore ya quiere la revancha.",
+    "en": "Lu from Lumen UI has an idea. PostLens wants one more photo, Between Contractions sends a hug, and RoadScore wants a rematch.",
+    "extra": null,
+    "topics": [],
+    "stickers": [
+      {
+        "id": "lumen-ya-se",
+        "es": "¡Ya sé!",
+        "en": "I’ve got it!",
+        "mood": "dev",
+        "keywords": "Lumen UI Lu luz llama idea solución diseño código light flame solution design code",
+        "prompt": {
+          "es": "¿Cómo hacemos para que todo quepa en esa pantalla?",
+          "en": "How do we fit all that on one screen?"
+        }
+      },
+      {
+        "id": "lumen-lo-pienso",
+        "es": "Lo pienso",
+        "en": "Let me think",
+        "mood": "social",
+        "keywords": "Lumen UI Lu luz duda pensando pregunta quizás thinking question maybe",
+        "prompt": {
+          "es": "¿Y si pintamos la sala de morado?",
+          "en": "What if we painted the living room purple?"
+        }
+      },
+      {
+        "id": "lumen-quedo",
+        "es": "¡Quedó!",
+        "en": "It works!",
+        "mood": "dev",
+        "keywords": "Lumen UI Lu listo código diseño éxito funciona celebrar done code design success fixed",
+        "prompt": {
+          "es": "¿Ya se ve bien en el celular?",
+          "en": "Does it look good on mobile yet?"
+        }
+      },
+      {
+        "id": "lumen-sin-pilas",
+        "es": "Sin pilas",
+        "en": "Out of energy",
+        "mood": "no",
+        "keywords": "Lumen UI Lu batería agotado cansancio sueño descanso dormir battery tired exhausted sleep",
+        "prompt": {
+          "es": "¿Aguantás otro capítulo?",
+          "en": "Can you stay up for one more episode?"
+        }
+      },
+      {
+        "id": "postlens-esa-es",
+        "es": "¡Esa es!",
+        "en": "That’s the one!",
+        "mood": "yes",
+        "keywords": "PostLens cámara foto favorita elegir perfil camera photo favorite pick profile",
+        "prompt": {
+          "es": "¿Pongo esta de perfil?",
+          "en": "Should I use this as my profile picture?"
+        }
+      },
+      {
+        "id": "postlens-sonrei",
+        "es": "¡Sonreí!",
+        "en": "Smile!",
+        "mood": "social",
+        "keywords": "PostLens cámara foto sonrisa grupo flash selfie camera photo group picture",
+        "prompt": {
+          "es": "Ya estamos todos en la foto.",
+          "en": "Everyone’s in the shot now."
+        }
+      },
+      {
+        "id": "postlens-borra-esa",
+        "es": "Borrá esa",
+        "en": "Delete that one",
+        "mood": "no",
+        "keywords": "PostLens cámara foto pena vergüenza borrar eliminar camera photo embarrassed cringe",
+        "prompt": {
+          "es": "¿Subo la que saliste masticando?",
+          "en": "Should I post the one of you mid-bite?"
+        }
+      },
+      {
+        "id": "postlens-otra-mas",
+        "es": "Otra más",
+        "en": "One more",
+        "mood": "social",
+        "keywords": "PostLens cámara foto repetir porfa otra vez camera photo again please",
+        "prompt": {
+          "es": "Ya te tomé como treinta fotos.",
+          "en": "I’ve taken about thirty photos of you."
+        }
+      },
+      {
+        "id": "between-aqui-estoy",
+        "es": "Aquí estoy",
+        "en": "I’m here",
+        "mood": "social",
+        "keywords": "Between Contractions contracciones cronómetro abrazo apoyo compañía corazón timer hug support heart",
+        "prompt": {
+          "es": "¿Te quedás conmigo un ratico?",
+          "en": "Will you stay with me for a bit?"
+        }
+      },
+      {
+        "id": "between-respira",
+        "es": "Respirá",
+        "en": "Breathe",
+        "mood": "social",
+        "keywords": "Between Contractions contracciones cronómetro calma respirar pausa nervios timer calm breath pause",
+        "prompt": {
+          "es": "Tengo los nervios de punta.",
+          "en": "I’m a bundle of nerves."
+        }
+      },
+      {
+        "id": "between-ya-falta-poco",
+        "es": "Ya falta poco",
+        "en": "Almost there",
+        "mood": "social",
+        "keywords": "Between Contractions contracciones cronómetro ánimo espera paciencia pronto timer waiting soon",
+        "prompt": {
+          "es": "Siento que llevamos meses esperando.",
+          "en": "It feels like we’ve been waiting for months."
+        }
+      },
+      {
+        "id": "between-llego",
+        "es": "¡Llegó!",
+        "en": "Baby’s here!",
+        "mood": "celebrate",
+        "keywords": "Between Contractions contracciones cronómetro bebé nacimiento bienvenida familia timer newborn booties family",
+        "prompt": {
+          "es": "¿Ya podemos decir que somos tíos?",
+          "en": "Can we call ourselves aunt and uncle yet?"
+        }
+      },
+      {
+        "id": "roadscore-vamonos",
+        "es": "¡Vámonos!",
+        "en": "Let’s go!",
+        "mood": "plans",
+        "keywords": "RoadScore viaje carretera carro paseo salir maleta trip car drive suitcase",
+        "prompt": {
+          "es": "Maletas listas y tanque lleno.",
+          "en": "Bags packed and a full tank."
+        }
+      },
+      {
+        "id": "roadscore-falta-mucho",
+        "es": "¿Falta mucho?",
+        "en": "Are we there yet?",
+        "mood": "plans",
+        "keywords": "RoadScore viaje carretera carro trancón aburrimiento espera trip car traffic bored waiting",
+        "prompt": {
+          "es": "Apenas llevamos diez minutos en el carro.",
+          "en": "We’ve only been in the car for ten minutes."
+        }
+      },
+      {
+        "id": "roadscore-punto",
+        "es": "¡Punto!",
+        "en": "Point!",
+        "mood": "celebrate",
+        "keywords": "RoadScore viaje carro juego ganar trofeo victoria marcador trip car game win trophy score",
+        "prompt": {
+          "es": "Vos viste el carro amarillo primero.",
+          "en": "You spotted the yellow car first."
+        }
+      },
+      {
+        "id": "roadscore-revancha",
+        "es": "¿Revancha?",
+        "en": "Rematch?",
+        "mood": "plans",
+        "keywords": "RoadScore viaje carro juego reto otra ronda bandera trip car game challenge race flag",
+        "prompt": {
+          "es": "Te gané por un punto.",
+          "en": "I beat you by one point."
+        }
+      }
+    ]
+  },
+  {
+    "id": "modo-ci",
+    "name": "Modo CI",
+    "project": "Santi020k",
+    "color": "lagoon",
+    "cover": ["astro-doctor-a-ver", "quality-dale-merge"],
+    "es": "Astro Doctor le toma el pulso al proyecto, Pawl ordena el código y Quality corre las pruebas. ¿Todo en verde?",
+    "en": "Astro Doctor checks the project’s pulse, Pawl tidies up the code, and Quality runs the tests. Can we merge yet?",
+    "extra": null,
+    "topics": ["dev"],
+    "stickers": [
+      {
+        "id": "astro-doctor-a-ver",
+        "es": "A ver…",
+        "en": "Let’s see…",
+        "mood": "social",
+        "keywords": "Astro Doctor lupa revisar diagnóstico código astronauta magnifier review check code",
+        "prompt": {
+          "es": "¿Me ayudás a ver por qué carga tan lento?",
+          "en": "Can you help me figure out why it loads so slowly?"
+        }
+      },
+      {
+        "id": "astro-doctor-hay-un-bug",
+        "es": "Hay un bug",
+        "en": "Found a bug",
+        "mood": "no",
+        "keywords": "Astro Doctor error fallo problema diagnóstico mariquita issue problem warning ladybug",
+        "prompt": {
+          "es": "¿Por qué me llegaron dos correos si le di una sola vez?",
+          "en": "Why did I get two emails when I only clicked once?"
+        }
+      },
+      {
+        "id": "astro-doctor-tiene-pulso",
+        "es": "¡Tiene pulso!",
+        "en": "It’s alive!",
+        "mood": "celebrate",
+        "keywords": "Astro Doctor volvió servidor corazón funciona recuperación pulse heart server online recovery",
+        "prompt": {
+          "es": "¿Ya responde la página?",
+          "en": "Is the site responding again?"
+        }
+      },
+      {
+        "id": "astro-doctor-100",
+        "es": "100/100",
+        "en": "100/100",
+        "mood": "celebrate",
+        "keywords": "Astro Doctor cien puntaje perfecto diagnóstico rendimiento perfect score health performance",
+        "prompt": {
+          "es": "¿Cuánto sacamos después de optimizar las imágenes?",
+          "en": "What was our score after we optimized the images?"
+        }
+      },
+      {
+        "id": "pawl-alto-ahi",
+        "es": "¡Alto ahí!",
+        "en": "Hold it!",
+        "mood": "no",
+        "keywords": "Pawl lint código reglas frenar bloqueo trinquete stop wait rules ratchet",
+        "prompt": {
+          "es": "¿Y si desactivamos esa regla para que pase?",
+          "en": "What if we turn off that rule to get a pass?"
+        }
+      },
+      {
+        "id": "pawl-yo-lo-arreglo",
+        "es": "Yo lo arreglo",
+        "en": "I’ll fix it",
+        "mood": "yes",
+        "keywords": "Pawl lint formato arreglar llave herramienta ayuda fix formatting wrench help",
+        "prompt": {
+          "es": "¿Quién se encarga de corregir el formato?",
+          "en": "Who can clean up the formatting?"
+        }
+      },
+      {
+        "id": "pawl-eso-ya-estaba",
+        "es": "Eso ya estaba",
+        "en": "That was already there",
+        "mood": "meme",
+        "keywords": "Pawl lint advertencia anterior culpa código viejo baseline warning blame legacy code",
+        "prompt": {
+          "es": "¿De dónde salieron esas 84 advertencias?",
+          "en": "Where did those 84 warnings come from?"
+        }
+      },
+      {
+        "id": "pawl-en-orden",
+        "es": "¡En orden!",
+        "en": "All tidy!",
+        "mood": "yes",
+        "keywords": "Pawl lint formato limpio código listo aprobar clean formatting code ready thumbs up",
+        "prompt": {
+          "es": "¿Quedó una sola regla para las comillas?",
+          "en": "Are we down to one rule for quotation marks?"
+        }
+      },
+      {
+        "id": "quality-corriendo-tests",
+        "es": "Corriendo tests",
+        "en": "Running tests",
+        "mood": "social",
+        "keywords": "Quality pruebas validación ejecución espera progreso testing checks waiting progress",
+        "prompt": {
+          "es": "¿Cómo va el último cambio?",
+          "en": "How’s that last change coming along?"
+        }
+      },
+      {
+        "id": "quality-fallo-uno",
+        "es": "Falló uno",
+        "en": "One failed",
+        "mood": "meme",
+        "keywords": "Quality pruebas error fallo rojo llorar tests failure red crying",
+        "prompt": {
+          "es": "¿Pasaron los 500 tests?",
+          "en": "Did all 500 tests pass?"
+        }
+      },
+      {
+        "id": "quality-todo-en-verde",
+        "es": "¡Todo en verde!",
+        "en": "All green!",
+        "mood": "celebrate",
+        "keywords": "Quality pruebas éxito listo aprobado validación tests passed checks build success",
+        "prompt": {
+          "es": "¿Y ahora que corregimos el último error?",
+          "en": "How about now that we’ve fixed the last error?"
+        }
+      },
+      {
+        "id": "quality-dale-merge",
+        "es": "¡Dale merge!",
+        "en": "Merge it!",
+        "mood": "yes",
+        "keywords": "Quality listo aprobar integrar rama código PR approved ready branch pull request",
+        "prompt": {
+          "es": "Pasaron las pruebas y ya tenemos las dos aprobaciones.",
+          "en": "Tests passed and we’ve got both approvals."
+        }
+      }
+    ]
+  },
+  {
+    "id": "la-manada",
+    "name": "La manada",
+    "project": "Santi020k",
+    "color": "rose",
+    "cover": ["manada-llegamos", "noah-te-quiero"],
+    "es": "Noah trae la correa, Emma escucha la palabra «comida» y Kloeh ya tiene la pelota. ¿Salimos?",
+    "en": "Noah has the leash, Emma heard the word “food” and Kloeh already has the ball. Walk time?",
+    "extra": null,
+    "topics": ["pets"],
+    "stickers": [
+      {
+        "id": "noah-vamos",
+        "es": "¿Vamos?",
+        "en": "Shall we go?",
+        "mood": "plans",
+        "keywords": "mascotas perros perritos dogs pets Noah paseo parque correa salir walk leash park",
+        "prompt": {
+          "es": "Salió el sol.",
+          "en": "The sun’s out."
+        }
+      },
+      {
+        "id": "emma-dijeron-comida",
+        "es": "¿Dijeron comida?",
+        "en": "Did someone say food?",
+        "mood": "social",
+        "keywords": "mascotas perros perritos dogs pets Emma hambre orejas cena hungry dinner",
+        "prompt": {
+          "es": "Estamos pidiendo pizza.",
+          "en": "We’re ordering pizza."
+        }
+      },
+      {
+        "id": "kloeh-porfa",
+        "es": "Porfa",
+        "en": "Pretty please",
+        "mood": "social",
+        "keywords": "mascotas perros perritos dogs pets Kloeh por favor ojos ternura pedir begging eyes cute",
+        "prompt": {
+          "es": "¿Te guardo el último pedacito?",
+          "en": "Should I save you the last bite?"
+        }
+      },
+      {
+        "id": "manada-llegamos",
+        "es": "¡Llegamos!",
+        "en": "We’re here!",
+        "mood": "celebrate",
+        "keywords": "mascotas perros perritos dogs pets Noah Emma Kloeh grupo juntos trio llegada saludo arrival together",
+        "prompt": {
+          "es": "¿Ya están en la portería?",
+          "en": "Are you at the gate yet?"
+        }
+      },
+      {
+        "id": "noah-te-quiero",
+        "es": "Te quiero",
+        "en": "Love you",
+        "mood": "social",
+        "keywords": "mascotas perros perritos dogs pets Noah cariño corazón abrazo amor heart hug",
+        "prompt": {
+          "es": "Te dejé el desayuno listo.",
+          "en": "I made you breakfast."
+        }
+      },
+      {
+        "id": "emma-yo-no-fui",
+        "es": "Yo no fui",
+        "en": "Wasn’t me",
+        "mood": "meme",
+        "keywords": "mascotas perros perritos dogs pets Emma inocente culpa travesura cojín innocent guilty cushion",
+        "prompt": {
+          "es": "¿Quién dejó la sala llena de plumas?",
+          "en": "Who covered the living room in feathers?"
+        }
+      },
+      {
+        "id": "kloeh-ya-voy",
+        "es": "¡Ya voy!",
+        "en": "On my way!",
+        "mood": "plans",
+        "keywords": "mascotas perros perritos dogs pets Kloeh pelota correr parque juego ball play running",
+        "prompt": {
+          "es": "Te estamos esperando en la cancha.",
+          "en": "We’re waiting for you at the park."
+        }
+      },
+      {
+        "id": "manada-a-comer",
+        "es": "¡A comer!",
+        "en": "Let’s eat!",
+        "mood": "plans",
+        "keywords": "mascotas perros perritos dogs pets Noah Emma Kloeh hambre comida grupo juntos trio food hungry dinner",
+        "prompt": {
+          "es": "¿Qué hacemos primero?",
+          "en": "What should we do first?"
+        }
+      },
+      {
+        "id": "noah-cinco-minuticos",
+        "es": "Cinco minuticos",
+        "en": "Five more minutes",
+        "mood": "no",
+        "keywords": "mascotas perros perritos dogs pets Noah dormir siesta pereza almohada sleep nap snooze",
+        "prompt": {
+          "es": "¡Arriba, que ya son las siete!",
+          "en": "Wake up, it’s already seven!"
+        }
+      },
+      {
+        "id": "emma-como-asi",
+        "es": "¿Cómo así?",
+        "en": "What do you mean?",
+        "mood": "no",
+        "keywords": "mascotas perros perritos dogs pets Emma duda sospecha en serio confused skeptical really",
+        "prompt": {
+          "es": "Se me olvidó comprar los premios.",
+          "en": "I forgot to buy treats."
+        }
+      },
+      {
+        "id": "kloeh-conta-pues",
+        "es": "Contá pues",
+        "en": "Spill it",
+        "mood": "social",
+        "keywords": "mascotas perros perritos dogs pets Kloeh chisme oreja escuchar gossip curious tea",
+        "prompt": {
+          "es": "No sabés a quién me encontré.",
+          "en": "Guess who I ran into."
+        }
+      },
+      {
+        "id": "manada-abrazo",
+        "es": "¡Abrazo!",
+        "en": "Big hug!",
+        "mood": "social",
+        "keywords": "mascotas perros perritos dogs pets Noah Emma Kloeh grupo juntos trio cariño amor corazones love hearts together",
+        "prompt": {
+          "es": "Hoy fue un día difícil.",
+          "en": "It’s been a rough day."
+        }
+      }
+    ]
+  },
+  {
+    "id": "noah",
+    "name": "Noah",
+    "project": "Santi020k",
+    "color": "lime",
+    "cover": ["noah-buen-dia", "noah-sin-afan"],
+    "es": "Noah saluda con la pata, reclama su parte de la empanada y siempre tiene tiempo para ir al parque.",
+    "en": "Noah waves hello, wants a bite of your empanada and always has time for the park.",
+    "extra": null,
+    "topics": ["pets"],
+    "stickers": [
+      {
+        "id": "noah-buen-dia",
+        "es": "¡Buen día!",
+        "en": "Good morning!",
+        "mood": "social",
+        "keywords": "mascotas perros perritos dogs pets saludo hola sol pata buenos días guiño hello sunshine wave paw wink",
+        "prompt": {
+          "es": "¿Ya se despertaron?",
+          "en": "Is everyone awake yet?"
+        }
+      },
+      {
+        "id": "noah-y-mi-parte",
+        "es": "¿Y mi parte?",
+        "en": "Where’s my share?",
+        "mood": "social",
+        "keywords": "mascotas perros perritos dogs pets empanada comida hambre antojo compartir food snack hungry share",
+        "prompt": {
+          "es": "Nos comimos la última empanada.",
+          "en": "We ate the last empanada."
+        }
+      },
+      {
+        "id": "noah-al-parque",
+        "es": "¡Al parque!",
+        "en": "To the park!",
+        "mood": "plans",
+        "keywords": "mascotas perros perritos dogs pets pelota paseo correr jugar tenis ball walk outside play tennis",
+        "prompt": {
+          "es": "¿Dónde estrenamos la pelota?",
+          "en": "Where should we try out the new ball?"
+        }
+      },
+      {
+        "id": "noah-te-cuido",
+        "es": "Te cuido",
+        "en": "I’ve got you",
+        "mood": "social",
+        "keywords": "mascotas perros perritos dogs pets abrazo cariño amor estrella almohada cuidar hug love star pillow comfort",
+        "prompt": {
+          "es": "Hoy necesito un abrazo.",
+          "en": "I could use a hug today."
+        }
+      },
+      {
+        "id": "noah-perdon",
+        "es": "¿Perdón?",
+        "en": "Excuse me?",
+        "mood": "no",
+        "keywords": "mascotas perros perritos dogs pets duda sorpresa pregunta confundido en serio really confused what",
+        "prompt": {
+          "es": "Tenemos cita en la veterinaria en diez minutos.",
+          "en": "We’re due at the vet in ten minutes."
+        }
+      },
+      {
+        "id": "noah-que-oso",
+        "es": "¡Qué oso!",
+        "en": "So embarrassing!",
+        "mood": "meme",
+        "keywords": "mascotas perros perritos dogs pets pena vergüenza pata cara rubor blush facepalm awkward",
+        "prompt": {
+          "es": "Mandaste el audio al grupo de la familia.",
+          "en": "You sent that voice note to the family chat."
+        }
+      },
+      {
+        "id": "noah-no-me-digas",
+        "es": "No me digás",
+        "en": "No way!",
+        "mood": "meme",
+        "keywords": "mascotas perros perritos dogs pets sorpresa chisme asombro noticia surprised gossip shocked",
+        "prompt": {
+          "es": "¡Volvieron después de tres años!",
+          "en": "They got back together after three years!"
+        }
+      },
+      {
+        "id": "noah-que-pereza",
+        "es": "Qué pereza",
+        "en": "Can’t be bothered",
+        "mood": "no",
+        "keywords": "mascotas perros perritos dogs pets sueño cansancio descanso flojera aburrido sleepy tired lazy bored",
+        "prompt": {
+          "es": "Te toca lavar los platos.",
+          "en": "It’s your turn to do the dishes."
+        }
+      },
+      {
+        "id": "noah-vos-podes",
+        "es": "¡Vos podés!",
+        "en": "You’ve got this!",
+        "mood": "celebrate",
+        "keywords": "mascotas perros perritos dogs pets ánimo fuerza apoyo carrera deporte barra cheer support sports race",
+        "prompt": {
+          "es": "Mañana corro mi primera carrera.",
+          "en": "My first race is tomorrow."
+        }
+      },
+      {
+        "id": "noah-para-vos",
+        "es": "Para vos",
+        "en": "For you",
+        "mood": "social",
+        "keywords": "mascotas perros perritos dogs pets rosa flor regalo amor corazones detalle rose flower gift love hearts",
+        "prompt": {
+          "es": "¿Y esa rosa tan linda?",
+          "en": "Who’s that beautiful rose for?"
+        }
+      },
+      {
+        "id": "noah-aqui-estoy",
+        "es": "Aquí estoy",
+        "en": "I’m here",
+        "mood": "yes",
+        "keywords": "mascotas perros perritos dogs pets apoyo compañía escuchar presente disponible amigo support listen friend",
+        "prompt": {
+          "es": "¿Tenés un ratico para hablar?",
+          "en": "Do you have a minute to talk?"
+        }
+      },
+      {
+        "id": "noah-sin-afan",
+        "es": "Sin afán",
+        "en": "No rush",
+        "mood": "plans",
+        "keywords": "mascotas perros perritos dogs pets gafas sol tranquilo espera calma relax sunglasses cool chill",
+        "prompt": {
+          "es": "Voy diez minutos tarde.",
+          "en": "I’m running ten minutes late."
+        }
+      }
+    ]
+  },
+  {
+    "id": "modo-aleja",
+    "name": "Modo Aleja",
+    "project": "Santi020k",
+    "color": "periwinkle",
+    "cover": ["aleja-holaaa", "aleja-aja"],
+    "es": "Aleja saluda con un «¡Holaaa!», pide el resto del chisme y dice «Ya casi» mientras se pinta los labios.",
+    "en": "Aleja says “Heyyy!”, asks for the rest of the story and promises she’s almost ready while she puts on lipstick.",
+    "extra": null,
+    "topics": [],
+    "stickers": [
+      {
+        "id": "aleja-holaaa",
+        "es": "¡Holaaa!",
+        "en": "Heyyy!",
+        "mood": "social",
+        "keywords": "hola saludo buenas guiño paz estrellas hello hi wave wink peace sign",
+        "prompt": {
+          "es": "¿Quién se acaba de unir al grupo?",
+          "en": "Who just joined the group chat?"
+        }
+      },
+      {
+        "id": "aleja-aja",
+        "es": "Ajá…",
+        "en": "Uh-huh…",
+        "mood": "meme",
+        "keywords": "duda sospecha mirada sarcasmo ceja skeptical side eye doubt sure",
+        "prompt": {
+          "es": "Esta vez sí salí temprano, te lo juro.",
+          "en": "I swear I left early this time."
+        }
+      },
+      {
+        "id": "aleja-me-encanta",
+        "es": "Me encanta",
+        "en": "I love it",
+        "mood": "yes",
+        "keywords": "amor corazón abrazo feliz ternura gusta love heart hug happy adore",
+        "prompt": {
+          "es": "¿Qué te pareció la canción que te mandé?",
+          "en": "What did you think of the song I sent you?"
+        }
+      },
+      {
+        "id": "aleja-ni-loca",
+        "es": "¡Ni loca!",
+        "en": "No way!",
+        "mood": "no",
+        "keywords": "no rechazo susto miedo mano parar never nope stop scared",
+        "prompt": {
+          "es": "¿Nos subimos otra vez a la montaña rusa?",
+          "en": "Another ride on the roller coaster?"
+        }
+      },
+      {
+        "id": "aleja-y-despues",
+        "es": "¿Y después?",
+        "en": "And then?",
+        "mood": "social",
+        "keywords": "chisme historia llamada celular teléfono escuchar gossip story phone call listen",
+        "prompt": {
+          "es": "Justo cuando me iba, llegó mi ex.",
+          "en": "My ex showed up just as I was leaving."
+        }
+      },
+      {
+        "id": "aleja-por-fin",
+        "es": "¡Por fin!",
+        "en": "Finally!",
+        "mood": "celebrate",
+        "keywords": "alegría celebrar victoria logro fiesta feliz cheer win celebration joy success",
+        "prompt": {
+          "es": "¡Nos aprobaron las vacaciones!",
+          "en": "Our time off got approved!"
+        }
+      },
+      {
+        "id": "aleja-ya-casi",
+        "es": "Ya casi",
+        "en": "Almost ready",
+        "mood": "plans",
+        "keywords": "lista salir maquillaje labial espejo espera tarde lipstick makeup mirror wait late",
+        "prompt": {
+          "es": "Estoy abajo. ¿Ya bajás?",
+          "en": "I’m downstairs. Are you coming?"
+        }
+      },
+      {
+        "id": "aleja-no-puedo-mas",
+        "es": "No puedo más",
+        "en": "I’m wiped out",
+        "mood": "meme",
+        "keywords": "cansada sueño dormir almohada agotada descanso tired sleepy pillow exhausted rest",
+        "prompt": {
+          "es": "¿Vemos otro capítulo?",
+          "en": "One more episode?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "con-aleja",
+    "name": "Con Aleja",
+    "project": "Santi020k",
+    "color": "butter",
+    "cover": ["vos-y-yo", "besitos"],
+    "es": "Aleja tenía razón, Santi quiere saber el chisme y el bebé por fin se durmió.",
+    "en": "Aleja was right, Santi wants the gossip and the baby’s finally asleep.",
+    "extra": null,
+    "topics": [],
+    "stickers": [
+      {
+        "id": "vos-y-yo",
+        "es": "Vos y yo",
+        "en": "You and me",
+        "mood": "social",
+        "keywords": "pareja juntos amor corazón sonrisa couple together love heart smile",
+        "prompt": {
+          "es": "¿Quiénes vamos a la playa?",
+          "en": "Who’s going to the beach?"
+        }
+      },
+      {
+        "id": "te-lo-dije",
+        "es": "Te lo dije",
+        "en": "I told you so",
+        "mood": "meme",
+        "keywords": "sola razón aviso advertencia dedo solo right warned finger",
+        "prompt": {
+          "es": "Al final sí necesitaba el paraguas.",
+          "en": "Turns out I did need that umbrella."
+        }
+      },
+      {
+        "id": "que-chisme",
+        "es": "¿Qué chisme?",
+        "en": "What’s the gossip?",
+        "mood": "meme",
+        "keywords": "pareja celular sorpresa contar drama couple phone surprised gossip tea",
+        "prompt": {
+          "es": "Se salió del grupo y volvió a entrar.",
+          "en": "She left the group chat and came right back."
+        }
+      },
+      {
+        "id": "que-risa",
+        "es": "¡Qué risa!",
+        "en": "That’s hilarious!",
+        "mood": "social",
+        "keywords": "pareja carcajada lágrimas jajaja couple laughing funny tears lol",
+        "prompt": {
+          "es": "Le dije «mamá» a mi jefa.",
+          "en": "I called my boss “Mom.”"
+        }
+      },
+      {
+        "id": "de-cita",
+        "es": "¡De cita!",
+        "en": "Date night!",
+        "mood": "plans",
+        "keywords": "pareja cena plan salir gafas sol couple dinner sunglasses night out",
+        "prompt": {
+          "es": "¿Y ustedes para dónde van tan elegantes?",
+          "en": "Where are you two headed all dressed up?"
+        }
+      },
+      {
+        "id": "besitos",
+        "es": "Besitos",
+        "en": "Kisses",
+        "mood": "social",
+        "keywords": "sola beso amor corazones cariño despedida solo kiss love hearts goodbye",
+        "prompt": {
+          "es": "Me voy a dormir. Te quiero.",
+          "en": "I’m off to bed. Love you."
+        }
+      },
+      {
+        "id": "se-durmio",
+        "es": "Se durmió",
+        "en": "He’s asleep",
+        "mood": "social",
+        "keywords": "bebé mamá hijo siesta silencio luna dormir familia baby mom son nap quiet moon sleep family",
+        "prompt": {
+          "es": "¿Funcionó la canción de cuna?",
+          "en": "Did the lullaby work?"
+        }
+      },
+      {
+        "id": "somos-tres",
+        "es": "¡Somos tres!",
+        "en": "All three of us!",
+        "mood": "celebrate",
+        "keywords": "bebé mamá papá hijo juntos familia baby mom dad son together family",
+        "prompt": {
+          "es": "¿Para cuántos reservo?",
+          "en": "How many should I book for?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "modo-papa",
+    "name": "Modo papá",
+    "project": "Santi020k",
+    "color": "aqua",
+    "cover": ["somos-dos", "dormir"],
+    "es": "Santi y su bebé llevan corbatines a juego. Cuatro reacciones juntos y cuatro de papá a punta de café.",
+    "en": "Four reactions with Santi and his baby in matching bow ties, plus four from a dad running on coffee.",
+    "extra": null,
+    "topics": [],
+    "stickers": [
+      {
+        "id": "somos-dos",
+        "es": "¡Somos dos!",
+        "en": "Count us both in!",
+        "mood": "plans",
+        "keywords": "bebé hijo familia juntos vamos baby son family dad both join",
+        "prompt": {
+          "es": "¿Cuántos vienen al almuerzo?",
+          "en": "How many of you are coming for lunch?"
+        }
+      },
+      {
+        "id": "elegante",
+        "es": "¡Elegante!",
+        "en": "Looking sharp!",
+        "mood": "celebrate",
+        "keywords": "corbatín traje gala gafas guiño dad bow tie suit glasses wink fancy",
+        "prompt": {
+          "es": "¿Cómo me queda el traje?",
+          "en": "How do I look in this suit?"
+        }
+      },
+      {
+        "id": "shhh",
+        "es": "Shhh",
+        "en": "Shhh",
+        "mood": "no",
+        "keywords": "bebé hijo silencio siesta dormido luna baby son dad quiet hush nap sleeping",
+        "prompt": {
+          "es": "¿Puedo tocar el timbre?",
+          "en": "Can I ring the doorbell?"
+        }
+      },
+      {
+        "id": "dormir",
+        "es": "¿Dormir?",
+        "en": "Sleep?",
+        "mood": "meme",
+        "keywords": "trasnocho cansancio ojeras sueño noche dad sleep tired exhausted insomnia",
+        "prompt": {
+          "es": "¿Sí descansaste anoche?",
+          "en": "Did you get any rest last night?"
+        }
+      },
+      {
+        "id": "se-desperto",
+        "es": "¡Se despertó!",
+        "en": "He’s awake!",
+        "mood": "meme",
+        "keywords": "bebé hijo susto ruido siesta sorpresa baby son dad awake surprise noise",
+        "prompt": {
+          "es": "¿Alcanzamos a ver otro capítulo?",
+          "en": "Do we have time for one more episode?"
+        }
+      },
+      {
+        "id": "yo-me-encargo",
+        "es": "Yo me encargo",
+        "en": "I’ve got this",
+        "mood": "yes",
+        "keywords": "turno ayuda fuerza brazo listo dad help strong muscle flex shift",
+        "prompt": {
+          "es": "¿A quién le toca el próximo pañal?",
+          "en": "Who’s on diaper duty next?"
+        }
+      },
+      {
+        "id": "mi-vida",
+        "es": "Mi vida",
+        "en": "My little love",
+        "mood": "social",
+        "keywords": "bebé hijo beso amor ternura corazones familia baby son dad kiss love hearts family",
+        "prompt": {
+          "es": "¡Hoy te sonrió por primera vez!",
+          "en": "He smiled at you for the first time today!"
+        }
+      },
+      {
+        "id": "otro-cafe",
+        "es": "Otro café",
+        "en": "More coffee",
+        "mood": "plans",
+        "keywords": "tinto taza mañana cafeína risa brindar dad coffee espresso caffeine mug cheers",
+        "prompt": {
+          "es": "¿Qué te traigo para el turno de las tres?",
+          "en": "What can I bring you for the 3 a.m. shift?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "modo-santi",
+    "name": "Modo Santi",
+    "project": "Santi020k",
+    "color": "peach",
+    "cover": ["quiubo", "mil-gracias"],
+    "es": "Un saludo, un tintico y ocho maneras de contestarle al parche con el bigote de Santi.",
+    "en": "Say hi, grab a coffee and reply to the group chat with eight of Santi’s signature mustache reactions.",
+    "extra": null,
+    "topics": [],
+    "stickers": [
+      {
+        "id": "quiubo",
+        "es": "¡Quiubo!",
+        "en": "Hey there!",
+        "mood": "social",
+        "keywords": "hola saludo buenas hey hello wave wink",
+        "prompt": {
+          "es": "¿Quién anda por acá?",
+          "en": "Anyone around?"
+        }
+      },
+      {
+        "id": "que-chimba",
+        "es": "¡Qué chimba!",
+        "en": "That’s awesome!",
+        "mood": "celebrate",
+        "keywords": "genial brutal estrellas emoción amazing excited stars",
+        "prompt": {
+          "es": "¡Nos ganamos las entradas!",
+          "en": "We won tickets!"
+        }
+      },
+      {
+        "id": "uy-no",
+        "es": "Uy, no",
+        "en": "Oh no",
+        "mood": "no",
+        "keywords": "susto pena miedo oops yikes panic",
+        "prompt": {
+          "es": "Le mandé el chisme al del chisme.",
+          "en": "I sent the gossip to the guy it was about."
+        }
+      },
+      {
+        "id": "un-tintico",
+        "es": "Un tintico",
+        "en": "A little coffee",
+        "mood": "plans",
+        "keywords": "tinto café cafecito mañana sueño morning mug caffeine",
+        "prompt": {
+          "es": "¿Qué te hace falta para arrancar?",
+          "en": "What do you need to get going?"
+        }
+      },
+      {
+        "id": "jajaja",
+        "es": "Jajaja",
+        "en": "Hahaha",
+        "mood": "social",
+        "keywords": "risa lágrimas lol funny laughing tears",
+        "prompt": {
+          "es": "Dije «te amo» al colgar con soporte.",
+          "en": "I said “love you” at the end of a support call."
+        }
+      },
+      {
+        "id": "mil-gracias",
+        "es": "¡Mil gracias!",
+        "en": "Thanks a million!",
+        "mood": "social",
+        "keywords": "corazón abrazo amor agradecido thank you grateful love heart hug",
+        "prompt": {
+          "es": "Te guardé la última empanada.",
+          "en": "I saved you the last empanada."
+        }
+      },
+      {
+        "id": "me-apunto",
+        "es": "Me apunto",
+        "en": "Count me in",
+        "mood": "plans",
+        "keywords": "sí dale plan pulgar thumbs up yes join",
+        "prompt": {
+          "es": "¿Quién se anima a salir en bici el domingo?",
+          "en": "Who’s up for a bike ride on Sunday?"
+        }
+      },
+      {
+        "id": "en-serio",
+        "es": "¿En serio?",
+        "en": "Seriously?",
+        "mood": "no",
+        "keywords": "duda sospecha increíble really skeptical doubt",
+        "prompt": {
+          "es": "Movieron la reunión para las seis de la mañana.",
+          "en": "They moved the meeting to six in the morning."
+        }
+      }
+    ]
+  },
+  {
+    "id": "modo-dev",
+    "name": "Modo dev",
+    "project": "Santi020k",
+    "color": "sky",
+    "cover": ["a-produccion", "se-cayo"],
+    "es": "Del «en local sirve» al «se cayó». Ocho respuestas para el chat del equipo cuando alguien despliega un viernes.",
+    "en": "From “works on my machine” to “it’s down”. Eight replies for the team chat when someone ships on Friday.",
+    "extra": null,
+    "topics": ["dev"],
+    "stickers": [
+      {
+        "id": "ya-quedo",
+        "es": "¡Ya quedó!",
+        "en": "It’s fixed!",
+        "mood": "celebrate",
+        "keywords": "listo arreglado cambio aprobado done shipped success",
+        "prompt": {
+          "es": "¿Pudiste arreglar el botón?",
+          "en": "Did you fix the button?"
+        }
+      },
+      {
+        "id": "en-local-sirve",
+        "es": "En local sirve",
+        "en": "Works on my machine",
+        "mood": "meme",
+        "keywords": "funciona computador error bug localhost laptop",
+        "prompt": {
+          "es": "En producción sigue saliendo en blanco.",
+          "en": "It’s still blank in production."
+        }
+      },
+      {
+        "id": "a-produccion",
+        "es": "A producción",
+        "en": "Ship it",
+        "mood": "celebrate",
+        "keywords": "cohete desplegar viernes subir deploy release production rocket",
+        "prompt": {
+          "es": "Pasaron todas las pruebas.",
+          "en": "All tests passed."
+        }
+      },
+      {
+        "id": "se-cayo",
+        "es": "Se cayó",
+        "en": "It’s down",
+        "mood": "no",
+        "keywords": "fuego servidor error caída outage crash fire server incident",
+        "prompt": {
+          "es": "¿Cómo va el lanzamiento?",
+          "en": "How’s the launch going?"
+        }
+      },
+      {
+        "id": "lo-reviso",
+        "es": "Lo reviso",
+        "en": "I’ll take a look",
+        "mood": "yes",
+        "keywords": "lupa revisar código pull request PR review check investigate",
+        "prompt": {
+          "es": "¿Le echás un ojo a mi PR?",
+          "en": "Can you take a look at my PR?"
+        }
+      },
+      {
+        "id": "era-la-cache",
+        "es": "Era la caché",
+        "en": "It was the cache",
+        "mood": "meme",
+        "keywords": "navegador error culpa browser bug refresh",
+        "prompt": {
+          "es": "¿Qué era al final?",
+          "en": "What was it in the end?"
+        }
+      },
+      {
+        "id": "y-los-tests",
+        "es": "¿Y los tests?",
+        "en": "What about the tests?",
+        "mood": "no",
+        "keywords": "pruebas código calidad testing coverage unit review",
+        "prompt": {
+          "es": "Ya está listo para subir.",
+          "en": "It’s ready to ship."
+        }
+      },
+      {
+        "id": "un-cambio-mas",
+        "es": "Un cambio más",
+        "en": "One more change",
+        "mood": "meme",
+        "keywords": "sueño cansancio noche programar commit tired midnight coding",
+        "prompt": {
+          "es": "Son las dos de la mañana. ¿Seguís ahí?",
+          "en": "It’s two in the morning. Still there?"
+        }
+      }
+    ]
+  },
+  {
     "id": "el-duo",
     "name": "El Dúo",
     "project": "El Culto",

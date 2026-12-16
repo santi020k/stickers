@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "santi020k.vscode-dep-beacon",
+    "biomejs.biome",
+    "streetsidesoftware.code-spell-checker",
+    "astro-build.astro-vscode"
+  ]
+}

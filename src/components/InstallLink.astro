@@ -1,0 +1,29 @@
+---
+import ButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
+import Icon from '@santi020k/lumen-astro/components/Icon'
+import links from '../data/sticker-maker.json'
+import { type Locale, type Pack, route } from '../lib/catalog'
+import { copy } from '../lib/copy'
+
+interface Props {
+  lang: Locale
+  pack: Pack
+  card?: boolean
+  extra?: boolean
+}
+const { lang, pack, card, extra } = Astro.props
+const t = copy[lang]
+const published: Readonly<Record<string, string | undefined>> = links
+const id = extra && pack.extra ? pack.extra.file.replace(/\.wastickers$/u, '') : pack.id
+const href = published[id] ?? (card ? `${route(lang, pack)}#guide` : '#guide')
+const label = extra ? t.installExtra : t.install
+---
+
+<ButtonLink
+  class="install-pack"
+  href={href}
+  ariaLabel={card ? `${label} · ${pack.name}` : label}
+>
+  {!card && <Icon name="message-circle-plus" />}
+  {label}
+</ButtonLink>

@@ -1,12 +1,15 @@
 import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 import { unzipSync } from 'fflate'
+import stickerMaker from '../src/data/sticker-maker.json' with { type: 'json' }
 import { all, home, imageUrl, packs, packUrl, route } from '../src/lib/catalog'
 import { copy } from '../src/lib/copy'
 
+const published: Readonly<Record<string, string | undefined>> = stickerMaker
+
 for (const lang of ['es', 'en'] as const) {
   const t = copy[lang]
-  test(`${lang} gallery links to the three original packs and individual files`, async ({ page, request }) => {
+  test(`${lang} gallery links to every pack and its individual files`, async ({ page, request }) => {
     const errors: string[] = []
     page.on('pageerror', error => errors.push(error.message))
     await page.goto(home(lang))
@@ -15,11 +18,15 @@ for (const lang of ['es', 'en'] as const) {
     await expect(page.locator('.ui-icon:empty')).toHaveCount(0)
     await expect(page.getByRole('heading', { level: 1 })).toContainText(t.heading)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-    await Array.fromAsync(packs, async pack => {
+    await Array.fromAsync(packs, async (pack, packIndex) => {
+      // Chromium can suppress downloads after ten rapid clicks on the same page.
+      if (packIndex > 0 && packIndex % 10 === 0) await page.reload()
       await expect(page.getByRole('link', { name: `${t.open} · ${pack.name}` })).toHaveAttribute(
         'href',
         route(lang, pack)
       )
+      const install = page.getByRole('link', { name: `${t.install} · ${pack.name}`, exact: true })
+      await expect(install).toHaveAttribute('href', published[pack.id] ?? `${route(lang, pack)}#guide`)
       const [download] = await Promise.all([
         page.waitForEvent('download'),
         page.getByRole('link', { name: `${t.download} · ${pack.name}` }).click()
@@ -50,12 +57,12 @@ for (const lang of ['es', 'en'] as const) {
     await page.keyboard.press('ArrowLeft')
     await expect(dialog.locator('#position')).toHaveText(`${all.length} / ${all.length}`)
     await dialog.getByRole('button', { name: t.next }).click()
-    await expect(dialog.locator('#picture img')).toHaveAttribute('src', '/stickers/fiesta.webp')
+    await expect(dialog.locator('#picture img')).toHaveAttribute('src', '/stickers/quiubo.webp')
     const [download] = await Promise.all([
       page.waitForEvent('download'),
       dialog.getByRole('link', { name: t.save }).click()
     ])
-    expect(download.suggestedFilename()).toBe('santi020k-fiesta.webp')
+    expect(download.suggestedFilename()).toBe('santi020k-quiubo.webp')
     await page.keyboard.press('Escape')
     await expect(dialog).not.toBeVisible()
     await page.goto(`${home(lang)}#sticker-tengo-otra-idea`)
@@ -88,6 +95,133 @@ for (const lang of ['es', 'en'] as const) {
     await page.locator('#clear').click()
     await expect(matches).toHaveCount(all.length)
   })
+  test(`${lang} finds Santi020k packs and filters developer reactions`, async ({ page }) => {
+    await page.goto(home(lang))
+    const search = page.getByRole('searchbox')
+    const results = page.locator('.tile:visible')
+    await search.fill('Santi020k')
+    await expect(results).toHaveCount(104)
+    await page.getByRole('button', { name: 'Dev', exact: true }).click()
+    await expect(results).toHaveCount(25)
+    await expect(page.locator('[data-pack="Zero"]:visible')).toHaveCount(3)
+    await expect(page.locator('[data-pack="Modo apps"]:visible')).toHaveCount(2)
+    await expect(page.locator('[data-pack="Modo CI"]:visible')).toHaveCount(12)
+    await expect(page.locator('[data-pack="Modo dev"]:visible')).toHaveCount(8)
+    await search.fill('cache')
+    await expect(results).toHaveCount(1)
+    await expect(results).toHaveAttribute('data-id', 'era-la-cache')
+    await results.locator('.sticker').click()
+    const preview = page.getByRole('dialog')
+    await expect(preview.locator('#source')).toHaveText('Modo dev')
+    await expect(preview.locator('#next')).toBeDisabled()
+    await preview.locator('#source').click()
+    await expect(page).toHaveURL(`${home(lang)}packs/modo-dev/`)
+    await expect(page.locator('.tile')).toHaveCount(8)
+  })
+  for (const pack of [
+    {
+      name: 'Modo apps',
+      id: 'modo-apps',
+      projects: { 'Lumen UI': 'lumen', PostLens: 'postlens', 'Between Contractions': 'between', RoadScore: 'roadscore' }
+    },
+    {
+      name: 'Modo CI',
+      id: 'modo-ci',
+      projects: { 'Astro Doctor': 'astro-doctor', Pawl: 'pawl', Quality: 'quality' }
+    }
+  ] as const) {
+    test(`${lang} finds four ${pack.name} stickers per project and opens a shared reaction`, async ({ page }) => {
+      await page.goto(home(lang))
+      const results = page.locator('.tile:visible')
+      await Array.fromAsync(Object.entries(pack.projects), async ([name, prefix]) => {
+        await page.getByRole('searchbox').fill(name)
+        await expect(results).toHaveCount(4)
+        await expect(page.locator(`[data-pack="${pack.name}"][data-id^="${prefix}-"]:visible`)).toHaveCount(4)
+      })
+      const id = await results.first().getAttribute('data-id')
+      await page.goto(`${home(lang)}#sticker-${id}`)
+      const preview = page.getByRole('dialog')
+      await expect(preview.locator('#save')).toHaveAttribute('download', `santi020k-${id}.webp`)
+      await preview.locator('#source').click()
+      await expect(page).toHaveURL(`${home(lang)}packs/${pack.id}/`)
+      await expect(page.locator('.detail .primary')).toHaveAttribute('href', `/downloads/${pack.id}.wastickers`)
+    })
+  }
+  test(`${lang} distinguishes Aleja’s solo pack from the family reactions`, async ({ page }) => {
+    await page.goto(home(lang))
+    const search = page.getByRole('searchbox')
+    const results = page.locator('.tile:visible')
+    const baby = lang === 'es' ? 'bebé' : 'baby'
+    await search.fill(baby)
+    await expect(results).toHaveCount(7)
+    await expect(page.locator('[data-pack="Modo apps"]:visible')).toHaveCount(1)
+    await search.fill('Aleja')
+    await expect(results).toHaveCount(16)
+    await Array.fromAsync(['Modo Aleja', 'Con Aleja'], async name => {
+      await search.fill(name)
+      await expect(results).toHaveCount(8)
+      await expect(page.locator(`[data-pack="${name}"]:visible`)).toHaveCount(8)
+    })
+    await search.fill(`Aleja ${baby}`)
+    await expect(results).toHaveCount(2)
+    await expect(page.locator('[data-pack="Con Aleja"]:visible')).toHaveCount(2)
+    await search.fill('modo papa')
+    await expect(results).toHaveCount(8)
+    await expect(page.locator('[data-pack="Modo papá"]:visible')).toHaveCount(8)
+    await search.fill(`modo papa ${baby}`)
+    await expect(results).toHaveCount(4)
+    await page.locator('[data-id="somos-dos"] .sticker').click()
+    await expect(page.locator('#source')).toHaveAttribute('href', `${home(lang)}packs/modo-papa/`)
+    await expect(page.locator('#save')).toHaveAttribute('download', 'santi020k-somos-dos.webp')
+  })
+  test(`${lang} finds the mascot, all three dogs and their shared reactions`, async ({ page }) => {
+    await page.goto(home(lang))
+    const search = page.getByRole('searchbox')
+    const results = page.locator('.tile:visible')
+    await page.locator('[data-filter="pets"]').click()
+    await expect(results).toHaveCount(36)
+    await search.fill('Zero')
+    await expect(results).toHaveCount(12)
+    await search.fill('404')
+    await expect(results).toHaveAttribute('data-id', 'zero-no-aparece')
+    await Array.fromAsync(['Noah', 'Emma', 'Kloeh'], async name => {
+      await search.fill(name)
+      await expect(results).toHaveCount(name === 'Noah' ? 18 : 6)
+      await expect(page.locator(`[data-pack="La manada"][data-id^="${name.toLowerCase()}-"]:visible`)).toHaveCount(3)
+      await expect(page.locator('[data-id^="manada-"]:visible')).toHaveCount(3)
+    })
+    await search.fill('Emma comida')
+    await page.locator('[data-id="emma-dijeron-comida"] .sticker').click()
+    await expect(page.locator('#source')).toHaveText('La manada')
+    await expect(page.locator('#save')).toHaveAttribute('download', 'santi020k-emma-dijeron-comida.webp')
+  })
+  test(`${lang} opens Noah’s solo collection from a matching reaction`, async ({ page }) => {
+    await page.goto(home(lang))
+    await page.getByRole('searchbox').fill(lang === 'es' ? 'Noah empanada' : 'Noah snack')
+    const result = page.locator('.tile:visible')
+    await expect(result).toHaveAttribute('data-id', 'noah-y-mi-parte')
+    await result.locator('.sticker').click()
+    await expect(page.locator('#save')).toHaveAttribute('download', 'santi020k-noah-y-mi-parte.webp')
+    await page.locator('#source').click()
+    await expect(page).toHaveURL(`${home(lang)}packs/noah/`)
+    await expect(page.locator('.tile')).toHaveCount(12)
+    await expect(page.locator('.tile[data-pack="Noah"][data-id^="noah-"]')).toHaveCount(12)
+  })
+  test(`${lang} pack controls reveal more collections and return to Zero`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(home(lang))
+    const prev = page.getByRole('button', { name: t.previousPacks })
+    const next = page.getByRole('button', { name: t.nextPacks })
+    const first = page.locator('.pack').first()
+    await expect(prev).toBeDisabled()
+    await expect(first).toBeInViewport({ ratio: 0.95 })
+    await next.click()
+    await expect(prev).toBeEnabled()
+    await expect(first).not.toBeInViewport({ ratio: 0.5 })
+    await prev.click()
+    await expect(prev).toBeDisabled()
+    await expect(first).toBeInViewport({ ratio: 0.95 })
+  })
   test(`${lang} pack pages keep the installation guide and Council add-on accessible`, async ({ page }) => {
     await Array.fromAsync(packs, async pack => {
       await page.goto(route(lang, pack))
@@ -98,13 +232,26 @@ for (const lang of ['es', 'en'] as const) {
         route(lang === 'es' ? 'en' : 'es', pack)
       )
       await expect(page.locator('.detail .primary')).toHaveAttribute('href', packUrl(pack))
+      const install = page.locator('.detail .actions .install-pack')
+      await expect(install).toHaveAccessibleName(t.install)
+      await expect(install).toHaveAttribute('href', published[pack.id] ?? '#guide')
       await page.locator('nav .guide-link').click()
       const dialog = page.getByRole('dialog')
       await expect(dialog).toContainText('Sticker Maker Studio')
       await expect(dialog).toContainText('Android')
+      await expect(dialog.locator(`[download="${pack.id}.wastickers"]`)).toHaveAttribute('href', packUrl(pack))
+      if (pack.extra) {
+        await expect(dialog.getByRole('link', { name: t.extra })).toHaveAttribute(
+          'href',
+          `/downloads/${pack.extra.file}`
+        )
+      }
       await dialog.getByRole('button', { name: t.close }).click()
       await expect(dialog).not.toBeVisible()
       if (pack.extra) {
+        const extra = page.locator('.addition .install-pack')
+        await expect(extra).toHaveAccessibleName(t.installExtra)
+        await expect(extra).toHaveAttribute('href', published[pack.extra.file.replace('.wastickers', '')] ?? '#guide')
         const [download] = await Promise.all([
           page.waitForEvent('download'),
           page.getByRole('link', { name: t.extra }).click()
@@ -112,6 +259,20 @@ for (const lang of ['es', 'en'] as const) {
         expect(download.suggestedFilename()).toBe(pack.extra.file)
       }
     })
+  })
+
+  test(`${lang} install leads to the chosen pack even before Sticker Maker approval`, async ({ page }) => {
+    const pack = packs.find(item => !published[item.id])
+    if (!pack) return
+    await page.goto(home(lang))
+    await page.getByRole('link', { name: `${t.install} · ${pack.name}`, exact: true }).click()
+    await expect(page).toHaveURL(`${route(lang, pack)}#guide`)
+    const guide = page.locator('#install')
+    await expect(guide).toBeVisible()
+    await expect(guide.locator(`a[download="${pack.id}.wastickers"]`)).toHaveAttribute('href', packUrl(pack))
+    await guide.getByRole('button', { name: t.close }).click()
+    await page.locator('.detail .actions .install-pack').click()
+    await expect(guide).toBeVisible()
   })
 }
 
@@ -139,9 +300,16 @@ test('pack downloads, individual links and instructions work without scripts', a
   const page = await context.newPage()
   await page.goto('/')
   await expect(page.locator('.pack .round')).toHaveCount(packs.length)
+  await expect(page.locator('.pack .install-pack')).toHaveCount(packs.length)
   await expect(page.locator('.sticker[download]')).toHaveCount(all.length)
   await expect(page.locator('#guide')).toBeVisible()
   await expect(page.locator('.interactive:visible')).toHaveCount(0)
+  const pack = packs.find(item => !published[item.id])
+  if (pack) {
+    await page.getByRole('link', { name: `${copy.es.install} · ${pack.name}`, exact: true }).click()
+    await expect(page).toHaveURL(`${route('es', pack)}#guide`)
+    await expect(page.locator(`#guide a[download="${pack.id}.wastickers"]`)).toHaveAttribute('href', packUrl(pack))
+  }
   await context.close()
 })
 

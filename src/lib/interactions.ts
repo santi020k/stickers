@@ -42,6 +42,32 @@ const prev = get('#previous', HTMLButtonElement)
 const night = get('#night', HTMLButtonElement)
 const guide = get('#install', HTMLDialogElement)
 const onHome = Boolean(document.querySelector('.featured'))
+
+function setupPacks() {
+  const row = get('#packs', HTMLElement)
+  const previous = get('#packs-prev', HTMLButtonElement)
+  const forward = get('#packs-next', HTMLButtonElement)
+  const sync = () => {
+    previous.disabled = row.scrollLeft <= 1
+    forward.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1
+  }
+  const scroll = (direction: number) => {
+    const first = get('.pack', HTMLElement)
+    const second = first.nextElementSibling
+    if (!(second instanceof HTMLElement)) return
+    const step = second.offsetLeft - first.offsetLeft
+    const visible = Math.max(1, Math.floor(row.clientWidth / step))
+    row.scrollBy({ left: direction * visible * step })
+  }
+  previous.addEventListener('click', () => scroll(-1))
+  forward.addEventListener('click', () => scroll(1))
+  row.addEventListener('scroll', sync)
+  new ResizeObserver(sync).observe(row)
+  sync()
+}
+
+if (onHome) setupPacks()
+
 let saved = readSaved()
 let filter = 'all'
 let matches = cards
@@ -238,7 +264,7 @@ document.addEventListener('keydown', event => {
 })
 if (typeof guide.showModal === 'function') {
   guide.append(get('#guide', HTMLElement))
-  for (const link of document.querySelectorAll('.guide-link')) {
+  for (const link of document.querySelectorAll('a[href="#guide"]')) {
     link.setAttribute('aria-haspopup', 'dialog')
     link.addEventListener('click', event => {
       event.preventDefault()
