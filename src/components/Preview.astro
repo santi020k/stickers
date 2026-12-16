@@ -10,7 +10,8 @@ import { copy } from '../lib/copy'
 interface Props {
   lang: Locale
 }
-const t = copy[Astro.props.lang]
+const { lang } = Astro.props
+const t = copy[lang]
 ---
 
 <Dialog id="preview" aria-labelledby="caption" closedby="any">
@@ -43,7 +44,7 @@ const t = copy[Astro.props.lang]
   </div>
   <div class="caption-line">
     <div>
-      <a id="source" href="/"></a>
+      <a id="source" href={lang === 'en' ? '/en/' : '/'}>{t.allPacks}</a>
       <h2 aria-live="polite" id="caption">
         {t.preview}
       </h2>

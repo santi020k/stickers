@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreBinaries": ["quality"],
+  "entry": [
+    "src/pages/**/*.astro",
+    "src/components/**/*.astro",
+    "pawl.config.mjs",
+    "og.audit.config.mjs",
+    "scripts/generate-og-images.mjs",
+    "scripts/*.test.mjs",
+    "tests/**/*.ts"
+  ]
+}

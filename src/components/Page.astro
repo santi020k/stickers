@@ -1,14 +1,18 @@
 ---
+import Button from '@santi020k/lumen-astro/components/Button'
 import ButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
 import Dialog from '@santi020k/lumen-astro/components/Dialog'
 import DialogClose from '@santi020k/lumen-astro/components/DialogClose'
 import Icon from '@santi020k/lumen-astro/components/Icon'
 import Image from '@santi020k/lumen-astro/components/Image'
 import SkipLink from '@santi020k/lumen-astro/components/SkipLink'
+import MetadataHead from '@santi020k/og/astro/head'
+import { composeJsonLd, serializeJsonLd, webPageSchema } from '@santi020k/og/schema'
+import manifest from '../../public/og/manifest.json'
 import { home, type Locale, type Pack, packs, packUrl, route } from '../lib/catalog'
 import { copy } from '../lib/copy'
-import { Artwork, Gallery, Guide, Preview } from './index'
-import '../styles/site.css'
+import { Artwork, Gallery, Guide, InstallLink, Preview } from './index'
+import '../styles'
 
 interface Props {
   lang: Locale
@@ -16,10 +20,32 @@ interface Props {
 }
 const { lang, pack } = Astro.props
 const t = copy[lang]
-const pageTitle = `${pack ? `${pack.name} · ` : ''}Stickers by Santi020k`
-const pageUrl = new URL(route(lang, pack), Astro.site)
-const description = pack ? pack[lang] : t.description
-const image = new URL('/share.png', Astro.site)
+const site = { siteName: 'Stickers by Santi020k', siteUrl: Astro.site ?? Astro.url.origin }
+const card = manifest.routes['/']
+const image = card.images.find(candidate => candidate.primary)
+if (!image?.url) throw new Error('Missing social image. Run pnpm run generate:og.')
+const page = {
+  title: `${pack ? `${pack.name} · ` : ''}${lang === 'es' ? 'Stickers de Santi020k' : site.siteName}`,
+  description: pack ? pack[lang] : t.description,
+  pathname: route(lang, pack),
+  locale: lang === 'es' ? 'es_CO' : 'en_US',
+  alternateLocales: [lang === 'es' ? 'en_US' : 'es_CO'],
+  alternates: [
+    { language: 'es', href: route('es', pack) },
+    { language: 'en', href: route('en', pack) },
+    { language: 'x-default', href: route('es', pack) }
+  ],
+  image: { alt: card.alt, url: image.url, width: image.width, height: image.height }
+}
+const schema = webPageSchema({
+  type: 'CollectionPage',
+  name: page.title,
+  description: page.description,
+  inLanguage: lang,
+  url: new URL(page.pathname, site.siteUrl),
+  image: new URL(image.url, site.siteUrl)
+})
+const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
 ---
 
 <!doctype html>
@@ -27,20 +53,10 @@ const image = new URL('/share.png', Astro.site)
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{pageTitle}</title>
-    <meta name="description" content={description} />
+    <MetadataHead {page} {site} />
     <meta name="theme-color" content="#faf9f6" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="canonical" href={pageUrl} />
-    <link rel="alternate" hreflang="es" href={new URL(route('es', pack), Astro.site)} />
-    <link rel="alternate" hreflang="en" href={new URL(route('en', pack), Astro.site)} />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={pageUrl} />
-    <meta property="og:image" content={image} />
-    <meta property="og:image:alt" content="Fede & Lito · El Culto" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={serializeJsonLd(composeJsonLd(schema))} />
   </head>
   <body>
     <SkipLink href="#main">{t.skip}</SkipLink>
@@ -56,24 +72,26 @@ const image = new URL('/share.png', Astro.site)
             <Icon name="circle-question-mark" />
             <span>{t.help}</span>
           </a>
-          <a class="saved interactive" href={home(lang) + '#favorites'} aria-label={t.favorites}>
+          <a class="saved interactive" href={`${home(lang)}#favorites`} aria-label={t.favorites}>
             <Icon name="heart" />
             <span>{t.favorites}</span>
             <span id="liked-total"></span>
           </a>
-          <div class="languages" role="group" aria-label={t.language}>
+          <ul class="languages" aria-label={t.language}>
             {(['es', 'en'] as const).map(locale => (
-              <a
-                href={route(locale, pack)}
-                hreflang={locale}
-                lang={locale}
-                aria-label={locale === 'en' ? 'English' : 'Español'}
-                aria-current={locale === lang ? 'page' : undefined}
-              >
-                {locale.toUpperCase()}
-              </a>
+              <li>
+                <a
+                  href={route(locale, pack)}
+                  hreflang={locale}
+                  lang={locale}
+                  aria-label={locale === 'en' ? 'English' : 'Español'}
+                  aria-current={locale === lang ? 'page' : undefined}
+                >
+                  {locale.toUpperCase()}
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </nav>
       </div>
     </header>
@@ -84,7 +102,7 @@ const image = new URL('/share.png', Astro.site)
             <Icon name="arrow-left" />
             {t.allPacks}
           </a>
-          <div class={'hero ' + pack.color}>
+          <div class:list={['hero', pack.color]}>
             <Artwork pack={pack} />
             <div class="hero-content">
               <p class="metadata">
@@ -93,21 +111,19 @@ const image = new URL('/share.png', Astro.site)
               <h1>{pack.name}</h1>
               <p>{pack[lang]}</p>
               <div class="actions">
-                <ButtonLink class="primary" href={packUrl(pack)} download={pack.id + '.wastickers'}>
+                <InstallLink lang={lang} pack={pack} />
+                <ButtonLink class="primary" href={packUrl(pack)} download={`${pack.id}.wastickers`}>
                   <Icon name="download" />
                   {t.download}
                 </ButtonLink>
-                <a class="guide-link" aria-label={t.help} href="#guide">
-                  {t.help}
-                  <Icon name="circle-question-mark" />
-                </a>
               </div>
             </div>
           </div>
           {pack.extra && (
             <div class="addition">
               <span>{t.extraNote}</span>
-              <a href={'/downloads/' + pack.extra.file} download={pack.extra.file}>
+              <InstallLink lang={lang} pack={pack} extra />
+              <a href={`/downloads/${pack.extra.file}`} download={pack.extra.file}>
                 <Icon name="download" />
                 {t.extra}
               </a>
@@ -143,11 +159,19 @@ const image = new URL('/share.png', Astro.site)
               </svg>
               {t.installTitle}
             </span>
+            <div class="pack-controls interactive">
+              <Button id="packs-prev" aria-controls="packs" aria-label={t.previousPacks} variant="outline" size="icon">
+                <Icon name="chevron-left" />
+              </Button>
+              <Button id="packs-next" aria-controls="packs" aria-label={t.nextPacks} variant="outline" size="icon">
+                <Icon name="chevron-right" />
+              </Button>
+            </div>
           </div>
-          <div class="packs">
+          <div class="packs" id="packs">
             {packs.map(set => (
-              <article class={'pack ' + set.color}>
-                <a class="pack-link" aria-label={t.open + ' · ' + set.name} href={route(lang, set)}>
+              <article class:list={['pack', set.color]}>
+                <a class="pack-link" aria-label={`${t.open} · ${set.name}`} href={route(lang, set)}>
                   <Artwork pack={set} />
                   <div class="summary">
                     <h2>{set.name}</h2>
@@ -156,16 +180,19 @@ const image = new URL('/share.png', Astro.site)
                     </p>
                   </div>
                 </a>
-                <ButtonLink
-                  class="round"
-                  variant="unstyled"
-                  ariaLabel={t.download + ' · ' + set.name}
-                  title={t.download + ' · ' + set.name}
-                  href={packUrl(set)}
-                  download={set.id + '.wastickers'}
-                >
-                  <Icon name="download" size="lg" />
-                </ButtonLink>
+                <div class="pack-actions">
+                  <InstallLink lang={lang} pack={set} card />
+                  <ButtonLink
+                    class="round"
+                    variant="unstyled"
+                    ariaLabel={`${t.download} · ${set.name}`}
+                    title={`${t.download} · ${set.name}`}
+                    href={packUrl(set)}
+                    download={`${set.id}.wastickers`}
+                  >
+                    <Icon name="download" size="lg" />
+                  </ButtonLink>
+                </div>
               </article>
             ))}
           </div>
@@ -173,7 +200,7 @@ const image = new URL('/share.png', Astro.site)
       )}
       <Gallery lang={lang} pack={pack} />
       <section id="guide">
-        <Guide lang={lang} />
+        <Guide lang={lang} pack={pack} />
       </section>
     </main>
     <footer>
@@ -203,5 +230,13 @@ const image = new URL('/share.png', Astro.site)
     <script>
       import '../lib/interactions'
     </script>
+    {analyticsToken && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+      />
+    )}
   </body>
 </html>

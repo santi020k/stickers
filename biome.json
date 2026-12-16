@@ -105,5 +105,19 @@
         }
       }
     }
-  ]
+  ],
+  "html": {
+    "experimentalFullSupportEnabled": true
+  },
+  "markdown": {
+    "parser": {
+      "frontmatter": true
+    }
+  },
+  "files": {
+    "includes": ["**/.agents", "!public/og/manifest.json"]
+  },
+  "javascript": {
+    "globals": ["HTMLRewriter", "WebSocketPair"]
+  }
 }

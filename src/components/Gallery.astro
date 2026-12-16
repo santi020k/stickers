@@ -12,6 +12,7 @@ interface Props {
 }
 const { lang, pack } = Astro.props
 const t = copy[lang]
+const sharedTopics: readonly string[] = pack?.topics ?? []
 const items = gallery(pack).map(item => {
   const parent = packs.find(set => set.stickers.includes(item))
   if (!parent) throw new Error(`Missing pack for ${item.id}`)
@@ -21,6 +22,8 @@ const items = gallery(pack).map(item => {
 const filters = [
   { id: 'all', icon: 'layout-grid' },
   { id: 'reactions', icon: 'face-slightly-smiling' },
+  { id: 'pets', icon: 'paw-print' },
+  { id: 'dev', icon: 'code-xml' },
   { id: 'meme', icon: 'face-grinning' },
   { id: 'plans', icon: 'coffee' },
   { id: 'celebrate', icon: 'party-popper' },
@@ -57,10 +60,10 @@ const filters = [
       </Button>
     </div>
   </div>
-  <div class="filters interactive" role="group" aria-label={t.filter}>
+  <fieldset class="filters interactive" aria-label={t.filter}>
     {filters.map(
       ({ id, icon }, index) =>
-        (id === 'all' || items.some(s => s.topics.includes(id))) && (
+        (id === 'all' || (!sharedTopics.includes(id) && items.some(s => s.topics.includes(id)))) && (
           <Button
             class="filter"
             data-filter={id}
@@ -72,7 +75,7 @@ const filters = [
           </Button>
         )
     )}
-  </div>
+  </fieldset>
   <div class="wall">
     {items.map(({ item, parent, topics }, index) => (
       <article
@@ -88,7 +91,7 @@ const filters = [
         <a
           class="sticker"
           href={imageUrl(item.id)}
-          download={'santi020k-' + item.id + '.webp'}
+          download={`santi020k-${item.id}.webp`}
           title={item[lang]}
         >
           <Image
@@ -105,7 +108,7 @@ const filters = [
           variant="ghost"
           size="icon"
           aria-pressed="false"
-          aria-label={t.favorite + ' · ' + item[lang]}
+          aria-label={`${t.favorite} · ${item[lang]}`}
         >
           <Icon name="heart" />
         </Button>

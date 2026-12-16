@@ -6,6 +6,7 @@ export default definePolicy({
   engine: 'biome',
   formatter: 'biome',
   maxWarnings: 0,
+  ignore: ['!.agents', 'public/og/manifest.json'],
   testRunners: { node: ['scripts/*.test.mjs'], playwright: ['tests/**/*.spec.ts'] },
   biomeOptions: { '@typescript-eslint/consistent-type-imports': { style: 'auto' } }
 })

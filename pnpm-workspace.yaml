@@ -1,6 +1,16 @@
 allowBuilds:
+  esbuild: true
+  workerd: true
   sharp: true
+minimumReleaseAgeExclude:
+  - "@cspell/dict-es-es@3.0.10"
+  - "@santi020k/astro-doctor@2.0.0"
+  - "@santi020k/eslint-plugin-astro-doctor@2.0.0"
+  - astro@7.5.2
+  - vite@8.4.4
 overrides:
+  esbuild: ^0.28.1
+  fflate@0.7: ^0.7.5
   sharp: ^0.35.6
   # Use patched matchers for Astro Doctor and the build tools.
   "glob@>=9.0.0 <14.0.2": ^14.0.6

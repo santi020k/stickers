@@ -1,25 +1,67 @@
+@media (min-width: 721px) {
+  .summary h2 {
+    font-size: 1.34rem;
+  }
+  .summary p {
+    margin-top: 5px;
+    font-size: 0.83rem;
+    gap: 5px;
+  }
+  .pack {
+    border-radius: 21px;
+  }
+}
+@media (min-width: 1181px) and (max-width: 1280px) {
+  .pack-actions {
+    padding-inline: 10px;
+    gap: 6px;
+  }
+  .pack-actions .install-pack {
+    --ui-button-font-size: 0.75rem;
+  }
+  .summary {
+    padding-left: 12px;
+  }
+  .summary p {
+    font-size: 0.76rem;
+    gap: 4px;
+  }
+  .summary h2 {
+    font-size: 1.22rem;
+  }
+}
+@media (max-width: 1180px) {
+  .packs {
+    margin-inline: calc(-1 * var(--pad));
+    padding: 6px var(--pad);
+    scroll-padding: var(--pad);
+  }
+  .pack {
+    width: 26vw;
+  }
+}
 @media (max-width: 1130px) {
+  .addition {
+    justify-content: start;
+  }
+  .addition > span {
+    flex-basis: 100%;
+  }
   .wall {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
-  .summary {
-    padding: 15px 56px 20px 17px;
+}
+@media (max-width: 950px) {
+  .pack {
+    width: 34vw;
   }
-  .round {
-    width: 43px;
-    height: 43px;
-    right: 15px;
-    bottom: 21px;
+}
+@media (min-width: 721px) and (max-width: 990px) {
+  .detail .actions {
+    max-width: 285px;
   }
-  .summary h2 {
-    font-size: clamp(1.3rem, 2.35vw, 1.8rem);
-  }
-  .summary p {
-    font-size: 0.86rem;
-    gap: 5px;
-  }
-  .packs {
-    gap: 16px;
+  .detail .actions .ui-button {
+    width: 100%;
   }
 }
 @media (max-width: 910px) {
@@ -56,33 +98,11 @@
   .pack {
     border-radius: 20px;
   }
-  .summary {
-    padding-left: 15px;
-    padding-right: 55px;
-  }
-  .round {
-    width: 38px;
-    height: 38px;
-    bottom: 19px;
-    right: 12px;
-  }
-  .round .ui-icon {
-    --ui-icon-size: 18px;
-  }
   .hero .art {
     width: 40%;
   }
-  .detail .actions {
-    gap: 10px;
-  }
 }
-@media (max-width: 800px) {
-  .summary h2 {
-    font-size: 1.16rem;
-  }
-  .summary p {
-    font-size: 0.8rem;
-  }
+@media (max-width: 850px) {
   .saved {
     padding: 10px;
     border-radius: 30px;
@@ -90,8 +110,7 @@
   .saved > span:nth-child(2) {
     display: none;
   }
-  .filters,
-  .packs {
+  .filters {
     overflow-x: auto;
     flex-wrap: nowrap;
     scroll-snap-type: x proximity;
@@ -100,8 +119,7 @@
     padding: 6px var(--pad);
     scroll-padding: var(--pad);
   }
-  .filter,
-  .pack {
+  .filter {
     scroll-snap-align: start;
   }
   .filters {
@@ -147,19 +165,21 @@
   .saved {
     padding: 8px;
   }
+  .pack-controls {
+    margin-left: 6px;
+    gap: 4px;
+  }
   .packs {
-    display: flex;
     gap: 14px;
     margin-top: 12px;
     scroll-snap-type: x mandatory;
   }
   .pack {
-    flex: none;
     width: clamp(260px, 76vw, 330px);
     border-radius: 23px;
   }
   .summary {
-    padding: 10px 61px 19px 18px;
+    padding: 10px 18px 14px;
   }
   .summary h2 {
     font-size: 1.55rem;
@@ -168,11 +188,17 @@
     font-size: 0.88rem;
     margin-top: 4px;
   }
+  .pack-actions {
+    padding: 0 16px 16px;
+    gap: 9px;
+  }
+  .pack-actions .install-pack {
+    --ui-button-min-height: 44px;
+    --ui-button-font-size: 0.92rem;
+  }
   .round {
     height: 44px;
     width: 44px;
-    right: 17px;
-    bottom: 20px;
   }
   .round .ui-icon {
     --ui-icon-size: 20px;
@@ -247,17 +273,16 @@
   }
   .detail .actions {
     margin-top: 16px;
-    justify-content: space-between;
   }
-  .detail .guide-link {
-    font-size: 0.88rem;
+  .detail .install-pack {
+    --ui-button-font-size: 0.94rem;
   }
   .primary.ui-button {
     font-size: 0.94rem;
     padding: 10px 17px;
   }
   .addition {
-    gap: 6px;
+    gap: 12px;
     font-size: 0.91rem;
   }
 }
@@ -301,17 +326,14 @@
     font-size: 1.65rem;
   }
   .detail .actions {
-    gap: 4px;
+    gap: 8px;
   }
-  .detail .actions .primary {
+  .detail .actions .primary,
+  .detail .install-pack {
     width: 100%;
   }
-  .detail .actions .guide-link {
+  .addition {
     justify-content: center;
-    width: 100%;
-  }
-  .hero {
-    padding-bottom: 12px;
   }
   .actions .primary.ui-button {
     font-size: 0.9rem;
@@ -324,6 +346,16 @@
   }
 }
 @media (max-width: 375px) {
+  .featured h1 {
+    font-size: 1.35rem;
+    gap: 5px;
+  }
+  .pack-controls .ui-button {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    min-height: 34px;
+  }
   :root {
     --pad: 13px;
   }
@@ -349,22 +381,12 @@
   .languages a {
     min-width: 28px;
   }
+  .summary p {
+    font-size: 0.79rem;
+    gap: 4px;
+  }
   .summary h2 {
     font-size: 1.35rem;
-  }
-}
-@media (min-width: 721px) and (max-width: 970px) {
-  .summary {
-    padding-right: 9px;
-  }
-  .summary h2 {
-    font-size: clamp(1.1rem, 2.4vw, 1.42rem);
-  }
-  .round {
-    width: 37px;
-    height: 37px;
-    bottom: 10px;
-    right: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

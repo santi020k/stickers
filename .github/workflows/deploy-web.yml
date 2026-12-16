@@ -1,0 +1,112 @@
+name: Deploy Web
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - README.md
+      - AGENTS.md
+      - docs/**
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-web-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Qualify website
+    if: github.ref == 'refs/heads/main' && github.repository == 'santi020k/stickers'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      digest: ${{ steps.evidence.outputs.digest }}
+    env:
+      SITE_URL: https://stickers.santi020k.com
+      PUBLIC_SITE_URL: https://stickers.santi020k.com
+      PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID: ${{ vars.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check website inputs against main
+        run: bash scripts/website-inputs.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: santi020k/quality/actions/setup-pnpm@0a63ab1801cb6f777dfc8d9cfc673eb2494279a4 # v3.0.0
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/ms-playwright
+        with:
+          node-version-file: .node-version
+          playwright-browsers: chromium webkit
+      - name: Verify the production build
+        uses: santi020k/quality@0a63ab1801cb6f777dfc8d9cfc673eb2494279a4 # v3.0.0
+        with:
+          version: v3.0.0
+          changed-only: "false"
+          report-level: warning
+          fail-level: warning
+          require-checks: "true"
+          no-cache: "true"
+      - name: Record the qualified build digest
+        id: evidence
+        run: node scripts/website-artifact.mjs create
+      - name: Preserve the tested site for retries
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: website-${{ github.sha }}-${{ github.run_attempt }}
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    name: Deploy stickers.santi020k.com
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.repository == 'santi020k/stickers'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://stickers.santi020k.com
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: santi020k/quality/actions/setup-pnpm@0a63ab1801cb6f777dfc8d9cfc673eb2494279a4 # v3.0.0
+        with:
+          node-version-file: .node-version
+      - name: Restore the qualified website
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact-id }}
+          path: dist/
+          merge-multiple: true
+      - name: Verify contents, revision and workflow run
+        run: node scripts/website-artifact.mjs verify
+        env:
+          WEBSITE_BUILD_DIGEST: ${{ needs.build.outputs.digest }}
+      - name: Recheck website inputs against main
+        run: bash scripts/website-inputs.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Deploy to Cloudflare Pages
+        run: |
+          : "${CLOUDFLARE_ACCOUNT_ID:?Check the Doppler stickers/prd sync to the GitHub production environment}"
+          : "${CLOUDFLARE_API_TOKEN:?Check the Doppler stickers/prd sync to the GitHub production environment}"
+          pnpm exec wrangler pages deploy dist --project-name="$CLOUDFLARE_PAGES_PROJECT_NAME" --branch=main
+        env:
+          CLOUDFLARE_PAGES_PROJECT_NAME: ${{ vars.CLOUDFLARE_PAGES_PROJECT_NAME || 'stickers' }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Smoke test both galleries and the public catalog
+        run: |
+          for path in / /en/ /catalog.json; do
+            curl --fail --silent --show-error --location --retry 5 --retry-all-errors \
+              --max-time 20 --output /dev/null "https://stickers.santi020k.com$path"
+          done

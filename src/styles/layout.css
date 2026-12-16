@@ -136,11 +136,92 @@ h1,
 .note svg {
   transform: translateY(6px);
 }
+.pack-controls {
+  display: flex;
+  gap: 8px;
+  margin-left: 24px;
+}
+.pack-controls .ui-button {
+  background: white;
+  border: var(--border);
+  box-shadow: none;
+  width: 40px;
+  height: 40px;
+}
+.pack-controls .ui-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.pack-controls .ui-button:enabled:hover {
+  border-color: currentColor;
+}
+.featured .note {
+  margin-left: auto;
+}
 .packs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-  margin-top: 24px;
+  display: flex;
+  gap: 16px;
+  margin: 18px -7px 0;
+  padding: 7px;
+  overflow-x: auto;
+  scroll-padding: 7px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+.ready .packs {
+  scrollbar-width: none;
+}
+.pack {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: calc((100% - 64px) / 5);
+  scroll-snap-align: start;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .packs {
+    scroll-behavior: smooth;
+  }
+}
+.iris {
+  --paper: #c6b4ff;
+  --pencil: #6738bd;
+}
+.apricot {
+  --paper: #ffcf93;
+  --pencil: #aa461b;
+}
+.lagoon {
+  --paper: #94e4da;
+  --pencil: #116b69;
+}
+.rose {
+  --paper: #ffbdd7;
+  --pencil: #b43664;
+}
+.lime {
+  --paper: #dff5ad;
+  --pencil: #527a20;
+}
+.periwinkle {
+  --paper: #bdcbff;
+  --pencil: #5144a9;
+}
+.butter {
+  --paper: #ffe995;
+  --pencil: #a84a24;
+}
+.aqua {
+  --paper: #a4e8ed;
+  --pencil: #13747f;
+}
+.peach {
+  --paper: #ffb99f;
+  --pencil: #b1422b;
+}
+.sky {
+  --paper: #a8d7ff;
+  --pencil: #2364b7;
 }
 .gold {
   --paper: #ffdb71;
@@ -179,11 +260,11 @@ h1,
   outline-offset: 3px;
 }
 .pack-link {
-  display: block;
+  flex: 1;
   padding-top: 8px;
 }
 .summary {
-  padding: 16px 76px 24px 25px;
+  padding: 12px 16px 14px;
 }
 .summary h2 {
   font-size: clamp(1.45rem, 2.06vw, 1.96rem);
@@ -202,32 +283,45 @@ h1,
 .metadata span {
   font-weight: 900;
 }
-.round,
-.primary.ui-button {
-  color: white;
-  background: hsl(var(--ink));
+.pack-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px 13px;
+}
+.install-pack.ui-button {
+  --ui-button-min-height: 48px;
+  --ui-button-padding: 12px 20px;
+  --ui-button-font-size: 1rem;
+  --ui-button-font-weight: 700;
+  white-space: normal;
   border: 0;
   border-radius: 999px;
+  background: #076649;
+  color: white;
   box-shadow: none;
 }
+.install-pack.ui-button:hover {
+  background: #034e39;
+}
+.pack-actions .install-pack {
+  flex: 1;
+  --ui-button-min-height: 38px;
+  --ui-button-padding: 8px 4px;
+  --ui-button-font-size: 0.8rem;
+  letter-spacing: -0.01em;
+}
 .round {
-  position: absolute;
-  right: 24px;
-  bottom: 26px;
-  height: 50px;
-  width: 50px;
+  flex: none;
+  border-radius: 50%;
+  height: 38px;
+  width: 38px;
   display: grid;
   place-items: center;
-  transition: transform 0.18s ease;
+  transition: background-color 0.18s ease;
 }
 .round .ui-icon {
-  --ui-icon-size: 22px;
-}
-.round:hover,
-.primary:where(.ui-button):hover {
-  color: white;
-  background: #3c3747;
-  transform: translateY(-2px);
+  --ui-icon-size: 18px;
 }
 footer {
   margin-top: 80px;
@@ -279,9 +373,14 @@ html:not(.ready) .wall {
 .detail .actions {
   margin-top: 24px;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 10px;
 }
 .primary.ui-button {
+  color: white;
+  background: hsl(var(--ink));
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
   min-height: 48px;
   display: inline-flex;
   align-items: center;
@@ -290,6 +389,21 @@ html:not(.ready) .wall {
   padding: 12px 22px;
   font-weight: 700;
   font-size: 1rem;
+}
+.primary.ui-button:hover {
+  color: white;
+  background: #3c3747;
+  transform: translateY(-2px);
+}
+.round,
+.detail .primary.ui-button {
+  color: hsl(var(--ink));
+  background: #ffffffb8;
+}
+.round:hover,
+.detail .primary.ui-button:hover {
+  background: white;
+  color: hsl(var(--ink));
 }
 .primary .ui-icon {
   --ui-icon-size: 19px;
@@ -303,7 +417,11 @@ html:not(.ready) .wall {
   border: var(--border);
   border-radius: 16px;
 }
-.addition a {
+.addition > span {
+  flex: 1 1 320px;
+  text-wrap: pretty;
+}
+.addition a[download] {
   display: inline-flex;
   align-items: center;
   gap: 6px;

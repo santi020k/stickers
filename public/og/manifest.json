@@ -1,0 +1,24 @@
+{
+  "generatorVersion": "1.2.2",
+  "routes": {
+    "/": {
+      "alt": "Stickers by Santi020k · Zero, Modo apps, Modo CI, La manada, Noah, Aleja, Santi & El Culto",
+      "images": [
+        {
+          "format": "png",
+          "height": 630,
+          "output": "share.png",
+          "primary": true,
+          "url": "/share.png?v=03e30f1af6f7",
+          "version": "03e30f1af6f7",
+          "width": 1200
+        }
+      ],
+      "pathname": "/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    }
+  },
+  "version": 1
+}

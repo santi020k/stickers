@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://quality.santi020k.com/quality.schema.json
+version: 1
+output: pretty
+# The tasks below own checks. Keep format and fix available without duplicate lint.
+tools:
+  astro-check:
+    enabled: true
+    check: false
+    required: true
+  cspell:
+    enabled: true
+    check: false
+    required: true
+  biome:
+    enabled: true
+    check: false
+    required: true
+    command: pnpm
+    check_args: [run, lint]
+    format_args: [exec, biome, format, --write, .]
+    fix_args: [run, lint:fix]
+  knip:
+    enabled: true
+    check: false
+    required: true
+  santi-og:
+    enabled: true
+    check: false
+    required: true
+tasks:
+  audit:
+    name: Dependency audit
+    command: pnpm
+    args: [run, audit]
+  pawl:
+    name: Pawl
+    command: pnpm
+    args: [--silent, run, lint, --format, json]
+    parser: pawl-json
+    required: true
+    inputs: ["."]
+  configuration:
+    name: Pawl and Commitprompt configuration
+    command: pnpm
+    args: [run, lint:config]
+    inputs: [".gitignore", ".pawl/", "pawl.config.mjs", "biome.json", "wrangler.jsonc", "tsconfig.json"]
+  spelling:
+    name: CSpell
+    command: pnpm
+    args: [run, spellcheck]
+    inputs: ["."]
+  unused:
+    name: Knip
+    command: pnpm
+    args: [run, knip]
+    inputs: ["."]
+  doctor:
+    name: Astro Doctor
+    command: pnpm
+    args: [run, doctor]
+    inputs: ["."]
+  unit:
+    name: Repository and catalog tests
+    command: pnpm
+    args: [run, test:ci]
+  types:
+    name: Astro type checking
+    command: pnpm
+    args: [run, check]
+  # The tests compare the checked-in manifest before the build regenerates it.
+  # Astro check and build both write generated types. Never reuse a missing dist.
+  site:
+    name: Build, metadata, privacy and browsers
+    command: pnpm
+    args: [run, ci:check, --site]
+    depends_on: [unit, types]
+    timeout_seconds: 1200
+hooks:
+  commit-msg:
+    steps:
+      - name: Validate commit message with Commitprompt
+        command: pnpm
+        args: [exec, commitprompt, validate, --input]
+        pass_hook_args: true
+  pre-commit:
+    steps:
+      - name: Check staged files
+        command: pnpm
+        args: [run, check:staged]
+  pre-push:
+    expose_push_range: true
+    steps:
+      - name: Verify the proposed push
+        command: pnpm
+        args: [run, prepush]

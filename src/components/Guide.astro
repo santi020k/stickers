@@ -1,16 +1,18 @@
 ---
 import Icon from '@santi020k/lumen-astro/components/Icon'
-import type { Locale } from '../lib/catalog'
+import { type Locale, type Pack, packUrl } from '../lib/catalog'
 import { copy } from '../lib/copy'
 
 interface Props {
   lang: Locale
+  pack?: Pack | undefined
 }
-const t = copy[Astro.props.lang]
+const { lang, pack } = Astro.props
+const t = copy[lang]
 ---
 
 <h2 id="guide-title">{t.installTitle}</h2>
-<h3>{t.packsTitle}</h3>
+<h3>{pack?.name ?? t.packsTitle}</h3>
 <ol>
   <li>
     {t.stepOne}
@@ -23,7 +25,21 @@ const t = copy[Astro.props.lang]
       </a>
     </div>
   </li>
-  <li>{t.stepTwo}</li>
+  <li>
+    {t.stepTwo}
+    {pack && (
+      <div class="stores">
+        <a href={packUrl(pack)} download={`${pack.id}.wastickers`}>
+          <Icon name="download" /> {t.download} · {pack.name} ({pack.stickers.length})
+        </a>
+        {pack.extra && (
+          <a href={`/downloads/${pack.extra.file}`} download={pack.extra.file}>
+            <Icon name="download" /> {t.extra}
+          </a>
+        )}
+      </div>
+    )}
+  </li>
   <li>{t.stepThree}</li>
   <li>{t.stepFour}</li>
 </ol>
