@@ -95,6 +95,8 @@ words = [
 
 [files]
 exclude = [
+    # Tilde skips SVGs by default. Check their titles and descriptions.
+    "!*.svg",
     "dist",
     "pnpm-lock.yaml",
     "public/og/manifest.json",
