@@ -7,10 +7,6 @@ tools:
     enabled: true
     check: false
     required: true
-  cspell:
-    enabled: true
-    check: false
-    required: true
   biome:
     enabled: true
     check: false
@@ -45,9 +41,11 @@ tasks:
     args: [run, lint:config]
     inputs: [".gitignore", ".pawl/", "pawl.config.mjs", "biome.json", "wrangler.jsonc", "tsconfig.json"]
   spelling:
-    name: CSpell
-    command: pnpm
-    args: [run, spellcheck]
+    name: Tilde
+    command: tilde
+    args: [check, --format, github]
+    parser: github-annotations
+    required: true
     inputs: ["."]
   unused:
     name: Knip
