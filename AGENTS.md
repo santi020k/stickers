@@ -25,12 +25,16 @@ Standalone browser tests need a fresh `pnpm run build`.
 - Maintain Pawl settings in `pawl.config.mjs`. Run `pnpm run lint:sync` and review both
   `biome.json` and `.pawl/biome-overrides.json`. Keep Astro template checks enabled.
 - Keep warnings at zero. Fix diagnostics at their source. Preserve dependency audits, Knip,
-  spelling checks and the WhatsApp privacy scan.
+  Tilde spelling checks (run `pnpm exec tilde install` once), actionlint, the social image audit
+  and the WhatsApp privacy scan.
 - Run `pnpm run lighthouse` after building when changing layout or asset loading.
 
 ## Commits and deployment
 
 Quality manages all three Git hooks. Run `pnpm run hooks:status` to confirm installation.
 Before a commit, inspect the staged changes and follow the [Commitprompt guide](.agents/skills/commitprompt/SKILL.md).
-Use the repository's installed CLI through `pnpm exec commitprompt`. Keep deployment secrets
-in the GitHub production environment. The [README](README.md) covers release and deployment.
+Use the repository's installed CLI through `pnpm exec commitprompt`. The commit-msg hook and CI
+check messages with `quality commit check`, which reads `.commitlintrc.json`.
+Releases use `quality release` and change files, and `quality deploy` deploys only a changed website.
+Keep deployment secrets in the GitHub production environment. The [README](README.md) covers release
+and deployment.

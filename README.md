@@ -37,27 +37,20 @@ The El Consejo page also offers an eight-sticker add-on for people who already h
 ## Local development
 
 Use Node.js from `.node-version`, pnpm from `package.json` and
-[Quality CLI v3.0.0](https://github.com/santi020k/quality/releases/tag/v3.0.0)
-from [`.quality-version`](.quality-version). The Git hooks require the same CLI version.
+[Quality CLI v4.1.0](https://github.com/santi020k/quality/releases/tag/v4.1.0)
+from [`.quality-version`](.quality-version). `@santi020k/quality` is a development
+dependency pinned to the same version, so `pnpm install` gives you the CLI and Git hooks
+and `pnpm exec quality` run that release.
 
 ```sh
 pnpm install --frozen-lockfile
+pnpm exec tilde install
 pnpm run test:e2e:install
 pnpm exec quality --version
 ```
 
-If the CLI is missing or another project needs a different version, install the
-checksum-verified release in this checkout on macOS or Linux. Repeat after removing
-`node_modules`. Skip this step if the version above already matches.
-
-```sh
-curl --proto '=https' --tlsv1.2 -fsSL \
-  https://raw.githubusercontent.com/santi020k/quality/0a63ab1801cb6f777dfc8d9cfc673eb2494279a4/install.sh \
-  | QUALITY_INSTALL_DIR="$PWD/node_modules/.bin" sh -s -- santi020k/quality "v$(cat .quality-version)"
-```
-
-Install the hooks after selecting the CLI. When the local binary exists, the hooks
-resolve Quality through pnpm so Git uses the same release as `pnpm run quality`.
+Install the hooks after installing the dependencies. The hooks resolve Quality through
+pnpm, so Git uses the same release as `pnpm run quality`.
 
 ```sh
 pnpm run hooks:install
@@ -76,7 +69,8 @@ the repository root. [`doppler.yaml`](doppler.yaml) selects `stickers/dev`.
 The gallery builds and runs without Doppler.
 
 `pnpm run commit` opens Commitprompt for staged changes. Quality runs Pawl and Tilde
-on staged files and validates the commit message. Before a push, Quality checks the
+on staged files and checks the commit message with `quality commit check`, which reads
+the rules in [`.commitlintrc.json`](.commitlintrc.json). Before a push, Quality checks the
 full project unless it verifies a clean, single fast-forward update that changes only
 `README.md`, `AGENTS.md` or `docs/`. For those pushes it scans source files for private
 links and skips the site build and browser tests. New branches and dirty checkouts
@@ -84,10 +78,9 @@ always take the full path.
 Check an existing hooks path before installing in a checkout with custom hooks.
 VS Code recommends Dep Beacon, Biome and Astro.
 
-Tilde checks spelling in English and Spanish. It is a native tool, so `pnpm install` does not
-add it: follow its [installation guide](https://github.com/santi020k/tilde#install) and use the
-version pinned in the [CI workflow](.github/workflows/ci.yml). Add accepted words to
-[`tilde.toml`](tilde.toml).
+Tilde checks spelling in English and Spanish. `@santi020k/tilde` is a development dependency.
+Run `pnpm exec tilde install` once to download the Spanish dictionary, then `pnpm run spellcheck`.
+Add accepted words to [`tilde.toml`](tilde.toml).
 
 The Spanish gallery lives at `/`. Prefix a page with `/en/` for English. Press `/` to search, use the arrow keys to switch stickers in a preview and press Escape to close it. A link such as `/#sticker-tengo-otra-idea` opens the corresponding preview directly.
 
@@ -107,7 +100,11 @@ In the [Sticker Maker](https://getstickerpack.com/) dashboard, choose **Import .
 
 ## GitHub releases
 
-Commit the catalog and its `.wastickers` files together. Publish a [GitHub release](https://github.com/santi020k/stickers/releases/new) or pre-release for that commit. The [Attach sticker packs workflow](.github/workflows/release.yml) checks the tagged archives against the catalog and uploads each pack and add-on as a separate release asset. Drafts and tag pushes alone leave the workflow idle.
+Commit the catalog and its `.wastickers` files together. [Release](.github/workflows/release.yml)
+versions the site with `quality release`: add a change file with `pnpm exec quality release add`, merge the
+release pull request that Quality opens, and the workflow tags the commit and publishes a GitHub release
+with every pack attached. To publish by hand instead, use a [GitHub release](https://github.com/santi020k/stickers/releases/new)
+or pre-release for that commit. The [Attach sticker packs workflow](.github/workflows/attach-packs.yml) checks the tagged archives against the catalog and uploads each pack and add-on as a separate release asset. Drafts and tag pushes alone leave the workflow idle.
 
 If an upload is interrupted, rerun the workflow. It skips files with matching names and SHA-256 checksums and stops on a conflicting file without overwriting it.
 
@@ -139,7 +136,8 @@ privacy checks, and Playwright on Chromium and mobile WebKit.
 - Lighthouse runs five routes three times in Chrome and saves reports under `.lighthouseci/`.
   Set `CHROME_PATH` if Chrome is outside the standard locations.
 
-CI checks pull request titles with Commitprompt and selects the full suite. Only
+CI checks pull request titles with `quality commit check`, compares the santi020k tool
+versions with `quality stack check`, lints the workflows with actionlint and selects the full suite. Only
 the default branch saves Quality results for other runs. Production runs every check
 without reusing results. Both workflows cache the Playwright browsers. The
 `Quality gate` check also requires a successful [impact plan](quality-impact.json).
@@ -150,9 +148,18 @@ The plan records which checks a change affects without skipping verification.
 The static output in `dist/` includes `/catalog.json`, the original sticker bytes at
 `/stickers/<id>.webp` and the download and caching rules from [public/_headers](public/_headers).
 
-[Deploy Web](.github/workflows/deploy-web.yml) runs on website changes pushed to
-`main` or a manual run on `main`. It verifies the site, retains the build for seven days
+[Deploy Web](.github/workflows/deploy-web.yml) runs on every push to `main` and on a manual
+run on `main`. It starts with `quality deploy plan`, which compares the website with its last
+recorded deployment using the `deploy` section of [`quality.yml`](quality.yml). A commit that
+changes only documentation, tests, hooks or workflows builds and deploys nothing, and a failed
+deployment stays pending until a later run deploys it. Run it manually with **force** to deploy
+an unchanged website, for example after rotating a secret.
+
+When the website changed, the workflow verifies the site, retains the build for seven days
 and checks its digest, commit, workflow run and current website inputs before publishing.
+`quality deploy run` then uploads `dist/` to Cloudflare Pages, checks that `/`, `/en/` and
+`/catalog.json` answer and that `/release.json` names the deployed commit, and records a GitHub
+deployment. Santi OG then inspects the live social and search metadata of every page in the sitemap.
 Retry a failed deployment job to reuse the tested files. If website inputs have changed,
 start a new run on the latest `main`.
 
@@ -162,7 +169,7 @@ start a new run on the latest `main`.
 3. Store `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in Doppler under `stickers/prd`.
    Scope the token to Cloudflare Pages edit access on the account that owns the site.
    Configure one GitHub Actions sync to `santi020k/stickers`, environment `production`,
-   with both values as secrets. Only the Wrangler publish step receives them.
+   with both values as secrets. Only the `quality deploy run` step receives them.
 4. To enable analytics, set the optional public beacon ID as a repository variable
    named `PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID`. Leave it unset to keep the default policy.
 
