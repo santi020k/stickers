@@ -1,4 +1,4 @@
-languages = ["en"]
+languages = ["en", "es"]
 min-word-length = 4
 words = [
     "sarif",
@@ -102,10 +102,6 @@ exclude = [
     "public/og/manifest.json",
 ]
 hidden = true
-
-[[dictionaries]]
-name = "es-es"
-path = "node_modules/@cspell/dict-es-es/Spanish.trie.gz"
 
 [[overrides]]
 files = [
