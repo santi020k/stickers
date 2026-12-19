@@ -100,6 +100,11 @@ hooks:
       - name: Verify the proposed push
         command: pnpm
         args: [run, prepush]
+release:
+  repository: santi020k/stickers
+  workspace:
+    private: true
+    tag: v{version}
 # .github/workflows/deploy-web.yml deploys the site when it changed since its last recorded
 # deployment. Its build job qualifies and archives the site, so Quality only deploys and checks it.
 deploy:
