@@ -1,6 +1,7 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignoreBinaries": ["quality"],
+  "ignoreBinaries": ["quality", "tilde"],
+  "ignoreDependencies": ["@cspell/dict-es-es"],
   "entry": [
     "src/pages/**/*.astro",
     "src/components/**/*.astro",
