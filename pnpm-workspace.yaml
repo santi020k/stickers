@@ -3,11 +3,16 @@ allowBuilds:
   workerd: true
   sharp: true
 minimumReleaseAgeExclude:
-  - "@cspell/dict-es-es@3.0.10"
   - "@santi020k/astro-doctor@2.0.0"
   - "@santi020k/eslint-plugin-astro-doctor@2.0.0"
   - astro@7.5.2
   - vite@8.4.4
+  - "@santi020k/quality-darwin-arm64@4.1.0"
+  - "@santi020k/quality-darwin-x64@4.1.0"
+  - "@santi020k/quality-linux-arm64-gnu@4.1.0"
+  - "@santi020k/quality-linux-x64-gnu@4.1.0"
+  - "@santi020k/quality-win32-x64@4.1.0"
+  - "@santi020k/quality@4.1.0"
 overrides:
   esbuild: ^0.28.1
   fflate@0.7: ^0.7.5
@@ -23,5 +28,3 @@ overrides:
   brace-expansion@5: ^5.0.12
   smol-toml@1: ^1.9.1
   postcss-selector-parser@7: ^7.1.7
-  # Commitprompt 1.1 bundles the 21.2 rule engine. Keep its config on that minor until both support 21.3.
-  "@santi020k/commitprompt@1.1.0>@commitlint/config-conventional": 21.2.4
