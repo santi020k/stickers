@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@0a63ab1801cb6f777dfc8d9cfc673eb2494279a4 # v3.0.0
+        uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
         env:
           PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/ms-playwright
         with:
@@ -43,21 +43,25 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
-        run: printf '%s\n' "$PR_TITLE" | pnpm exec commitprompt validate --json
+        # `--message=` keeps a title that starts with "-" from being read as an option.
+        run: pnpm exec quality commit check --message="$PR_TITLE"
 
-      - name: Install pinned Tilde
+      - name: Install Tilde languages
+        run: pnpm exec tilde install
+
+      - name: Install actionlint
         run: |
-          set -euo pipefail
-          curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error \
-            https://raw.githubusercontent.com/santi020k/tilde/31b12bfa08be3f2730e941f7c46494a8ff5dc6f6/install.sh \
-            --output "$RUNNER_TEMP/install-tilde.sh"
-          TILDE_INSTALL_DIR="$RUNNER_TEMP/tilde-bin" sh "$RUNNER_TEMP/install-tilde.sh" santi020k/tilde v0.1.0
-          echo "$RUNNER_TEMP/tilde-bin" >> "$GITHUB_PATH"
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      # Offline: compares the repository with the santi020k tool versions this Quality recommends.
+      - name: Check santi020k tool versions
+        run: pnpm exec quality stack check
 
       - name: Verify repository
-        uses: santi020k/quality@0a63ab1801cb6f777dfc8d9cfc673eb2494279a4 # v3.0.0
+        uses: santi020k/quality@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
         with:
-          version: v3.0.0
+          version: v4.1.0
           changed-only: "false"
           report-level: warning
           fail-level: warning
@@ -73,14 +77,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Install pinned Quality CLI
-        run: |
-          set -euo pipefail
-          curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error \
-            https://raw.githubusercontent.com/santi020k/quality/0a63ab1801cb6f777dfc8d9cfc673eb2494279a4/install.sh \
-            --output "$RUNNER_TEMP/install-quality.sh"
-          QUALITY_INSTALL_DIR="$RUNNER_TEMP/quality-bin" sh "$RUNNER_TEMP/install-quality.sh" santi020k/quality v3.0.0
-          echo "$RUNNER_TEMP/quality-bin" >> "$GITHUB_PATH"
+      - name: Set up Quality
+        uses: ./.github/actions/setup-quality
       - name: Record shadow plan
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -88,8 +86,7 @@ jobs:
           HEAD_REF: ${{ github.head_ref }}
         run: |
           set -euo pipefail
-          test "$(quality --version)" = "quality $(cat .quality-version)"
-          if [[ "$EVENT_NAME" == pull_request && "$HEAD_REF" != release/* && "$HEAD_REF" != changeset-release/* && -n "$BASE_SHA" ]]; then
+          if [[ "$EVENT_NAME" == pull_request && "$HEAD_REF" != release/* && -n "$BASE_SHA" ]]; then
             quality impact plan --base "$BASE_SHA" --head HEAD --comparison merge-base --format json > "$RUNNER_TEMP/quality-impact-plan.json"
           else
             quality impact plan --full --format json > "$RUNNER_TEMP/quality-impact-plan.json"
