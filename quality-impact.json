@@ -9,6 +9,7 @@
     "pnpm-lock.yaml",
     "pnpm-workspace.yaml",
     ".node-version",
+    ".commitlintrc.json",
     "pawl.config.mjs",
     "biome.json",
     ".pawl/",

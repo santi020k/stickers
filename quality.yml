@@ -19,9 +19,14 @@ tools:
     enabled: true
     check: false
     required: true
+  actionlint:
+    enabled: true
+    required: true
   santi-og:
     enabled: true
-    check: false
+    required: true
+  tilde:
+    enabled: true
     required: true
 tasks:
   audit:
@@ -39,14 +44,8 @@ tasks:
     name: Pawl and Commitprompt configuration
     command: pnpm
     args: [run, lint:config]
-    inputs: [".gitignore", ".pawl/", "pawl.config.mjs", "biome.json", "wrangler.jsonc", "tsconfig.json"]
-  spelling:
-    name: Tilde
-    command: tilde
-    args: [check, --format, github]
-    parser: github-annotations
-    required: true
-    inputs: ["."]
+    inputs:
+      [".gitignore", ".pawl/", ".commitlintrc.json", "pawl.config.mjs", "biome.json", "wrangler.jsonc", "tsconfig.json"]
   unused:
     name: Knip
     command: pnpm
@@ -73,12 +72,22 @@ tasks:
     args: [run, ci:check, --site]
     depends_on: [unit, types]
     timeout_seconds: 1200
+  # The build already gates on this audit. This task reports every finding by route and runs in
+  # about a second, so a failure names the page instead of a build log.
+  og-audit:
+    name: Social image and metadata audit
+    command: pnpm
+    args: [--silent, exec, santi-og, audit, --config, og.audit.config.mjs, --json]
+    parser: santi-og-json
+    required: true
+    depends_on: [site]
 hooks:
   commit-msg:
     steps:
-      - name: Validate commit message with Commitprompt
-        command: pnpm
-        args: [exec, commitprompt, validate, --input]
+      # Reads .commitlintrc.json, the rules Commitprompt also follows, without starting Node.js.
+      - name: Validate commit message
+        command: quality
+        args: [commit, check]
         pass_hook_args: true
   pre-commit:
     steps:
