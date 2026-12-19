@@ -1,13 +1,18 @@
 name: Deploy Web
 
 on:
+  # Every main update runs the plan. `quality deploy` compares the website with its last recorded
+  # deployment, so a commit that no website input uses installs and builds nothing, and a change
+  # whose deployment failed stays pending until a run deploys it. Do not add path filters: the
+  # `deploy` section of quality.yml lists the website inputs.
   push:
     branches: [main]
-    paths-ignore:
-      - README.md
-      - AGENTS.md
-      - docs/**
   workflow_dispatch:
+    inputs:
+      force:
+        description: Deploy even if the website has not changed since its last deployment, for example after rotating a secret.
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-web-${{ github.ref }}
@@ -17,9 +22,41 @@ permissions:
   contents: read
 
 jobs:
+  plan:
+    name: Plan website deployment
+    if: github.ref == 'refs/heads/main' && github.repository == 'santi020k/stickers'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      deployments: read
+    outputs:
+      deploy: ${{ steps.plan.outputs.web }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The last deployed commit can be many commits back. Quality reads older files with git.
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - name: Set up Quality
+        uses: ./.github/actions/setup-quality
+      - name: Find what changed since the last deployment
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=(deploy plan --target web --github-output)
+          if [ "$FORCE" = true ]; then
+            args+=(--force)
+          fi
+          quality "${args[@]}"
+
   build:
     name: Qualify website
-    if: github.ref == 'refs/heads/main' && github.repository == 'santi020k/stickers'
+    needs: plan
+    if: github.ref == 'refs/heads/main' && needs.plan.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
@@ -37,24 +74,22 @@ jobs:
         run: bash scripts/website-inputs.sh
         env:
           GH_TOKEN: ${{ github.token }}
-      - uses: santi020k/quality/actions/setup-pnpm@0a63ab1801cb6f777dfc8d9cfc673eb2494279a4 # v3.0.0
+      - uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
         env:
           PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/ms-playwright
         with:
           node-version-file: .node-version
           playwright-browsers: chromium webkit
-      - name: Install pinned Tilde
+      - name: Install Tilde languages
+        run: pnpm exec tilde install
+      - name: Install actionlint
         run: |
-          set -euo pipefail
-          curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error \
-            https://raw.githubusercontent.com/santi020k/tilde/31b12bfa08be3f2730e941f7c46494a8ff5dc6f6/install.sh \
-            --output "$RUNNER_TEMP/install-tilde.sh"
-          TILDE_INSTALL_DIR="$RUNNER_TEMP/tilde-bin" sh "$RUNNER_TEMP/install-tilde.sh" santi020k/tilde v0.1.0
-          echo "$RUNNER_TEMP/tilde-bin" >> "$GITHUB_PATH"
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       - name: Verify the production build
-        uses: santi020k/quality@0a63ab1801cb6f777dfc8d9cfc673eb2494279a4 # v3.0.0
+        uses: santi020k/quality@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
         with:
-          version: v3.0.0
+          version: v4.1.0
           changed-only: "false"
           report-level: warning
           fail-level: warning
@@ -75,20 +110,28 @@ jobs:
 
   deploy:
     name: Deploy stickers.santi020k.com
-    needs: build
-    if: github.ref == 'refs/heads/main' && github.repository == 'santi020k/stickers'
+    needs: [plan, build]
+    if: github.ref == 'refs/heads/main' && needs.plan.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
       name: production
       url: https://stickers.santi020k.com
+    permissions:
+      contents: read
+      deployments: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # Quality records the deployment against this revision and its history.
+          fetch-depth: 0
+          filter: blob:none
           persist-credentials: false
-      - uses: santi020k/quality/actions/setup-pnpm@0a63ab1801cb6f777dfc8d9cfc673eb2494279a4 # v3.0.0
+      - uses: santi020k/quality/actions/setup-pnpm@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
         with:
           node-version-file: .node-version
+      - name: Set up Quality
+        uses: ./.github/actions/setup-quality
       - name: Restore the qualified website
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
@@ -103,18 +146,34 @@ jobs:
         run: bash scripts/website-inputs.sh
         env:
           GH_TOKEN: ${{ github.token }}
-      - name: Deploy to Cloudflare Pages
+      # Runs the steps of the `web` target in quality.yml: writes release.json, deploys to
+      # Cloudflare Pages, checks that the public pages answer and serve this commit, and records
+      # the deployment for the next plan.
+      - name: Deploy to Cloudflare Pages and check the public pages
         run: |
           : "${CLOUDFLARE_ACCOUNT_ID:?Check the Doppler stickers/prd sync to the GitHub production environment}"
           : "${CLOUDFLARE_API_TOKEN:?Check the Doppler stickers/prd sync to the GitHub production environment}"
-          pnpm exec wrangler pages deploy dist --project-name="$CLOUDFLARE_PAGES_PROJECT_NAME" --branch=main
+          quality deploy run --target web --skip-build --force
         env:
           CLOUDFLARE_PAGES_PROJECT_NAME: ${{ vars.CLOUDFLARE_PAGES_PROJECT_NAME || 'stickers' }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      - name: Smoke test both galleries and the public catalog
-        run: |
-          for path in / /en/ /catalog.json; do
-            curl --fail --silent --show-error --location --retry 5 --retry-all-errors \
-              --max-time 20 --output /dev/null "https://stickers.santi020k.com$path"
-          done
+          GH_TOKEN: ${{ github.token }}
+
+  inspect:
+    name: Inspect live metadata
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      # The deployment is already recorded, so a failure here reports the live site and does not
+      # hold the next deployment back. Every page in the sitemap is checked, warnings included.
+      - name: Inspect the live social and search metadata
+        uses: santi020k/quality/actions/inspect-metadata@b89d1ffae989eda64a1476220cb7c8614ee95506 # v4.1.0
+        with:
+          urls: https://stickers.santi020k.com/
+          sitemap: true
+          # The OG version that package.json pins.
+          og-version: 2.0.1

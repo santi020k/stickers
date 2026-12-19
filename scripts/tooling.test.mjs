@@ -61,13 +61,13 @@ test('Astro and the metadata audit share one validated origin with an optional p
   assert.notEqual(origin({ SITE_URL: 'https://example.org/path' }).status, 0)
 })
 
-test('CI, deployment and the standalone installer use the same pinned Quality release', async () => {
+test('CI, deployment and the local CLI use the same pinned Quality release', async () => {
   const version = (await readFile('.quality-version', 'utf8')).trim()
   const directory = '.github/workflows'
   const names = (await readdir(directory)).filter(name => /\.ya?ml$/u.test(name))
   const workflows = await Promise.all(names.map(name => readFile(join(directory, name), 'utf8')))
   const ci = workflows.join('\n')
-  const refs = [...ci.matchAll(/uses: santi020k\/quality(?:\/actions\/setup-pnpm)?@(\S+)(.*)/gu)]
+  const refs = [...ci.matchAll(/uses: santi020k\/quality(?:\/actions\/[\w-]+)?@(\S+)(.*)/gu)]
   const revision = refs[0]?.[1]
   assert.match(revision, /^[a-f0-9]{40}$/u)
   for (const [, sha, comment] of refs) {
@@ -77,8 +77,13 @@ test('CI, deployment and the standalone installer use the same pinned Quality re
   for (const workflow of workflows.filter(source => source.includes('uses: santi020k/quality@'))) {
     assert.equal(workflow.match(/\bversion: v(\S+)/u)?.[1], version)
   }
-  assert.ok(ci.includes(`santi020k/quality/${revision}/install.sh`))
-  assert.ok(ci.includes(`santi020k/quality v${version}`))
+  // The hooks and `pnpm exec quality` run the development dependency, and jobs without an install
+  // use the composite action that reads .quality-version.
+  const { devDependencies } = JSON.parse(await readFile('package.json', 'utf8'))
+  assert.equal(devDependencies['@santi020k/quality'], version)
+  const action = await readFile('.github/actions/setup-quality/action.yml', 'utf8')
+  assert.ok(action.includes('.quality-version'))
+  assert.ok(action.includes('santi020k/quality/v$' + '{version}/install.sh'))
 })
 
 test('CI and production install both browsers outside the checkout and only CI reuses Quality results', async () => {
@@ -113,13 +118,20 @@ test('only the verified artifact publish step receives and checks production cre
   assert.match(deploy, /environment:\s+name: production/u)
   const steps = deploy.split('\n      - ')
   const verify = steps.findIndex(step => step.includes('node scripts/website-artifact.mjs verify'))
-  const publish = steps.findIndex(step => step.includes('pnpm exec wrangler pages deploy dist'))
+  const publish = steps.findIndex(step => step.includes('quality deploy run --target web --skip-build'))
   assert.ok(verify >= 0 && publish > verify)
   const [upload] = steps.splice(publish, 1)
   assert.doesNotMatch([build, ...steps].join('\n'), /secrets\.CLOUDFLARE_/u)
-  const guards = upload.split('pnpm exec wrangler')[0]
+  const guards = upload.split('quality deploy run')[0]
   for (const key of ['CLOUDFLARE_ACCOUNT_ID', 'CLOUDFLARE_API_TOKEN']) {
     assert.ok(upload.includes(`${key}: \${{ secrets.${key} }}`))
     assert.ok(guards.includes(`\${${key}:?`))
   }
+  // The target uploads the verified directory, and the deployment checks the public pages and revision.
+  const quality = await readFile('quality.yml', 'utf8')
+  assert.match(
+    quality,
+    /wrangler pages deploy dist\s+--project-name="\$\{CLOUDFLARE_PAGES_PROJECT_NAME:-stickers\}"\s+--branch=main/u
+  )
+  assert.match(quality, /revision_url: https:\/\/stickers\.santi020k\.com\/release\.json/u)
 })

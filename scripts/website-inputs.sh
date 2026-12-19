@@ -5,7 +5,7 @@ set -euo pipefail
 git -c credential.helper= -c credential.helper='!gh auth git-credential' \
   fetch --no-tags --depth=1 origin refs/heads/main
 
-# Keep these exclusions aligned with paths-ignore in deploy-web.yml.
+# Keep these exclusions aligned with `deploy.ignore` in quality.yml.
 if ! git diff --no-renames --exit-code --name-only "${GITHUB_SHA:?Missing workflow revision}" FETCH_HEAD -- \
   . ':(exclude)README.md' ':(exclude)AGENTS.md' ':(exclude)docs/**'; then
   echo 'Website inputs changed. Deploy the latest revision of main.' >&2

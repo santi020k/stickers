@@ -9,13 +9,15 @@ import { fileURLToPath } from 'node:url'
 const guard = fileURLToPath(new URL('./website-inputs.sh', import.meta.url))
 const prepush = fileURLToPath(new URL('./prepush.sh', import.meta.url))
 
-test('the push check, deployment trigger and retry check ignore the same documentation', () => {
-  const workflow = readFileSync(new URL('../.github/workflows/deploy-web.yml', import.meta.url), 'utf8')
-  const ignored = workflow.split('    paths-ignore:\n')[1].split('  workflow_dispatch:')[0]
+test('the push check, deployment plan and retry check ignore the same documentation', () => {
+  // `quality deploy` skips these paths, so the scripts must not treat them as website changes either.
+  const quality = readFileSync(new URL('../quality.yml', import.meta.url), 'utf8')
+  const ignored = quality.split('\n  ignore:\n')[1].split('\n  targets:')[0]
+  const documentation = [...ignored.matchAll(/^ {4}- (README\.md|AGENTS\.md|docs\/\*\*)$/gmu)].map(match => match[1])
   for (const script of [guard, prepush]) {
     const actual = [...readFileSync(script, 'utf8').matchAll(/':\(exclude\)([^']+)'/gu)].map(match => match[1])
     assert.deepEqual(actual.sort(), ['AGENTS.md', 'README.md', 'docs/**'])
-    assert.deepEqual(ignored.trim().split(/\s*- /u).filter(Boolean).sort(), actual)
+    assert.deepEqual(documentation.sort(), actual)
   }
 })
 
@@ -63,7 +65,7 @@ test('a shallow retry accepts newer docs but rejects a changed website or unavai
   const docs = addRevision('README.md', 'AGENTS.md', 'docs/setup.md')
   assert.equal(
     push(original, docs),
-    `run check:privacy --source-only\nrun quality --changed ${original} --exclude site`
+    `run check:privacy --source-only\nrun quality --changed ${original} --exclude site,og-audit`
   )
   assert.equal(push('', docs), 'run quality')
   assert.equal(push(original, ''), 'run quality')
