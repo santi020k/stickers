@@ -245,8 +245,8 @@ importers:
         specifier: 1.0.0
         version: 1.0.0
       '@santi020k/quality':
-        specifier: 4.4.0
-        version: 4.4.0
+        specifier: 4.5.0
+        version: 4.5.0
       '@santi020k/tilde':
         specifier: 1.1.0
         version: 1.1.0
@@ -1969,35 +1969,35 @@ packages:
       typescript-eslint:
         optional: true
 
-  '@santi020k/quality-darwin-arm64@4.4.0':
-    resolution: {integrity: sha512-tVIZCQjXCTiUzFvgfFqt5zwJypXleWmlchLM9No4NgsaobyVEmQ0Bip1uCnvZUzbfzFHANcJPBBoHAfIfXpPFQ==}
+  '@santi020k/quality-darwin-arm64@4.5.0':
+    resolution: {integrity: sha512-vsVbif7oFvNhcWj3tqv51Urwt8BGQHgxAdVC8eNMdTbGp2ToouWRVQlHwI+SfCteqpl2Bt/oPK5bZhfbmkq1mQ==}
     cpu: [arm64]
     os: [darwin]
 
-  '@santi020k/quality-darwin-x64@4.4.0':
-    resolution: {integrity: sha512-u5wukYaAFIs5MIBeJuHQtjoqqn77KH3VuVL7cQcTuZpV1/zaK666U3C5nrnWhirFCekBVnBfkAOtJJrXNdrMUQ==}
+  '@santi020k/quality-darwin-x64@4.5.0':
+    resolution: {integrity: sha512-OvqWQBbtJ/W04JdxgX4K20aoZr9PzkVQDNTOr5QNSUtbgpfZnu5qTHl4pl2GjZdrxDQFw1zdVRjlq8pk5mG1Nw==}
     cpu: [x64]
     os: [darwin]
 
-  '@santi020k/quality-linux-arm64-gnu@4.4.0':
-    resolution: {integrity: sha512-NXaUnkOWiXb59/Tg2NzHPeZgnjaiEmosMVaSS0tlRhmOw2aFk9N8PN1fOviF2+R3lLlyj4KmxweZ5AooAnMrLQ==}
+  '@santi020k/quality-linux-arm64-gnu@4.5.0':
+    resolution: {integrity: sha512-I49FEjJDRUl1yhXjQAVj3KpnNj/1gOr0yLmmYcYYiw3RCwimdYFU+9cYzAT4mGDPhrCIF2JbIldK8j+HfrHqhQ==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@santi020k/quality-linux-x64-gnu@4.4.0':
-    resolution: {integrity: sha512-KmcBvs223vuEmtpYpsB1yod527x958h1w63X2d/HyShbtlWy9E8Rww4lyfuj2UDVAZpYucR8whpSGdUHuA7QBQ==}
+  '@santi020k/quality-linux-x64-gnu@4.5.0':
+    resolution: {integrity: sha512-gCCu58MNta/7QhZc6romV47A+t0EzLZJlaE7Z4/zjvr5tVHvLV7uWGpn/AdoMPj0trnsnjN5I4/ah+LOclFXmw==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@santi020k/quality-win32-x64@4.4.0':
-    resolution: {integrity: sha512-uYNrd3TliKtTAmc5TA3uWAgd/8kUuQF7EFZroiT5/L+v5PYRz9lg1ycXF54I1IIod8NNan2jh1cupzf+5qmDPA==}
+  '@santi020k/quality-win32-x64@4.5.0':
+    resolution: {integrity: sha512-Tum5aF2+Vy5G02U8N9olzcXY4/ccxOspGjlSBmoHg8gfrujOlAbhis2WvyYUnw+38vJJzySyqn4zMsvH5bl8zQ==}
     cpu: [x64]
     os: [win32]
 
-  '@santi020k/quality@4.4.0':
-    resolution: {integrity: sha512-xio+OauXrT1gKOI3M0ucEA8VoCPJa7nTJ1dxZjocQbJ7N2EGAhY05aVW9zDYQLO3u9pwv2PAVjePAWb25BOGLQ==}
+  '@santi020k/quality@4.5.0':
+    resolution: {integrity: sha512-Cs50jKxhZxyuoeX1W/cJgx0gDxs82HJABRRkTsVuXl9A2Q1x2j/KgLarUIRzwBIP4f4jZx6Fg8nrd+PRtImobQ==}
     engines: {node: '>=18'}
     hasBin: true
 
@@ -5203,28 +5203,28 @@ snapshots:
       eslint-plugin-astro: 3.2.3(@typescript-eslint/parser@8.75.0(eslint@10.12.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@10.12.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)
       prettier: 3.10.3
 
-  '@santi020k/quality-darwin-arm64@4.4.0':
+  '@santi020k/quality-darwin-arm64@4.5.0':
     optional: true
 
-  '@santi020k/quality-darwin-x64@4.4.0':
+  '@santi020k/quality-darwin-x64@4.5.0':
     optional: true
 
-  '@santi020k/quality-linux-arm64-gnu@4.4.0':
+  '@santi020k/quality-linux-arm64-gnu@4.5.0':
     optional: true
 
-  '@santi020k/quality-linux-x64-gnu@4.4.0':
+  '@santi020k/quality-linux-x64-gnu@4.5.0':
     optional: true
 
-  '@santi020k/quality-win32-x64@4.4.0':
+  '@santi020k/quality-win32-x64@4.5.0':
     optional: true
 
-  '@santi020k/quality@4.4.0':
+  '@santi020k/quality@4.5.0':
     optionalDependencies:
-      '@santi020k/quality-darwin-arm64': 4.4.0
-      '@santi020k/quality-darwin-x64': 4.4.0
-      '@santi020k/quality-linux-arm64-gnu': 4.4.0
-      '@santi020k/quality-linux-x64-gnu': 4.4.0
-      '@santi020k/quality-win32-x64': 4.4.0
+      '@santi020k/quality-darwin-arm64': 4.5.0
+      '@santi020k/quality-darwin-x64': 4.5.0
+      '@santi020k/quality-linux-arm64-gnu': 4.5.0
+      '@santi020k/quality-linux-x64-gnu': 4.5.0
+      '@santi020k/quality-win32-x64': 4.5.0
 
   '@santi020k/tilde-darwin-arm64@1.1.0':
     optional: true
