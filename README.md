@@ -37,7 +37,7 @@ The El Consejo page also offers an eight-sticker add-on for people who already h
 ## Local development
 
 Use Node.js from `.node-version`, pnpm from `package.json` and
-[Quality CLI v4.1.0](https://github.com/santi020k/quality/releases/tag/v4.1.0)
+[Quality CLI v4.3.0](https://github.com/santi020k/quality/releases/tag/v4.3.0)
 from [`.quality-version`](.quality-version). `@santi020k/quality` is a development
 dependency pinned to the same version, so `pnpm install` gives you the CLI and Git hooks
 and `pnpm exec quality` run that release.

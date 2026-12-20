@@ -81,9 +81,8 @@ test('CI, deployment and the local CLI use the same pinned Quality release', asy
   // use the composite action that reads .quality-version.
   const { devDependencies } = JSON.parse(await readFile('package.json', 'utf8'))
   assert.equal(devDependencies['@santi020k/quality'], version)
-  const action = await readFile('.github/actions/setup-quality/action.yml', 'utf8')
-  assert.ok(action.includes('.quality-version'))
-  assert.ok(action.includes('santi020k/quality/v$' + '{version}/install.sh'))
+  assert.ok(ci.includes(`uses: santi020k/quality/actions/setup-quality@${revision}`))
+  assert.ok(!ci.includes('uses: ./.github/actions/setup-quality'))
 })
 
 test('CI and production install both browsers outside the checkout and only CI reuses Quality results', async () => {

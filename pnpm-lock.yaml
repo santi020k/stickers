@@ -233,8 +233,8 @@ importers:
         specifier: 2.0.0
         version: 2.0.0(supports-color@10.2.2)
       '@santi020k/commitprompt':
-        specifier: 2.0.0
-        version: 2.0.0
+        specifier: 2.1.0
+        version: 2.1.0
       '@santi020k/og':
         specifier: 2.0.1
         version: 2.0.1(@types/node@22.20.8)
@@ -245,8 +245,8 @@ importers:
         specifier: 1.0.0
         version: 1.0.0
       '@santi020k/quality':
-        specifier: 4.1.0
-        version: 4.1.0
+        specifier: 4.3.0
+        version: 4.3.0
       '@santi020k/tilde':
         specifier: 1.1.0
         version: 1.1.0
@@ -1754,8 +1754,8 @@ packages:
     engines: {node: ^22.22.3 || ^24.16.0 || >=26.3.0}
     hasBin: true
 
-  '@santi020k/commitprompt@2.0.0':
-    resolution: {integrity: sha512-oDQL6MjxhH6qehDiZazlrKzHZ7d2KQo32VXSB7NeEzqefhKx16fdUOnvc5pkaDGBowtqoLO+VDcNIHAj7clbXA==}
+  '@santi020k/commitprompt@2.1.0':
+    resolution: {integrity: sha512-mRfv2dbIJ5eR1hnMCK/zxuFdo6JMoCnlu1XwQPTeXBym5OPLjgf91BvKnZDUVLFeyCwMSMQ/yq+cjGN07Vkypg==}
     engines: {node: '>=22.18.0'}
     hasBin: true
 
@@ -1969,35 +1969,35 @@ packages:
       typescript-eslint:
         optional: true
 
-  '@santi020k/quality-darwin-arm64@4.1.0':
-    resolution: {integrity: sha512-O8NEn+4O/gdH2fUTEvJUQfzvykeOSaROuhYet9sU9jdUHvewRifwJ71EaSLSn0Q+QudnPU/WuzrlNy2sIyqcig==}
+  '@santi020k/quality-darwin-arm64@4.3.0':
+    resolution: {integrity: sha512-TMjON3kPjJ5RGjm/yqBTX/JQYJK2nS/XLTOBWuD2opC/2yy12kgHmC7ccnTJTV3LzeGcPDc9DLxoMFr2BvThZw==}
     cpu: [arm64]
     os: [darwin]
 
-  '@santi020k/quality-darwin-x64@4.1.0':
-    resolution: {integrity: sha512-M7tK2kZI+SfuNILArhxR5GAJ+FVCjg87wPdeX0PDxvBcA+bucCYZ2lCmCFu+crvuJTXbpyknes9gs5J1wFAiqg==}
+  '@santi020k/quality-darwin-x64@4.3.0':
+    resolution: {integrity: sha512-xvGKXUS1FrX4VMBy2zsqeneqM17ajOM9IrM3NJ0e/AUB2jgOYALlhVNu5J+l+xNhltE7pc6lMap+5yBgr4BN/A==}
     cpu: [x64]
     os: [darwin]
 
-  '@santi020k/quality-linux-arm64-gnu@4.1.0':
-    resolution: {integrity: sha512-4iXSQqRee7dgnZF/gOCz/Xt7g7pcMJnN7quu/cs7BPWQ/TGEwz3QFOyzzX3fExFxZySeTH7O1sNQYVA3VNAOkA==}
+  '@santi020k/quality-linux-arm64-gnu@4.3.0':
+    resolution: {integrity: sha512-F1c47XQmVadHsjgC9ch/xB8qQ48PSDGAelF2OB61yXzPpZ0yqMJ4OppR2A4PRPYyePkPTefTf84zTdW7svTnbw==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@santi020k/quality-linux-x64-gnu@4.1.0':
-    resolution: {integrity: sha512-PqxKYseL5N8CpH4VvccEtjZ1i7DvRnCxInSSyf7H00JNn7gP+lZZCoQhElquerNMguewRfQlj/qICFSUGmZLxg==}
+  '@santi020k/quality-linux-x64-gnu@4.3.0':
+    resolution: {integrity: sha512-vLJ1lXgZHwafEt2d0qpuvSKtl/4TDnprx7RWlhM95UswfPIxZeH1Q5TEVuiI3Nb7qClZUQvqITdSSY/VlByH0w==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@santi020k/quality-win32-x64@4.1.0':
-    resolution: {integrity: sha512-8QQzbcpbnfvR05249jXZGOdXM4Jnq1MxHtTkO5gHt6CH5Yl8GB5DNS53nAjw43AWPRpClE47SsTDXtFv7lIoBQ==}
+  '@santi020k/quality-win32-x64@4.3.0':
+    resolution: {integrity: sha512-xVFNddoOqhrVNpkWeIkJ5yWo0bSlrtZINfdlyjdYoV39fcpsh/LctiMHuX0PCXohL1L32UigY9+YKUmKU2KJlQ==}
     cpu: [x64]
     os: [win32]
 
-  '@santi020k/quality@4.1.0':
-    resolution: {integrity: sha512-GCX4b0xOFP9IaINtXjW0Q5MFPgslMbbShemCKNskllCOqPublMjGjsnGXmq/6DWkFaMY5mzZOmxAjApVNs0SLQ==}
+  '@santi020k/quality@4.3.0':
+    resolution: {integrity: sha512-Y4sPur6fXZLxHfv3tWOD9JineD1b4qVE0YMZKZi2u9z2ViP2LKL2xiP4hsnXWXzalLSfrsmbxuRoOP5TBBRW9w==}
     engines: {node: '>=18'}
     hasBin: true
 
@@ -5142,7 +5142,7 @@ snapshots:
       - supports-color
       - typescript-eslint
 
-  '@santi020k/commitprompt@2.0.0':
+  '@santi020k/commitprompt@2.1.0':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
       '@commitlint/config-validator': 21.3.0
@@ -5203,28 +5203,28 @@ snapshots:
       eslint-plugin-astro: 3.2.3(@typescript-eslint/parser@8.75.0(eslint@10.12.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@10.12.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)
       prettier: 3.10.3
 
-  '@santi020k/quality-darwin-arm64@4.1.0':
+  '@santi020k/quality-darwin-arm64@4.3.0':
     optional: true
 
-  '@santi020k/quality-darwin-x64@4.1.0':
+  '@santi020k/quality-darwin-x64@4.3.0':
     optional: true
 
-  '@santi020k/quality-linux-arm64-gnu@4.1.0':
+  '@santi020k/quality-linux-arm64-gnu@4.3.0':
     optional: true
 
-  '@santi020k/quality-linux-x64-gnu@4.1.0':
+  '@santi020k/quality-linux-x64-gnu@4.3.0':
     optional: true
 
-  '@santi020k/quality-win32-x64@4.1.0':
+  '@santi020k/quality-win32-x64@4.3.0':
     optional: true
 
-  '@santi020k/quality@4.1.0':
+  '@santi020k/quality@4.3.0':
     optionalDependencies:
-      '@santi020k/quality-darwin-arm64': 4.1.0
-      '@santi020k/quality-darwin-x64': 4.1.0
-      '@santi020k/quality-linux-arm64-gnu': 4.1.0
-      '@santi020k/quality-linux-x64-gnu': 4.1.0
-      '@santi020k/quality-win32-x64': 4.1.0
+      '@santi020k/quality-darwin-arm64': 4.3.0
+      '@santi020k/quality-darwin-x64': 4.3.0
+      '@santi020k/quality-linux-arm64-gnu': 4.3.0
+      '@santi020k/quality-linux-x64-gnu': 4.3.0
+      '@santi020k/quality-win32-x64': 4.3.0
 
   '@santi020k/tilde-darwin-arm64@1.1.0':
     optional: true
