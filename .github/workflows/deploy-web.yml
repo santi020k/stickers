@@ -25,33 +25,13 @@ jobs:
   plan:
     name: Plan website deployment
     if: github.ref == 'refs/heads/main' && github.repository == 'santi020k/stickers'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
     permissions:
       contents: read
       deployments: read
-    outputs:
-      deploy: ${{ steps.plan.outputs.web }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          # The last deployed commit can be many commits back. Quality reads older files with git.
-          fetch-depth: 0
-          filter: blob:none
-          persist-credentials: false
-      - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
-      - name: Find what changed since the last deployment
-        id: plan
-        env:
-          GH_TOKEN: ${{ github.token }}
-          FORCE: ${{ inputs.force }}
-        run: |
-          args=(deploy plan --target web --github-output)
-          if [ "$FORCE" = true ]; then
-            args+=(--force)
-          fi
-          quality "${args[@]}"
+    uses: santi020k/quality/.github/workflows/reusable-deploy-plan.yml@9a2106785c2493d8c7aff3a0dc6c8b9e66c73aab # v4.4.0
+    with:
+      target: web
+      force: ${{ inputs.force || false }}
 
   build:
     name: Qualify website
@@ -74,7 +54,7 @@ jobs:
         run: bash scripts/website-inputs.sh
         env:
           GH_TOKEN: ${{ github.token }}
-      - uses: santi020k/quality/actions/setup-pnpm@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
+      - uses: santi020k/quality/actions/setup-pnpm@9a2106785c2493d8c7aff3a0dc6c8b9e66c73aab # v4.4.0
         env:
           PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/ms-playwright
         with:
@@ -88,9 +68,9 @@ jobs:
           go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       - name: Verify the production build
-        uses: santi020k/quality@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
+        uses: santi020k/quality@9a2106785c2493d8c7aff3a0dc6c8b9e66c73aab # v4.4.0
         with:
-          version: v4.3.0
+          version: v4.4.0
           changed-only: "false"
           report-level: warning
           fail-level: warning
@@ -98,7 +78,7 @@ jobs:
           no-cache: "true"
       - name: Record the qualified build digest
         id: evidence
-        run: node scripts/website-artifact.mjs create
+        run: pnpm exec quality deploy artifact create dist --require en/index.html --require catalog.json
       - name: Preserve the tested site for retries
         id: upload
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -128,12 +108,14 @@ jobs:
           fetch-depth: 0
           filter: blob:none
           persist-credentials: false
-      - uses: santi020k/quality/actions/setup-pnpm@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
+      - uses: santi020k/quality/actions/setup-pnpm@9a2106785c2493d8c7aff3a0dc6c8b9e66c73aab # v4.4.0
         with:
+          install-filter: "@santi020k/stickers>wrangler"
+          install-ignore-scripts: "true"
           cache-save: default-branch
           node-version-file: .node-version
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
+        uses: santi020k/quality/actions/setup-quality@9a2106785c2493d8c7aff3a0dc6c8b9e66c73aab # v4.4.0
       - name: Restore the qualified website
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
@@ -141,9 +123,9 @@ jobs:
           path: dist/
           merge-multiple: true
       - name: Verify contents, revision and workflow run
-        run: node scripts/website-artifact.mjs verify
+        run: quality deploy artifact verify dist --require en/index.html --require catalog.json
         env:
-          WEBSITE_BUILD_DIGEST: ${{ needs.build.outputs.digest }}
+          QUALITY_ARTIFACT_DIGEST: ${{ needs.build.outputs.digest }}
       - name: Recheck website inputs against main
         run: bash scripts/website-inputs.sh
         env:
@@ -155,7 +137,7 @@ jobs:
         run: |
           : "${CLOUDFLARE_ACCOUNT_ID:?Check the Doppler stickers/prd sync to the GitHub production environment}"
           : "${CLOUDFLARE_API_TOKEN:?Check the Doppler stickers/prd sync to the GitHub production environment}"
-          quality deploy run --target web --skip-build --force
+          quality deploy run --target web --skip-build --force --require-revision-check
         env:
           CLOUDFLARE_PAGES_PROJECT_NAME: ${{ vars.CLOUDFLARE_PAGES_PROJECT_NAME || 'stickers' }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -173,7 +155,7 @@ jobs:
       # The deployment is already recorded, so a failure here reports the live site and does not
       # hold the next deployment back. Every page in the sitemap is checked, warnings included.
       - name: Inspect the live social and search metadata
-        uses: santi020k/quality/actions/inspect-metadata@b82bbde055109af500c6dce38b2d55970604b565 # v4.3.0
+        uses: santi020k/quality/actions/inspect-metadata@9a2106785c2493d8c7aff3a0dc6c8b9e66c73aab # v4.4.0
         with:
           urls: https://stickers.santi020k.com/
           sitemap: true

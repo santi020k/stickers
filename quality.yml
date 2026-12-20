@@ -1,5 +1,7 @@
 # yaml-language-server: $schema=https://quality.santi020k.com/quality.schema.json
 version: 1
+stack:
+  required: [quality, pawl, commitprompt, tilde, og, lumen, astro-doctor]
 output: pretty
 # The tasks below own checks. Keep format and fix available without duplicate lint.
 tools:
@@ -124,7 +126,6 @@ deploy:
     - scripts/prepush.sh
     - scripts/run-lighthouse.ts
     - scripts/verify.sh
-    - scripts/website-artifact.mjs
     - scripts/website-inputs.sh
   targets:
     web:

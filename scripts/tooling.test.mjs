@@ -116,7 +116,7 @@ test('only the verified artifact publish step receives and checks production cre
   const [build, deploy] = workflow.split('\n  deploy:\n')
   assert.match(deploy, /environment:\s+name: production/u)
   const steps = deploy.split('\n      - ')
-  const verify = steps.findIndex(step => step.includes('node scripts/website-artifact.mjs verify'))
+  const verify = steps.findIndex(step => step.includes('quality deploy artifact verify dist'))
   const publish = steps.findIndex(step => step.includes('quality deploy run --target web --skip-build'))
   assert.ok(verify >= 0 && publish > verify)
   const [upload] = steps.splice(publish, 1)

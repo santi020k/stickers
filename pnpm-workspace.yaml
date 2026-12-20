@@ -7,12 +7,12 @@ minimumReleaseAgeExclude:
   - "@santi020k/eslint-plugin-astro-doctor@2.0.0"
   - astro@7.5.2
   - vite@8.4.4
-  - "@santi020k/quality-darwin-arm64@4.3.0"
-  - "@santi020k/quality-darwin-x64@4.3.0"
-  - "@santi020k/quality-linux-arm64-gnu@4.3.0"
-  - "@santi020k/quality-linux-x64-gnu@4.3.0"
-  - "@santi020k/quality-win32-x64@4.3.0"
-  - "@santi020k/quality@4.3.0"
+  - "@santi020k/quality-darwin-arm64@4.4.0"
+  - "@santi020k/quality-darwin-x64@4.4.0"
+  - "@santi020k/quality-linux-arm64-gnu@4.4.0"
+  - "@santi020k/quality-linux-x64-gnu@4.4.0"
+  - "@santi020k/quality-win32-x64@4.4.0"
+  - "@santi020k/quality@4.4.0"
   - "@santi020k/commitprompt@2.1.0"
 overrides:
   esbuild: ^0.28.1
