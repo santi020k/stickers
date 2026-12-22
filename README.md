@@ -1,8 +1,19 @@
-# Stickers by Santi020k
+<h1 align="center">
+  <a href="https://stickers.santi020k.com/">
+    <img src="public/share.png" alt="Stickers by Santi020k and El Culto" width="1200">
+  </a>
+</h1>
 
-A bilingual Astro gallery for `stickers.santi020k.com`. Browse 148 stickers by Santi020k and El Culto, preview a reaction in a light or dark chat, and download an individual WebP or a whole WhatsApp pack.
+<p align="center">Browse 148 stickers, preview a reaction in a light or dark chat and download a WebP or a whole WhatsApp pack.</p>
 
-![Stickers by Santi020k and El Culto](public/share.png)
+<p align="center">
+  <a href="https://stickers.santi020k.com/">Galería en español</a> ·
+  <a href="https://stickers.santi020k.com/en/">English gallery</a> ·
+  <a href="#local-development">Run locally</a> ·
+  <a href="#adding-a-collection">Add a collection</a>
+</p>
+
+## Sticker packs
 
 | Pack             | Stickers | Spanish page               |
 | ---------------- | -------: | -------------------------- |
@@ -70,11 +81,10 @@ The gallery builds and runs without Doppler.
 
 `pnpm run commit` opens Commitprompt for staged changes. Quality runs Pawl and Tilde
 on staged files and checks the commit message with `quality commit check`, which reads
-the rules in [`.commitlintrc.json`](.commitlintrc.json). Before a push, Quality checks the
-full project unless it verifies a clean, single fast-forward update that changes only
-`README.md`, `AGENTS.md` or `docs/`. For those pushes it scans source files for private
-links and skips the site build and browser tests. New branches and dirty checkouts
-always take the full path.
+the rules in [`.commitlintrc.json`](.commitlintrc.json). Before every push, Quality checks
+the lockfile, tool versions and impact plan, prepares both Playwright browsers, runs the full
+suite against a fresh build and checks Lighthouse budgets. This also covers documentation-only
+pushes. Run `quality hooks run pre-push` to repeat these checks locally.
 Check an existing hooks path before installing in a checkout with custom hooks.
 VS Code recommends Dep Beacon, Biome and Astro.
 
