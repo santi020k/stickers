@@ -9,16 +9,14 @@ import { fileURLToPath } from 'node:url'
 const guard = fileURLToPath(new URL('./website-inputs.sh', import.meta.url))
 const prepush = fileURLToPath(new URL('./prepush.sh', import.meta.url))
 
-test('the push check, deployment plan and retry check ignore the same documentation', () => {
+test('the deployment plan and retry check ignore the same documentation', () => {
   // `quality deploy` skips these paths, so the scripts must not treat them as website changes either.
   const quality = readFileSync(new URL('../quality.yml', import.meta.url), 'utf8')
   const ignored = quality.split('\n  ignore:\n')[1].split('\n  targets:')[0]
   const documentation = [...ignored.matchAll(/^ {4}- (README\.md|AGENTS\.md|docs\/\*\*)$/gmu)].map(match => match[1])
-  for (const script of [guard, prepush]) {
-    const actual = [...readFileSync(script, 'utf8').matchAll(/':\(exclude\)([^']+)'/gu)].map(match => match[1])
-    assert.deepEqual(actual.sort(), ['AGENTS.md', 'README.md', 'docs/**'])
-    assert.deepEqual(documentation.sort(), actual)
-  }
+  const actual = [...readFileSync(guard, 'utf8').matchAll(/':\(exclude\)([^']+)'/gu)].map(match => match[1])
+  assert.deepEqual(actual.sort(), ['AGENTS.md', 'README.md', 'docs/**'])
+  assert.deepEqual(documentation.sort(), actual)
 })
 
 test('a shallow retry accepts newer docs but rejects a changed website or unavailable revision', context => {
@@ -63,20 +61,31 @@ test('a shallow retry accepts newer docs but rejects a changed website or unavai
   git('clone', '--no-local', '--depth=1', upstream, checkout)
   assert.equal(check(original).status, 0)
   const docs = addRevision('README.md', 'AGENTS.md', 'docs/setup.md')
-  assert.equal(
-    push(original, docs),
-    `run check:privacy --source-only\nrun quality --changed ${original} --exclude site,og-audit`
-  )
-  assert.equal(push('', docs), 'run quality')
-  assert.equal(push(original, ''), 'run quality')
-  assert.equal(push('missing', docs), 'run quality')
+  const suite = 'run quality --no-cache\nrun lighthouse'
+  assert.equal(push(original, docs), suite)
+  assert.equal(push('', docs), suite)
+  assert.equal(push(original, ''), suite)
+  assert.equal(push('missing', docs), suite)
   assert.equal(check(original).status, 0)
   assert.notEqual(check('missing').status, 0)
   const latest = addRevision('src/pages/index.astro', 'public/downloads/test.wastickers')
-  assert.equal(push(original, latest), 'run quality')
+  assert.equal(push(original, latest), suite)
   const stale = check(original)
   assert.equal(stale.status, 1)
   assert.deepEqual(stale.stdout.trim().split('\n'), ['public/downloads/test.wastickers', 'src/pages/index.astro'])
   assert.equal(check(latest).status, 0)
-  assert.equal(push(latest, addRevision('new-file')), 'run quality')
+  assert.equal(push(latest, addRevision('new-file')), suite)
+})
+
+test('a failed quality gate stops the push before Lighthouse', context => {
+  const directory = mkdtempSync(join(tmpdir(), 'stickers-push-'))
+  context.after(() => rmSync(directory, { recursive: true, force: true }))
+  writeFileSync(join(directory, 'pnpm'), '#!/bin/sh\necho "$*"\nexit 17\n', { mode: 0o755 })
+  const result = spawnSync('bash', [prepush], {
+    cwd: directory,
+    encoding: 'utf8',
+    env: { PATH: `${directory}:${process.env.PATH}` }
+  })
+  assert.equal(result.status, 17)
+  assert.equal(result.stdout.trim(), 'run quality --no-cache')
 })

@@ -102,9 +102,20 @@ hooks:
         command: git
         args: [diff, --check, HEAD, --]
   pre-push:
-    expose_push_range: true
     steps:
-      - name: Verify the proposed push
+      - name: Verify the frozen lockfile
+        command: pnpm
+        args: [install, --lockfile-only, --frozen-lockfile, --ignore-scripts]
+      - name: Check tool versions
+        command: quality
+        args: [stack, check]
+      - name: Validate the deployment impact plan
+        command: quality
+        args: [impact, plan, --full]
+      - name: Install the browser binaries for this Playwright version
+        command: pnpm
+        args: [run, test:e2e:install]
+      - name: Verify the site and Lighthouse budgets
         command: pnpm
         args: [run, prepush]
 release:

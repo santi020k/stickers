@@ -3,6 +3,9 @@ allowBuilds:
   workerd: true
   sharp: true
 minimumReleaseAgeExclude:
+  - "@santi020k/pawl@1.1.0"
+  - "@santi020k/pawl-policy@1.1.0"
+  - "@santi020k/pawl-eslint@1.1.0"
   - "@santi020k/astro-doctor@2.0.0"
   - "@santi020k/eslint-plugin-astro-doctor@2.0.0"
   - astro@7.5.2
