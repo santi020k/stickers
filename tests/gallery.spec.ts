@@ -15,8 +15,34 @@ async function expectExternalTabs(page: Page) {
   await expect(page.locator(`a[target]:not(${external})`)).toHaveCount(0)
 }
 
+/** WCAG contrast between an element's text and its own opaque background. */
+function contrast(element: Element) {
+  const { backgroundColor, color } = getComputedStyle(element)
+  const [text = 0, background = 0] = [color, backgroundColor].map(value => {
+    const [red = 0, green = 0, blue = 0, alpha = 1] = (value.match(/[\d.]+/gu) ?? []).map(Number)
+    if (alpha < 1) throw new Error(`Expected an opaque color, found ${value}`)
+    const [r = 0, g = 0, b = 0] = [red, green, blue].map(channel => {
+      const share = channel / 255
+      return share <= 0.04045 ? share / 12.92 : ((share + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+  })
+  return (Math.max(text, background) + 0.05) / (Math.min(text, background) + 0.05)
+}
+
 for (const lang of ['es', 'en'] as const) {
   const t = copy[lang]
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`${lang} skip link is readable with focus in the ${colorScheme} theme`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+      await page.goto(home(lang))
+      const skip = page.getByRole('link', { name: t.skip, exact: true })
+      await skip.focus()
+      await expect(skip).toBeInViewport({ ratio: 1 })
+      expect(await skip.evaluate(contrast)).toBeGreaterThanOrEqual(4.5)
+    })
+  }
+
   test(`${lang} gallery links to every pack and its individual files`, async ({ page, request }) => {
     const errors: string[] = []
     page.on('pageerror', error => errors.push(error.message))

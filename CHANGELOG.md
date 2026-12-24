@@ -8,3 +8,4 @@
 - Load the gallery faster on phones. The grid uses small copies of each sticker, and covers load as you swipe. Previews, downloads and packs keep the original files.
 - Give every pack page its own social card in Spanish and English, with breadcrumbs and clearer titles for search results.
 - Explain the quickest way to install a pack at the top of the installation guide.
+- Make the skip link readable when it has keyboard focus. Its text had the same color as its background.

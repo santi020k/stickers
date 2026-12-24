@@ -46,9 +46,13 @@ a {
 button {
   cursor: pointer;
 }
-a {
-  color: inherit;
-  text-decoration: none;
+/* Lumen styles its links in later layers. Outside a layer, this reset would replace their colors, and the
+   focused skip link would have the same color as its background. */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 }
 img {
   display: block;
