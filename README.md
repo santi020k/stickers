@@ -7,29 +7,40 @@
 <p align="center">Browse 148 stickers, preview a reaction in a light or dark chat and download a WebP or a whole WhatsApp pack.</p>
 
 <p align="center">
+  <a href="https://github.com/santi020k/stickers/actions/workflows/ci.yml"><img src="https://github.com/santi020k/stickers/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <a href="https://github.com/santi020k/stickers/releases/latest"><img src="https://img.shields.io/github/v/release/santi020k/stickers?label=release" alt="Latest release"></a>
+</p>
+
+<p align="center">
   <a href="https://stickers.santi020k.com/">Galería en español</a> ·
   <a href="https://stickers.santi020k.com/en/">English gallery</a> ·
   <a href="#local-development">Run locally</a> ·
   <a href="#adding-a-collection">Add a collection</a>
 </p>
 
+<p align="center">
+  <a href="https://stickers.santi020k.com/en/">
+    <img src="docs/gallery.webp" alt="The English gallery on a computer and a phone, with a row of packs above all 148 stickers" width="1200">
+  </a>
+</p>
+
 ## Sticker packs
 
-| Pack             | Stickers | Spanish page               |
-| ---------------- | -------: | -------------------------- |
-| Zero             |       12 | `/packs/zero/`             |
-| Modo apps        |       16 | `/packs/modo-apps/`        |
-| Modo CI          |       12 | `/packs/modo-ci/`          |
-| La manada        |       12 | `/packs/la-manada/`        |
-| Noah             |       12 | `/packs/noah/`             |
-| Modo Aleja       |        8 | `/packs/modo-aleja/`       |
-| Con Aleja        |        8 | `/packs/con-aleja/`        |
-| Modo papá        |        8 | `/packs/modo-papa/`        |
-| Modo Santi       |        8 | `/packs/modo-santi/`       |
-| Modo dev         |        8 | `/packs/modo-dev/`         |
-| El Dúo           |        8 | `/packs/el-duo/`           |
-| El Consejo       |       28 | `/packs/el-consejo/`       |
-| Memes del parche |        8 | `/packs/memes-del-parche/` |
+| Pack             | Stickers | Gallery page                                                                                                                             |
+| ---------------- | -------: | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Zero             |       12 | [Español](https://stickers.santi020k.com/packs/zero/) · [English](https://stickers.santi020k.com/en/packs/zero/)                         |
+| Modo apps        |       16 | [Español](https://stickers.santi020k.com/packs/modo-apps/) · [English](https://stickers.santi020k.com/en/packs/modo-apps/)               |
+| Modo CI          |       12 | [Español](https://stickers.santi020k.com/packs/modo-ci/) · [English](https://stickers.santi020k.com/en/packs/modo-ci/)                   |
+| La manada        |       12 | [Español](https://stickers.santi020k.com/packs/la-manada/) · [English](https://stickers.santi020k.com/en/packs/la-manada/)               |
+| Noah             |       12 | [Español](https://stickers.santi020k.com/packs/noah/) · [English](https://stickers.santi020k.com/en/packs/noah/)                         |
+| Modo Aleja       |        8 | [Español](https://stickers.santi020k.com/packs/modo-aleja/) · [English](https://stickers.santi020k.com/en/packs/modo-aleja/)             |
+| Con Aleja        |        8 | [Español](https://stickers.santi020k.com/packs/con-aleja/) · [English](https://stickers.santi020k.com/en/packs/con-aleja/)               |
+| Modo papá        |        8 | [Español](https://stickers.santi020k.com/packs/modo-papa/) · [English](https://stickers.santi020k.com/en/packs/modo-papa/)               |
+| Modo Santi       |        8 | [Español](https://stickers.santi020k.com/packs/modo-santi/) · [English](https://stickers.santi020k.com/en/packs/modo-santi/)             |
+| Modo dev         |        8 | [Español](https://stickers.santi020k.com/packs/modo-dev/) · [English](https://stickers.santi020k.com/en/packs/modo-dev/)                 |
+| El Dúo           |        8 | [Español](https://stickers.santi020k.com/packs/el-duo/) · [English](https://stickers.santi020k.com/en/packs/el-duo/)                     |
+| El Consejo       |       28 | [Español](https://stickers.santi020k.com/packs/el-consejo/) · [English](https://stickers.santi020k.com/en/packs/el-consejo/)             |
+| Memes del parche |        8 | [Español](https://stickers.santi020k.com/packs/memes-del-parche/) · [English](https://stickers.santi020k.com/en/packs/memes-del-parche/) |
 
 Zero brings the felt ferret from the Santi020k website to the chat, complete with headphones and the violet underscore. La manada includes three solo reactions for each of Noah, Emma and Kloeh, plus three group stickers. Noah has his own pack with 12 more solo reactions. The Pets filter finds all three packs. Search a dog's name to see every sticker featuring that dog.
 
@@ -100,7 +111,9 @@ The Spanish gallery lives at `/`. Prefix a page with `/en/` for English. Press `
 2. Add a pack entry in `src/data/packs.json`. Provide the project, name, descriptions in both languages, color, shared filter topics, two cover sticker IDs and the ordered sticker list. Use `null` for `extra` when there is no separate add-on.
 3. Keep each sticker ID stable and unique across projects. Include both captions, chat prompts, searchable keywords and a mood. The order matches `001.webp`, `002.webp` and the remaining files in the archive. Use `src/lib/catalog.ts` to adjust the featured order independently.
 4. Run `pnpm run test:assets` to validate archive metadata, cover art and images. Each pack contains 3 to 30 transparent 512 × 512 WebP files of at most 100,000 bytes each, a 96 × 96 PNG icon named `cover.png`, `title.txt` and `author.txt`.
-5. Review both languages and add tests for any new behavior in `tests/gallery.spec.ts`.
+5. Give a new color its `--paper` and `--pencil` in `src/styles/layout.css` and its drawings in `src/lib/doodles.ts`. The website and the social card share both.
+6. Run `pnpm run generate:og` to draw the pack's social card in both languages. Commit `public/og/` and `.og-cache.json` with the pack.
+7. Review both languages and add tests for any new behavior in `tests/gallery.spec.ts`.
 
 ## Sticker Maker
 
@@ -131,15 +144,17 @@ by file and rule. It can reuse successful Tilde, Knip, Astro Doctor, Pawl and co
 checks in `.quality/cache/`. Run `pnpm run quality --no-cache` for a fresh result or
 `pnpm run verify` to run the suite serially without the native CLI.
 
-Each full run audits dependencies and checks the catalog and committed social card
+Each full run audits dependencies and checks the catalog and committed social cards
 before the build can regenerate files. Once the Node tests and Astro type checks pass,
 Quality runs `ci:check --site` through `verify --site` for a fresh build, metadata and
 privacy checks, and Playwright on Chromium and mobile WebKit.
 
 - Run `pnpm run lint:sync` after changing [Pawl policy](pawl.config.mjs). Review both generated Biome files.
-- Run `pnpm run generate:og` after replacing [the original share image](public/share.png).
-  Include [the generated manifest](public/og/manifest.json) with the image. Santi OG
-  checks that the versioned URL matches the image and audits every bilingual route.
+- Run `pnpm run generate:og` after changing a pack's name, color, cover or archive, a font, or
+  [the original share image](public/share.png). Santi OG draws a card for each pack page in both
+  languages, and the home pages share the original image. A name that does not fit in two lines
+  stops the command. Commit [the cards and their manifest](public/og/) with
+  [the cache record](.og-cache.json), so a fresh checkout can verify them.
 - Run `pnpm run build` before standalone browser tests, Lighthouse or preview. The build
   checks source files and static output for private WhatsApp links. Use
   `pnpm run check:privacy --source-only` to check the source alone.
@@ -157,6 +172,8 @@ The plan records which checks a change affects without skipping verification.
 
 The static output in `dist/` includes `/catalog.json`, the original sticker bytes at
 `/stickers/<id>.webp` and the download and caching rules from [public/_headers](public/_headers).
+The gallery grid shows smaller copies from `/thumbs/192/` and `/thumbs/384/`, which the build makes
+from the same archives. Previews and downloads always use the original file.
 
 [Deploy Web](.github/workflows/deploy-web.yml) runs on every push to `main` and on a manual
 run on `main`. It starts with `quality deploy plan`, which compares the website with its last

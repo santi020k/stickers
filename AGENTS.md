@@ -12,8 +12,11 @@ Run commands from the repository root.
 - Use Lumen Astro components for interface controls. Preserve keyboard access, focus indicators,
   reduced motion and the installation guide without JavaScript.
 - Keep private chat and contact links out of the catalog, screenshots, test data and archives.
-- `public/share.png` is the original social image. Run `pnpm run generate:og` after changing
-  it and include the generated `public/og/manifest.json` with the update.
+- `public/share.png` is the original social image for the home pages. `scripts/og-pack-card.mjs` draws
+  one card per pack and language. Run `pnpm run generate:og` after changing either, look at the cards and
+  include `public/og/` and `.og-cache.json` with the update.
+- Show `/thumbs/` copies in the grid. Keep `/stickers/<id>.webp` and the archives byte for byte, because
+  previews, downloads and installed packs use them.
 - Keep unrelated changes intact. Never commit secrets or include local work from `.work/`.
 
 ## Checks

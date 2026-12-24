@@ -4,4 +4,7 @@
 
 ### Patch Changes
 
-- Open sticker installs and external links in a new tab, add an apple touch icon and check spelling with Tilde. The release workflow, deployment and checks now run on Quality 4.1.0.
+- Open sticker installs and external links in a new tab, add an apple touch icon and check spelling with Tilde. The release workflow, deployment and checks now run on Quality 4.5.1.
+- Load the gallery faster on phones. The grid uses small copies of each sticker, and covers load as you swipe. Previews, downloads and packs keep the original files.
+- Give every pack page its own social card in Spanish and English, with breadcrumbs and clearer titles for search results.
+- Explain the quickest way to install a pack at the top of the installation guide.
