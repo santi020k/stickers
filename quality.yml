@@ -142,6 +142,7 @@ deploy:
     web:
       inputs:
         - .node-version
+        - .og-cache.json
         - astro.config.ts
         - og.audit.config.mjs
         - package.json

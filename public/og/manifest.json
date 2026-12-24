@@ -9,12 +9,480 @@
           "height": 630,
           "output": "share.png",
           "primary": true,
-          "url": "/share.png?v=2b1340cd498b",
-          "version": "2b1340cd498b",
+          "url": "/share.png?v=fd4ba1630429",
+          "version": "fd4ba1630429",
           "width": 1200
         }
       ],
       "pathname": "/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/packs/zero/": {
+      "alt": "Zero · 12 stickers para WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/es/zero.jpg",
+          "primary": true,
+          "url": "/og/es/zero.jpg?v=a8e77644f854",
+          "version": "a8e77644f854",
+          "width": 1200
+        }
+      ],
+      "pathname": "/packs/zero/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/en/packs/zero/": {
+      "alt": "Zero · 12 stickers for WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/en/zero.jpg",
+          "primary": true,
+          "url": "/og/en/zero.jpg?v=8be75d4fb406",
+          "version": "8be75d4fb406",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/packs/zero/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/packs/modo-apps/": {
+      "alt": "Modo apps · 16 stickers para WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/es/modo-apps.jpg",
+          "primary": true,
+          "url": "/og/es/modo-apps.jpg?v=d73a8963b865",
+          "version": "d73a8963b865",
+          "width": 1200
+        }
+      ],
+      "pathname": "/packs/modo-apps/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/en/packs/modo-apps/": {
+      "alt": "Modo apps · 16 stickers for WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/en/modo-apps.jpg",
+          "primary": true,
+          "url": "/og/en/modo-apps.jpg?v=d1a691f7770a",
+          "version": "d1a691f7770a",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/packs/modo-apps/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/packs/modo-ci/": {
+      "alt": "Modo CI · 12 stickers para WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/es/modo-ci.jpg",
+          "primary": true,
+          "url": "/og/es/modo-ci.jpg?v=4e56976f4cd1",
+          "version": "4e56976f4cd1",
+          "width": 1200
+        }
+      ],
+      "pathname": "/packs/modo-ci/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/en/packs/modo-ci/": {
+      "alt": "Modo CI · 12 stickers for WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/en/modo-ci.jpg",
+          "primary": true,
+          "url": "/og/en/modo-ci.jpg?v=7ad8738d3946",
+          "version": "7ad8738d3946",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/packs/modo-ci/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/packs/la-manada/": {
+      "alt": "La manada · 12 stickers para WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/es/la-manada.jpg",
+          "primary": true,
+          "url": "/og/es/la-manada.jpg?v=a93a391f1fa7",
+          "version": "a93a391f1fa7",
+          "width": 1200
+        }
+      ],
+      "pathname": "/packs/la-manada/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/en/packs/la-manada/": {
+      "alt": "La manada · 12 stickers for WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/en/la-manada.jpg",
+          "primary": true,
+          "url": "/og/en/la-manada.jpg?v=ef93c3688103",
+          "version": "ef93c3688103",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/packs/la-manada/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/packs/noah/": {
+      "alt": "Noah · 12 stickers para WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/es/noah.jpg",
+          "primary": true,
+          "url": "/og/es/noah.jpg?v=3183e065a4ae",
+          "version": "3183e065a4ae",
+          "width": 1200
+        }
+      ],
+      "pathname": "/packs/noah/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/en/packs/noah/": {
+      "alt": "Noah · 12 stickers for WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/en/noah.jpg",
+          "primary": true,
+          "url": "/og/en/noah.jpg?v=f5e46c11cc30",
+          "version": "f5e46c11cc30",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/packs/noah/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/packs/modo-aleja/": {
+      "alt": "Modo Aleja · 8 stickers para WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/es/modo-aleja.jpg",
+          "primary": true,
+          "url": "/og/es/modo-aleja.jpg?v=9993800f1797",
+          "version": "9993800f1797",
+          "width": 1200
+        }
+      ],
+      "pathname": "/packs/modo-aleja/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/en/packs/modo-aleja/": {
+      "alt": "Modo Aleja · 8 stickers for WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/en/modo-aleja.jpg",
+          "primary": true,
+          "url": "/og/en/modo-aleja.jpg?v=990a00efe067",
+          "version": "990a00efe067",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/packs/modo-aleja/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/packs/con-aleja/": {
+      "alt": "Con Aleja · 8 stickers para WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/es/con-aleja.jpg",
+          "primary": true,
+          "url": "/og/es/con-aleja.jpg?v=8f75970c1838",
+          "version": "8f75970c1838",
+          "width": 1200
+        }
+      ],
+      "pathname": "/packs/con-aleja/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/en/packs/con-aleja/": {
+      "alt": "Con Aleja · 8 stickers for WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/en/con-aleja.jpg",
+          "primary": true,
+          "url": "/og/en/con-aleja.jpg?v=8666073a0ad1",
+          "version": "8666073a0ad1",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/packs/con-aleja/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/packs/modo-papa/": {
+      "alt": "Modo papá · 8 stickers para WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/es/modo-papa.jpg",
+          "primary": true,
+          "url": "/og/es/modo-papa.jpg?v=b89fdbb48df5",
+          "version": "b89fdbb48df5",
+          "width": 1200
+        }
+      ],
+      "pathname": "/packs/modo-papa/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/en/packs/modo-papa/": {
+      "alt": "Modo papá · 8 stickers for WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/en/modo-papa.jpg",
+          "primary": true,
+          "url": "/og/en/modo-papa.jpg?v=c5795e86d670",
+          "version": "c5795e86d670",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/packs/modo-papa/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/packs/modo-santi/": {
+      "alt": "Modo Santi · 8 stickers para WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/es/modo-santi.jpg",
+          "primary": true,
+          "url": "/og/es/modo-santi.jpg?v=1310102288c1",
+          "version": "1310102288c1",
+          "width": 1200
+        }
+      ],
+      "pathname": "/packs/modo-santi/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/en/packs/modo-santi/": {
+      "alt": "Modo Santi · 8 stickers for WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/en/modo-santi.jpg",
+          "primary": true,
+          "url": "/og/en/modo-santi.jpg?v=8c4769a399bb",
+          "version": "8c4769a399bb",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/packs/modo-santi/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/packs/modo-dev/": {
+      "alt": "Modo dev · 8 stickers para WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/es/modo-dev.jpg",
+          "primary": true,
+          "url": "/og/es/modo-dev.jpg?v=161feda8b869",
+          "version": "161feda8b869",
+          "width": 1200
+        }
+      ],
+      "pathname": "/packs/modo-dev/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/en/packs/modo-dev/": {
+      "alt": "Modo dev · 8 stickers for WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/en/modo-dev.jpg",
+          "primary": true,
+          "url": "/og/en/modo-dev.jpg?v=f7be6c9347b2",
+          "version": "f7be6c9347b2",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/packs/modo-dev/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/packs/el-duo/": {
+      "alt": "El Dúo · 8 stickers para WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/es/el-duo.jpg",
+          "primary": true,
+          "url": "/og/es/el-duo.jpg?v=500a2e29065b",
+          "version": "500a2e29065b",
+          "width": 1200
+        }
+      ],
+      "pathname": "/packs/el-duo/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/en/packs/el-duo/": {
+      "alt": "El Dúo · 8 stickers for WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/en/el-duo.jpg",
+          "primary": true,
+          "url": "/og/en/el-duo.jpg?v=717bc202b33b",
+          "version": "717bc202b33b",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/packs/el-duo/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/packs/el-consejo/": {
+      "alt": "El Consejo · 28 stickers para WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/es/el-consejo.jpg",
+          "primary": true,
+          "url": "/og/es/el-consejo.jpg?v=ef577774d064",
+          "version": "ef577774d064",
+          "width": 1200
+        }
+      ],
+      "pathname": "/packs/el-consejo/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/en/packs/el-consejo/": {
+      "alt": "El Consejo · 28 stickers for WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/en/el-consejo.jpg",
+          "primary": true,
+          "url": "/og/en/el-consejo.jpg?v=2f8f396adeb9",
+          "version": "2f8f396adeb9",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/packs/el-consejo/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/packs/memes-del-parche/": {
+      "alt": "Memes del parche · 8 stickers para WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/es/memes-del-parche.jpg",
+          "primary": true,
+          "url": "/og/es/memes-del-parche.jpg?v=d86291470f4f",
+          "version": "d86291470f4f",
+          "width": 1200
+        }
+      ],
+      "pathname": "/packs/memes-del-parche/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/en/packs/memes-del-parche/": {
+      "alt": "Memes del parche · 8 stickers for WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/en/memes-del-parche.jpg",
+          "primary": true,
+          "url": "/og/en/memes-del-parche.jpg?v=f9e1a4ce6ae3",
+          "version": "f9e1a4ce6ae3",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/packs/memes-del-parche/",
       "schemaTypes": [
         "CollectionPage"
       ]

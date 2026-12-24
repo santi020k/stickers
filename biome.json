@@ -115,7 +115,7 @@
     }
   },
   "files": {
-    "includes": ["**/.agents", "!public/og/manifest.json"]
+    "includes": ["**/.agents", "!**/.og-cache.json", "!public/og/manifest.json"]
   },
   "javascript": {
     "globals": ["HTMLRewriter", "WebSocketPair"]
