@@ -64,6 +64,18 @@ function setupPacks() {
   row.addEventListener('scroll', sync)
   new ResizeObserver(sync).observe(row)
   sync()
+  // Fetch the covers one screen ahead, so swiping never shows an empty card.
+  const nearby = new IntersectionObserver(
+    entries => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue
+        for (const cover of target.querySelectorAll('img')) cover.loading = 'eager'
+        nearby.unobserve(target)
+      }
+    },
+    { root: row, rootMargin: '0px 100%' }
+  )
+  for (const pack of row.children) nearby.observe(pack)
 }
 
 if (onHome) setupPacks()

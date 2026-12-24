@@ -3,7 +3,7 @@ import Button from '@santi020k/lumen-astro/components/Button'
 import Icon from '@santi020k/lumen-astro/components/Icon'
 import Image from '@santi020k/lumen-astro/components/Image'
 import Input from '@santi020k/lumen-astro/components/Input'
-import { gallery, imageUrl, type Locale, type Pack, packs, route } from '../lib/catalog'
+import { gallery, imageUrl, type Locale, type Pack, packs, route, thumbnails } from '../lib/catalog'
 import { copy } from '../lib/copy'
 
 interface Props {
@@ -98,8 +98,10 @@ const filters = [
             radius="none"
             width={512}
             height={512}
-            loading={index < 12 ? 'eager' : 'lazy'}
+            loading={index < 6 ? 'eager' : 'lazy'}
             src={imageUrl(item.id)}
+            srcset={thumbnails(item.id)}
+            sizes="(max-width: 520px) 37vw, (max-width: 720px) 26vw, (max-width: 910px) 18vw, 148px"
             alt={item[lang]}
           />
         </a>

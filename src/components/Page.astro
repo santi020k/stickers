@@ -7,9 +7,10 @@ import Icon from '@santi020k/lumen-astro/components/Icon'
 import Image from '@santi020k/lumen-astro/components/Image'
 import Link from '@santi020k/lumen-astro/components/Link'
 import SkipLink from '@santi020k/lumen-astro/components/SkipLink'
+import { getRouteManifestImage, getRouteManifestRoute, parseRouteManifest } from '@santi020k/og'
 import MetadataHead from '@santi020k/og/astro/head'
-import { composeJsonLd, serializeJsonLd, webPageSchema } from '@santi020k/og/schema'
-import manifest from '../../public/og/manifest.json'
+import { breadcrumbSchema, composeJsonLd, serializeJsonLd, webPageSchema } from '@santi020k/og/schema'
+import rawManifest from '../../public/og/manifest.json'
 import { home, type Locale, type Pack, packs, packUrl, route } from '../lib/catalog'
 import { copy } from '../lib/copy'
 import { Artwork, Gallery, Guide, InstallLink, Preview } from './index'
@@ -22,12 +23,15 @@ interface Props {
 const { lang, pack } = Astro.props
 const t = copy[lang]
 const site = { siteName: 'Stickers by Santi020k', siteUrl: Astro.site ?? Astro.url.origin }
-const card = manifest.routes['/']
-const image = card.images.find(candidate => candidate.primary)
-if (!image?.url) throw new Error('Missing social image. Run pnpm run generate:og.')
+const manifest = parseRouteManifest(rawManifest)
+// Both home pages share the original card. Each pack page has its own.
+const cardPath = pack ? route(lang, pack) : '/'
+const card = getRouteManifestRoute(manifest, cardPath)
+const image = getRouteManifestImage(manifest, cardPath)
+if (!card?.alt || !image?.url) throw new Error(`Missing social image for ${cardPath}. Run pnpm run generate:og.`)
 const page = {
-  title: `${pack ? `${pack.name} · ` : ''}${lang === 'es' ? 'Stickers de Santi020k' : site.siteName}`,
-  description: pack ? pack[lang] : t.description,
+  title: pack ? `${pack.name} · ${t.title}` : `${t.title} ${t.forWhatsApp}`,
+  description: pack ? `${pack[lang]} ${pack.stickers.length} stickers ${t.forWhatsApp}.` : t.description,
   pathname: route(lang, pack),
   locale: lang === 'es' ? 'es_CO' : 'en_US',
   alternateLocales: [lang === 'es' ? 'en_US' : 'es_CO'],
@@ -46,6 +50,12 @@ const schema = webPageSchema({
   url: new URL(page.pathname, site.siteUrl),
   image: new URL(image.url, site.siteUrl)
 })
+const breadcrumbs = pack
+  ? breadcrumbSchema([
+      { name: t.title, url: new URL(home(lang), site.siteUrl) },
+      { name: pack.name, url: new URL(page.pathname, site.siteUrl) }
+    ])
+  : undefined
 const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
 ---
 
@@ -58,7 +68,7 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
     <meta name="theme-color" content="#faf9f6" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script is:inline type="application/ld+json" set:html={serializeJsonLd(composeJsonLd(schema))} />
+    <script is:inline type="application/ld+json" set:html={serializeJsonLd(composeJsonLd(schema, breadcrumbs))} />
   </head>
   <body>
     <SkipLink href="#main">{t.skip}</SkipLink>
@@ -105,7 +115,7 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
             {t.allPacks}
           </a>
           <div class:list={['hero', pack.color]}>
-            <Artwork pack={pack} />
+            <Artwork pack={pack} sizes="(max-width: 910px) 155px, 210px" />
             <div class="hero-content">
               <p class="metadata">
                 {pack.project} <span>·</span> {pack.stickers.length} stickers
@@ -159,7 +169,7 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
               >
                 <path d="M57 14C44 3 22-2 4 19m0 0 11-2M4 19l1-10" />
               </svg>
-              {t.installTitle}
+              {t.featured}
             </span>
             <div class="pack-controls interactive">
               <Button id="packs-prev" aria-controls="packs" aria-label={t.previousPacks} variant="outline" size="icon">
@@ -171,10 +181,14 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
             </div>
           </div>
           <div class="packs" id="packs">
-            {packs.map(set => (
+            {packs.map((set, index) => (
               <article class:list={['pack', set.color]}>
                 <a class="pack-link" aria-label={`${t.open} · ${set.name}`} href={route(lang, set)}>
-                  <Artwork pack={set} />
+                  <Artwork
+                    pack={set}
+                    sizes="(max-width: 720px) 136px, (max-width: 950px) 14vw, (max-width: 1180px) 11vw, 96px"
+                    loading={index < 5 ? 'eager' : 'lazy'}
+                  />
                   <div class="summary">
                     <h2>{set.name}</h2>
                     <p>

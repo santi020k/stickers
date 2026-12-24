@@ -2,11 +2,16 @@ import { defineAuditConfig } from '@santi020k/og/audit/config'
 import { standardAuditRules } from '@santi020k/og/audit/rules'
 import manifest from './public/og/manifest.json' with { type: 'json' }
 import { siteUrl } from './scripts/site-url.mjs'
-import { packs, route } from './src/lib/catalog.ts'
+import { home, packs, route } from './src/lib/catalog.ts'
 
-// Audit the shared card against the complete catalog, including pages omitted by a broken build.
-const paths = ['es', 'en'].flatMap(lang => [undefined, ...packs].map(pack => route(lang, pack)))
-const routes = Object.fromEntries(paths.map(pathname => [pathname, { ...manifest.routes['/'], pathname }]))
+// Audit every card against the complete catalog, including pages omitted by a broken build.
+// Both home pages share the original card, and each pack page has its own.
+const routes = Object.fromEntries(
+  ['es', 'en'].flatMap(lang => [
+    [home(lang), { ...manifest.routes['/'], pathname: home(lang) }],
+    ...packs.map(pack => [route(lang, pack), manifest.routes[route(lang, pack)]])
+  ])
+)
 
 export default defineAuditConfig({
   directory: 'dist',

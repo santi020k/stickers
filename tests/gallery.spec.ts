@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { expect, type Page, test } from '@playwright/test'
 import { unzipSync } from 'fflate'
 import stickerMaker from '../src/data/sticker-maker.json' with { type: 'json' }
-import { all, home, imageUrl, packs, packUrl, route } from '../src/lib/catalog'
+import { all, home, imageUrl, packs, packUrl, route, thumbnailSizes } from '../src/lib/catalog'
 import { copy } from '../src/lib/copy'
 
 const published: Readonly<Record<string, string | undefined>> = stickerMaker
@@ -301,6 +301,30 @@ for (const lang of ['es', 'en'] as const) {
     await expect(guide).toBeVisible()
   })
 }
+
+test('the gallery shows small copies and opens the original sticker', async ({ page, request }) => {
+  await page.goto('/')
+  const image = page.locator('.sticker img').first()
+  await expect(image).toHaveJSProperty('complete', true)
+  expect(await image.evaluate((el: HTMLImageElement) => el.currentSrc)).toMatch(/\/thumbs\/(?:192|384)\/quiubo\.webp$/u)
+  await Promise.all(
+    all.flatMap(sticker =>
+      thumbnailSizes.map(async size => {
+        const response = await request.get(`/thumbs/${size}/${sticker.id}.webp`)
+        expect(response.headers()['content-type']).toBe('image/webp')
+        expect((await response.body()).length).toBeLessThan(50000)
+      })
+    )
+  )
+  // Only the covers on screen and the next few load at first. The rest load before they scroll into view.
+  const lastCover = page.locator('.pack').last().locator('img').first()
+  await expect(lastCover).toHaveAttribute('loading', 'lazy')
+  await lastCover.scrollIntoViewIfNeeded()
+  await expect(lastCover).toHaveAttribute('loading', 'eager')
+  await expect.poll(() => lastCover.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0)
+  await page.locator('.sticker').first().click()
+  await expect(page.locator('#picture img')).toHaveJSProperty('naturalWidth', 512)
+})
 
 test('favorites persist across languages and can be removed in the viewer', async ({ page }) => {
   await page.goto('/')
