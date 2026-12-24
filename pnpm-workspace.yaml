@@ -8,8 +8,6 @@ minimumReleaseAgeExclude:
   - "@santi020k/pawl-eslint@1.1.0"
   - "@santi020k/astro-doctor@2.0.0"
   - "@santi020k/eslint-plugin-astro-doctor@2.0.0"
-  - astro@7.5.2
-  - vite@8.4.4
   - "@santi020k/quality-darwin-arm64@4.5.1"
   - "@santi020k/quality-darwin-x64@4.5.1"
   - "@santi020k/quality-linux-arm64-gnu@4.5.1"
@@ -24,11 +22,15 @@ overrides:
   # Use patched matchers for Astro Doctor and the build tools.
   "glob@>=9.0.0 <14.0.2": ^14.0.6
   "minimatch@>=7.0.0 <11.0.1": ^11.0.9
-  # SVGO 4 and css-select 6 still request the vulnerable selector parser.
-  "css-what@>=7.0.0 <8.1.0": 8.1.0
+  # SVGO 4, through Astro, still requests css-what 7 and css-select 6 with its affected domutils 3.
+  # css-select 7 keeps the three functions SVGO calls and accepts the patched domutils 4.
+  "svgo>css-what": 8.1.0
+  "svgo>css-select": 7.0.0
+  # Development tools: Astro Doctor pins parse5 8.0.1 and Pawl's Solid plugin still requests parse5 7.
+  "parse5@>=7.0.0 <8.1.1": 8.1.1
   # Keep other transitive security fixes within their existing major/minor contracts.
   fast-uri@3: ^3.1.8
   js-yaml@4: ^4.3.2
   brace-expansion@5: ^5.0.12
   smol-toml@1: ^1.9.1
-  postcss-selector-parser@7: ^7.1.7
+  postcss-selector-parser@7: ^7.2.1

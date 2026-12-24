@@ -31,6 +31,9 @@ words = [
     "webp",
     "mobile",
     "minimatch",
+    "domutils",
+    "mozjpeg",
+    "subsampling",
     "smol",
     "postcss",
     "topbar",
@@ -51,6 +54,7 @@ words = [
     "probá",
     "quitá",
     "tenés",
+    "hacelo",
     "tocá",
     "querés",
     "instalá",
@@ -100,6 +104,7 @@ exclude = [
     "!*.svg",
     "dist",
     "pnpm-lock.yaml",
+    ".og-cache.json",
     "public/og/manifest.json",
 ]
 hidden = true
