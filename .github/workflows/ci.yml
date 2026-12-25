@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        uses: santi020k/quality/actions/setup-pnpm@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
         env:
           PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/ms-playwright
         with:
@@ -60,9 +60,9 @@ jobs:
         run: pnpm exec quality stack check
 
       - name: Verify repository
-        uses: santi020k/quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        uses: santi020k/quality@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
         with:
-          version: v4.5.1
+          version: v4.6.0
           changed-only: "false"
           report-level: warning
           fail-level: warning
@@ -79,7 +79,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@92057e0741feb659d2e6b7fc7adea1a91fbea2fb # v4.5.1
+        uses: santi020k/quality/actions/setup-quality@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
       - name: Record shadow plan
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
