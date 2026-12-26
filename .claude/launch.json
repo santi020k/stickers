@@ -1,0 +1,20 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "stickers-web",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "exec",
+        "astro",
+        "dev",
+        "--ignore-lock",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "4526"
+      ],
+      "port": 4526
+    }
+  ]
+}
