@@ -64,5 +64,6 @@ test('a long pack name shrinks on its card and never loses a word', () => {
   assert.deepEqual(short.lines, ['Zero'])
   assert.deepEqual(long.lines, ['Memes del', 'parche'])
   assert.ok(long.size < short.size)
+  assert.deepEqual(fitName('El Culto - El Dúo', wrap).lines, ['El Culto -', 'El Dúo'])
   assert.throws(() => fitName('M'.repeat(40), wrap), /does not fit/u)
 })

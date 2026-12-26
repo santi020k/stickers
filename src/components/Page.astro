@@ -133,7 +133,9 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
           </div>
           {pack.extra && (
             <div class="addition">
-              <span>{t.extraNote}</span>
+              <span>
+                <strong>{pack.extra.name}</strong> · {t.extraNote}
+              </span>
               <InstallLink lang={lang} pack={pack} extra />
               <a href={`/downloads/${pack.extra.file}`} download={pack.extra.file}>
                 <Icon name="download" />

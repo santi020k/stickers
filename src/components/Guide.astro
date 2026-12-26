@@ -46,7 +46,7 @@ const t = copy[lang]
         </a>
         {pack.extra && (
           <a href={`/downloads/${pack.extra.file}`} download={pack.extra.file}>
-            <Icon name="download" /> {t.extra}
+            <Icon name="download" /> {t.extra} · {pack.extra.name}
           </a>
         )}
       </div>

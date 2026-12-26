@@ -17,7 +17,8 @@ const coverSize = 306
 export function fitName(name, wrap) {
   for (let size = 128; size >= 48; size -= 4) {
     const type = { size, weight: 800, letterSpacing: size * -0.048 }
-    const lines = wrap(name, { ...type, maximumLines: 2, maximumWidth: column, balance: true })
+    const lines = wrap(name, { ...type, maximumLines: 2, maximumWidth: column, balance: !name.includes(' - ') })
+    if (lines[1]?.startsWith('- ')) continue
     if (lines.join(' ') === name) return { ...type, lines }
   }
   throw new Error(`"${name}" does not fit the social card. Shorten the pack name or widen the text column.`)

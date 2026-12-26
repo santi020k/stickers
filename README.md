@@ -26,21 +26,21 @@
 
 ## Sticker packs
 
-| Pack             | Stickers | Gallery page                                                                                                                             |
-| ---------------- | -------: | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Zero             |       12 | [Español](https://stickers.santi020k.com/packs/zero/) · [English](https://stickers.santi020k.com/en/packs/zero/)                         |
-| Modo apps        |       16 | [Español](https://stickers.santi020k.com/packs/modo-apps/) · [English](https://stickers.santi020k.com/en/packs/modo-apps/)               |
-| Modo CI          |       12 | [Español](https://stickers.santi020k.com/packs/modo-ci/) · [English](https://stickers.santi020k.com/en/packs/modo-ci/)                   |
-| La manada        |       12 | [Español](https://stickers.santi020k.com/packs/la-manada/) · [English](https://stickers.santi020k.com/en/packs/la-manada/)               |
-| Noah             |       12 | [Español](https://stickers.santi020k.com/packs/noah/) · [English](https://stickers.santi020k.com/en/packs/noah/)                         |
-| Modo Aleja       |        8 | [Español](https://stickers.santi020k.com/packs/modo-aleja/) · [English](https://stickers.santi020k.com/en/packs/modo-aleja/)             |
-| Con Aleja        |        8 | [Español](https://stickers.santi020k.com/packs/con-aleja/) · [English](https://stickers.santi020k.com/en/packs/con-aleja/)               |
-| Modo papá        |        8 | [Español](https://stickers.santi020k.com/packs/modo-papa/) · [English](https://stickers.santi020k.com/en/packs/modo-papa/)               |
-| Modo Santi       |        8 | [Español](https://stickers.santi020k.com/packs/modo-santi/) · [English](https://stickers.santi020k.com/en/packs/modo-santi/)             |
-| Modo dev         |        8 | [Español](https://stickers.santi020k.com/packs/modo-dev/) · [English](https://stickers.santi020k.com/en/packs/modo-dev/)                 |
-| El Dúo           |        8 | [Español](https://stickers.santi020k.com/packs/el-duo/) · [English](https://stickers.santi020k.com/en/packs/el-duo/)                     |
-| El Consejo       |       28 | [Español](https://stickers.santi020k.com/packs/el-consejo/) · [English](https://stickers.santi020k.com/en/packs/el-consejo/)             |
-| Memes del parche |        8 | [Español](https://stickers.santi020k.com/packs/memes-del-parche/) · [English](https://stickers.santi020k.com/en/packs/memes-del-parche/) |
+| Pack                        | Stickers | Gallery page                                                                                                                             |
+| --------------------------- | -------: | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Zero                        |       12 | [Español](https://stickers.santi020k.com/packs/zero/) · [English](https://stickers.santi020k.com/en/packs/zero/)                         |
+| Modo apps                   |       16 | [Español](https://stickers.santi020k.com/packs/modo-apps/) · [English](https://stickers.santi020k.com/en/packs/modo-apps/)               |
+| Modo CI                     |       12 | [Español](https://stickers.santi020k.com/packs/modo-ci/) · [English](https://stickers.santi020k.com/en/packs/modo-ci/)                   |
+| La manada                   |       12 | [Español](https://stickers.santi020k.com/packs/la-manada/) · [English](https://stickers.santi020k.com/en/packs/la-manada/)               |
+| Noah                        |       12 | [Español](https://stickers.santi020k.com/packs/noah/) · [English](https://stickers.santi020k.com/en/packs/noah/)                         |
+| Modo Aleja                  |        8 | [Español](https://stickers.santi020k.com/packs/modo-aleja/) · [English](https://stickers.santi020k.com/en/packs/modo-aleja/)             |
+| Con Aleja                   |        8 | [Español](https://stickers.santi020k.com/packs/con-aleja/) · [English](https://stickers.santi020k.com/en/packs/con-aleja/)               |
+| Modo papá                   |        8 | [Español](https://stickers.santi020k.com/packs/modo-papa/) · [English](https://stickers.santi020k.com/en/packs/modo-papa/)               |
+| Modo Santi                  |        8 | [Español](https://stickers.santi020k.com/packs/modo-santi/) · [English](https://stickers.santi020k.com/en/packs/modo-santi/)             |
+| Modo dev                    |        8 | [Español](https://stickers.santi020k.com/packs/modo-dev/) · [English](https://stickers.santi020k.com/en/packs/modo-dev/)                 |
+| El Culto - El Dúo           |        8 | [Español](https://stickers.santi020k.com/packs/el-duo/) · [English](https://stickers.santi020k.com/en/packs/el-duo/)                     |
+| El Culto - El Consejo       |       28 | [Español](https://stickers.santi020k.com/packs/el-consejo/) · [English](https://stickers.santi020k.com/en/packs/el-consejo/)             |
+| El Culto - Memes del parche |        8 | [Español](https://stickers.santi020k.com/packs/memes-del-parche/) · [English](https://stickers.santi020k.com/en/packs/memes-del-parche/) |
 
 Zero brings the felt ferret from the Santi020k website to the chat, complete with headphones and the violet underscore. La manada includes three solo reactions for each of Noah, Emma and Kloeh, plus three group stickers. Noah has his own pack with 12 more solo reactions. The Pets filter finds all three packs. Search a dog's name to see every sticker featuring that dog.
 
@@ -54,7 +54,7 @@ Modo papá features Santi’s glasses, blond streak and bow tie from his website
 
 Modo Santi covers everyday chat, from a wave to a coffee break. Modo dev follows a developer through code reviews, releases and production incidents. Search for `Santi020k` to see all ten personal packs or use the Dev filter to find Modo CI alongside team chat reactions from Santi, Zero and Lu.
 
-The El Consejo page also offers an eight-sticker add-on for people who already have the original 20. The full pack includes these eight. Downloads and the installation guide work without JavaScript. Favorites stay in local browser storage.
+The El Culto - El Consejo page also offers **El Culto - La invocación**, an eight-sticker add-on for people who already have the original 20. The full pack includes these eight. Downloads and the installation guide work without JavaScript. Favorites stay in local browser storage.
 
 ## Local development
 
@@ -119,7 +119,7 @@ The Spanish gallery lives at `/`. Prefix a page with `/en/` for English. Press `
 
 Browse the published packs on [Santi020k’s Sticker Maker profile](https://getstickerpack.com/publisher/santi020k). The **Install on WhatsApp** button on each pack card and detail page opens its public Sticker Maker page. Until a link is available, the button opens the installation guide with the selected pack’s download and links to the iPhone and Android apps. The separate download button always serves the original archive.
 
-In the [Sticker Maker](https://getstickerpack.com/) dashboard, choose **Import .wastickers file** and select the pack from `public/downloads/`. If the import fails, open the archive as a ZIP and create the pack manually using `title.txt`, `cover.png` and the numbered WebP files in order. Check the name, tray icon and stickers before submitting the pack for review. After approval, verify the public page and add its full URL to [sticker-maker.json](src/data/sticker-maker.json) under the archive name without `.wastickers`. The El Consejo add-on has its own key, `el-consejo-extra`. Rebuild the site to pick up new links.
+In the [Sticker Maker](https://getstickerpack.com/) dashboard, choose **Import .wastickers file** and select the pack from `public/downloads/`. If the import fails, open the archive as a ZIP and create the pack manually using `title.txt`, `cover.png` and the numbered WebP files in order. Check the name, tray icon and stickers before submitting the pack for review. After approval, verify the public page and add its full URL to [sticker-maker.json](src/data/sticker-maker.json) under the archive name without `.wastickers`. El Culto - La invocación has its own key, `el-consejo-extra`. Rebuild the site to pick up new links.
 
 ## GitHub releases
 

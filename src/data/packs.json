@@ -1275,7 +1275,7 @@
   },
   {
     "id": "el-duo",
-    "name": "El Dúo",
+    "name": "El Culto - El Dúo",
     "project": "El Culto",
     "color": "gold",
     "cover": ["cafe", "fiesta"],
@@ -1376,13 +1376,14 @@
   },
   {
     "id": "el-consejo",
-    "name": "El Consejo",
+    "name": "El Culto - El Consejo",
     "project": "El Culto",
     "color": "lilac",
     "cover": ["invoco-al-consejo", "presente"],
     "es": "Pedí pruebas, convocá al parche y poné el plan a votación.",
     "en": "Call for evidence, gather the crew and put plans to a vote. Stickers are in Spanish.",
     "extra": {
+      "name": "El Culto - La invocación",
       "file": "el-consejo-extra.wastickers",
       "start": 20
     },
@@ -1700,7 +1701,7 @@
   },
   {
     "id": "memes-del-parche",
-    "name": "Memes del parche",
+    "name": "El Culto - Memes del parche",
     "project": "El Culto",
     "color": "mint",
     "cover": ["todo-bien", "yo-viendo-el-chisme"],

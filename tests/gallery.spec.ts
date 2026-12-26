@@ -137,7 +137,7 @@ for (const lang of ['es', 'en'] as const) {
     await page.getByRole('button', { name: t.reset }).click()
     await expect(matches).toHaveCount(all.length)
     await page.locator('[data-filter="meme"]').click()
-    await expect(page.locator('[data-pack="Memes del parche"]:visible')).toHaveCount(8)
+    await expect(page.locator('[data-pack="El Culto - Memes del parche"]:visible')).toHaveCount(8)
     await page.locator('[data-filter="all"]').click()
     await input.fill('idea')
     await expect(page.locator('[data-id="tengo-otra-idea"]')).toBeVisible()
@@ -293,7 +293,7 @@ for (const lang of ['es', 'en'] as const) {
       await expect(dialog).toContainText('Android')
       await expect(dialog.locator(`[download="${pack.id}.wastickers"]`)).toHaveAttribute('href', packUrl(pack))
       if (pack.extra) {
-        await expect(dialog.getByRole('link', { name: t.extra })).toHaveAttribute(
+        await expect(dialog.getByRole('link', { name: `${t.extra} · ${pack.extra.name}` })).toHaveAttribute(
           'href',
           `/downloads/${pack.extra.file}`
         )
@@ -301,6 +301,7 @@ for (const lang of ['es', 'en'] as const) {
       await dialog.getByRole('button', { name: t.close }).click()
       await expect(dialog).not.toBeVisible()
       if (pack.extra) {
+        await expect(page.locator('.addition')).toContainText(pack.extra.name)
         const extra = page.locator('.addition .install-pack')
         await expect(extra).toHaveAccessibleName(t.installExtra)
         await expect(extra).toHaveAttribute('href', published[pack.extra.file.replace('.wastickers', '')] ?? '#guide')

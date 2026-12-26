@@ -76,7 +76,9 @@ for (const pack of packs) {
     const files = await open(`${pack.id}.wastickers`)
     assert.equal(count(files), pack.stickers.length)
     assert.ok(pack.stickers.length >= 3 && pack.stickers.length <= 30)
-    assert.ok(strFromU8(files['title.txt']).includes(pack.name))
+    const title = pack.project === 'Santi020k' ? `${pack.project} · ${pack.name}` : pack.name
+    if (pack.project === 'El Culto') assert.match(title, /^El Culto - .+/u)
+    assert.equal(strFromU8(files['title.txt']), title)
     assert.equal(strFromU8(files['author.txt']), pack.project)
     const icon = await sharp(files['cover.png']).metadata()
     assert.deepEqual([icon.width, icon.height, icon.format], [96, 96, 'png'])
@@ -105,6 +107,9 @@ for (const pack of packs) {
     assert.equal(unique.size, pack.stickers.length)
     if (pack.extra) {
       const addition = await open(pack.extra.file)
+      assert.match(pack.extra.name, /^El Culto - .+/u)
+      assert.equal(strFromU8(addition['title.txt']), pack.extra.name)
+      assert.equal(strFromU8(addition['author.txt']), pack.project)
       const start = pack.extra.start
       assert.equal(count(addition), pack.stickers.length - start)
       assert.notDeepEqual(addition['cover.png'], files['cover.png'])
