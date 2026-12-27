@@ -96,6 +96,9 @@ words = [
     "ayudás",
     "puntaje",
     "rhysd",
+    "tetero",
+    "prestás",
+    "tipeo",
 ]
 
 [files]
@@ -132,6 +135,7 @@ words = [
     "perdon",
     "pregon",
     "produccion",
+    "sali",
     "sesion",
     "sonrei",
     "vamonos",

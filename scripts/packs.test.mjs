@@ -35,12 +35,15 @@ test('Sticker Maker links point to distinct public pages for known packs or add-
   assert.equal(pages.size, Object.keys(stickerMaker).length)
 })
 
-test('El Culto contains 44 individually addressable stickers across three packs', () => {
+test('El Culto contains 47 individually addressable stickers across three packs', () => {
   const collection = packs.filter(pack => pack.project === 'El Culto')
   assert.deepEqual(
     collection.map(pack => pack.stickers.length),
-    [8, 28, 8]
+    [9, 29, 9]
   )
+  const additions = collection.flatMap(pack => (pack.extra ? [pack.stickers.length - pack.extra.start] : []))
+  assert.deepEqual(additions, [9])
+  assert.equal(packs.flatMap(pack => pack.stickers).length, 161)
   const ids = packs.flatMap(pack => pack.stickers.map(sticker => sticker.id))
   assert.equal(ids.length, new Set(ids).size)
 })
@@ -50,16 +53,16 @@ test('Santi020k packs have distinct tray icons and the expected sticker counts',
   assert.deepEqual(
     personal.map(pack => [pack.id, pack.stickers.length]),
     [
-      ['zero', 12],
-      ['modo-apps', 16],
-      ['modo-ci', 12],
-      ['la-manada', 12],
-      ['noah', 12],
+      ['zero', 13],
+      ['modo-apps', 17],
+      ['modo-ci', 13],
+      ['la-manada', 13],
+      ['noah', 13],
       ['modo-aleja', 9],
-      ['con-aleja', 8],
-      ['modo-papa', 8],
-      ['modo-santi', 8],
-      ['modo-dev', 8]
+      ['con-aleja', 9],
+      ['modo-papa', 9],
+      ['modo-santi', 9],
+      ['modo-dev', 9]
     ]
   )
   const icons = await Promise.all(

@@ -137,7 +137,7 @@ for (const lang of ['es', 'en'] as const) {
     await page.getByRole('button', { name: t.reset }).click()
     await expect(matches).toHaveCount(all.length)
     await page.locator('[data-filter="meme"]').click()
-    await expect(page.locator('[data-pack="El Culto - Memes del parche"]:visible')).toHaveCount(8)
+    await expect(page.locator('[data-pack="El Culto - Memes del parche"]:visible')).toHaveCount(9)
     await page.locator('[data-filter="all"]').click()
     await input.fill('idea')
     await expect(page.locator('[data-id="tengo-otra-idea"]')).toBeVisible()
@@ -151,13 +151,13 @@ for (const lang of ['es', 'en'] as const) {
     const search = page.getByRole('searchbox')
     const results = page.locator('.tile:visible')
     await search.fill('Santi020k')
-    await expect(results).toHaveCount(105)
+    await expect(results).toHaveCount(114)
     await page.getByRole('button', { name: 'Dev', exact: true }).click()
-    await expect(results).toHaveCount(25)
+    await expect(results).toHaveCount(27)
     await expect(page.locator('[data-pack="Zero"]:visible')).toHaveCount(3)
     await expect(page.locator('[data-pack="Modo apps"]:visible')).toHaveCount(2)
-    await expect(page.locator('[data-pack="Modo CI"]:visible')).toHaveCount(12)
-    await expect(page.locator('[data-pack="Modo dev"]:visible')).toHaveCount(8)
+    await expect(page.locator('[data-pack="Modo CI"]:visible')).toHaveCount(13)
+    await expect(page.locator('[data-pack="Modo dev"]:visible')).toHaveCount(9)
     await search.fill('cache')
     await expect(results).toHaveCount(1)
     await expect(results).toHaveAttribute('data-id', 'era-la-cache')
@@ -167,27 +167,36 @@ for (const lang of ['es', 'en'] as const) {
     await expect(preview.locator('#next')).toBeDisabled()
     await preview.locator('#source').click()
     await expect(page).toHaveURL(`${home(lang)}packs/modo-dev/`)
-    await expect(page.locator('.tile')).toHaveCount(8)
+    await expect(page.locator('.tile')).toHaveCount(9)
   })
   for (const pack of [
     {
       name: 'Modo apps',
       id: 'modo-apps',
-      projects: { 'Lumen UI': 'lumen', PostLens: 'postlens', 'Between Contractions': 'between', RoadScore: 'roadscore' }
+      projects: [
+        ['Lumen UI', 'lumen', 5],
+        ['PostLens', 'postlens', 4],
+        ['Between Contractions', 'between', 4],
+        ['RoadScore', 'roadscore', 4]
+      ]
     },
     {
       name: 'Modo CI',
       id: 'modo-ci',
-      projects: { 'Astro Doctor': 'astro-doctor', Pawl: 'pawl', Quality: 'quality' }
+      projects: [
+        ['Astro Doctor', 'astro-doctor', 4],
+        ['Pawl', 'pawl', 4],
+        ['Quality', 'quality', 5]
+      ]
     }
   ] as const) {
-    test(`${lang} finds four ${pack.name} stickers per project and opens a shared reaction`, async ({ page }) => {
+    test(`${lang} finds every ${pack.name} sticker by project and opens a shared reaction`, async ({ page }) => {
       await page.goto(home(lang))
       const results = page.locator('.tile:visible')
-      await Array.fromAsync(Object.entries(pack.projects), async ([name, prefix]) => {
+      await Array.fromAsync([...pack.projects], async ([name, prefix, count]) => {
         await page.getByRole('searchbox').fill(name)
-        await expect(results).toHaveCount(4)
-        await expect(page.locator(`[data-pack="${pack.name}"][data-id^="${prefix}-"]:visible`)).toHaveCount(4)
+        await expect(results).toHaveCount(count)
+        await expect(page.locator(`[data-pack="${pack.name}"][data-id^="${prefix}-"]:visible`)).toHaveCount(count)
       })
       const id = await results.first().getAttribute('data-id')
       await page.goto(`${home(lang)}#sticker-${id}`)
@@ -204,14 +213,14 @@ for (const lang of ['es', 'en'] as const) {
     const results = page.locator('.tile:visible')
     const baby = lang === 'es' ? 'bebé' : 'baby'
     await search.fill(baby)
-    await expect(results).toHaveCount(7)
+    await expect(results).toHaveCount(8)
     await expect(page.locator('[data-pack="Modo apps"]:visible')).toHaveCount(1)
     await search.fill('Aleja')
-    await expect(results).toHaveCount(17)
+    await expect(results).toHaveCount(18)
     await Array.fromAsync(
       [
         ['Modo Aleja', 9],
-        ['Con Aleja', 8]
+        ['Con Aleja', 9]
       ] as const,
       async ([name, count]) => {
         await search.fill(name)
@@ -223,10 +232,10 @@ for (const lang of ['es', 'en'] as const) {
     await expect(results).toHaveCount(2)
     await expect(page.locator('[data-pack="Con Aleja"]:visible')).toHaveCount(2)
     await search.fill('modo papa')
-    await expect(results).toHaveCount(8)
-    await expect(page.locator('[data-pack="Modo papá"]:visible')).toHaveCount(8)
+    await expect(results).toHaveCount(9)
+    await expect(page.locator('[data-pack="Modo papá"]:visible')).toHaveCount(9)
     await search.fill(`modo papa ${baby}`)
-    await expect(results).toHaveCount(4)
+    await expect(results).toHaveCount(5)
     await page.locator('[data-id="somos-dos"] .sticker').click()
     await expect(page.locator('#source')).toHaveAttribute('href', `${home(lang)}packs/modo-papa/`)
     await expect(page.locator('#save')).toHaveAttribute('download', 'santi020k-somos-dos.webp')
@@ -236,16 +245,16 @@ for (const lang of ['es', 'en'] as const) {
     const search = page.getByRole('searchbox')
     const results = page.locator('.tile:visible')
     await page.locator('[data-filter="pets"]').click()
-    await expect(results).toHaveCount(36)
+    await expect(results).toHaveCount(39)
     await search.fill('Zero')
-    await expect(results).toHaveCount(12)
+    await expect(results).toHaveCount(13)
     await search.fill('404')
     await expect(results).toHaveAttribute('data-id', 'zero-no-aparece')
     await Array.fromAsync(['Noah', 'Emma', 'Kloeh'], async name => {
       await search.fill(name)
-      await expect(results).toHaveCount(name === 'Noah' ? 18 : 6)
+      await expect(results).toHaveCount(name === 'Noah' ? 20 : 7)
       await expect(page.locator(`[data-pack="La manada"][data-id^="${name.toLowerCase()}-"]:visible`)).toHaveCount(3)
-      await expect(page.locator('[data-id^="manada-"]:visible')).toHaveCount(3)
+      await expect(page.locator('[data-id^="manada-"]:visible')).toHaveCount(4)
     })
     await search.fill('Emma comida')
     await page.locator('[data-id="emma-dijeron-comida"] .sticker').click()
@@ -261,8 +270,8 @@ for (const lang of ['es', 'en'] as const) {
     await expect(page.locator('#save')).toHaveAttribute('download', 'santi020k-noah-y-mi-parte.webp')
     await page.locator('#source').click()
     await expect(page).toHaveURL(`${home(lang)}packs/noah/`)
-    await expect(page.locator('.tile')).toHaveCount(12)
-    await expect(page.locator('.tile[data-pack="Noah"][data-id^="noah-"]')).toHaveCount(12)
+    await expect(page.locator('.tile')).toHaveCount(13)
+    await expect(page.locator('.tile[data-pack="Noah"][data-id^="noah-"]')).toHaveCount(13)
   })
   test(`${lang} pack controls reveal more collections and return to Zero`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })

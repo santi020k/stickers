@@ -141,6 +141,17 @@
           "es": "Mañana seguimos con el chisme.",
           "en": "We’ll catch up on the gossip tomorrow."
         }
+      },
+      {
+        "id": "zero-ya-sali",
+        "es": "¡Ya salí!",
+        "en": "Heading out!",
+        "mood": "plans",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet mochila salida saludo adiós camino backpack leaving wave bye on my way",
+        "prompt": {
+          "es": "¿Ya saliste del trabajo?",
+          "en": "Are you off work yet?"
+        }
       }
     ]
   },
@@ -330,6 +341,17 @@
           "es": "Te gané por un punto.",
           "en": "I beat you by one point."
         }
+      },
+      {
+        "id": "lumen-tengo-una",
+        "es": "¡Tengo una!",
+        "en": "I’ve got one!",
+        "mood": "yes",
+        "keywords": "Lumen UI Lu luz bombillo idea propuesta mano arriba lightbulb suggestion hand up",
+        "prompt": {
+          "es": "¿Alguien tiene una idea para el cumpleaños?",
+          "en": "Anyone have an idea for the birthday?"
+        }
       }
     ]
   },
@@ -474,6 +496,17 @@
         "prompt": {
           "es": "Pasaron las pruebas y ya tenemos las dos aprobaciones.",
           "en": "Tests passed and we’ve got both approvals."
+        }
+      },
+      {
+        "id": "quality-otra-vez",
+        "es": "Otra vez",
+        "en": "Again",
+        "mood": "meme",
+        "keywords": "Quality pruebas reintentar repetir mareado fallo intermitente tests retry rerun dizzy flaky",
+        "prompt": {
+          "es": "¿Volvió a fallar el mismo test?",
+          "en": "Did the same test fail again?"
         }
       }
     ]
@@ -620,6 +653,17 @@
           "es": "Hoy fue un día difícil.",
           "en": "It’s been a rough day."
         }
+      },
+      {
+        "id": "manada-y-el-premio",
+        "es": "¿Y el premio?",
+        "en": "Where’s my treat?",
+        "mood": "social",
+        "keywords": "mascotas perros perritos dogs pets Noah Emma Kloeh grupo juntos trio premio galleta recompensa truco treat reward trick together",
+        "prompt": {
+          "es": "¡Se sentaron los tres a la primera!",
+          "en": "All three sat on the first try!"
+        }
       }
     ]
   },
@@ -764,6 +808,17 @@
         "prompt": {
           "es": "Voy diez minutos tarde.",
           "en": "I’m running ten minutes late."
+        }
+      },
+      {
+        "id": "noah-que-dicha",
+        "es": "¡Qué dicha!",
+        "en": "So happy!",
+        "mood": "celebrate",
+        "keywords": "mascotas perros perritos dogs pets pelota alegría feliz contento jugar ball happy joy excited play",
+        "prompt": {
+          "es": "Te compré una pelota nueva.",
+          "en": "I got you a new ball."
         }
       }
     ]
@@ -978,6 +1033,17 @@
           "es": "¿Para cuántos reservo?",
           "en": "How many should I book for?"
         }
+      },
+      {
+        "id": "parchemos",
+        "es": "¡Parchemos!",
+        "en": "Let’s hang out!",
+        "mood": "plans",
+        "keywords": "pareja juntos selfie foto plan salir sonrisa couple together photo hang out smile",
+        "prompt": {
+          "es": "¿Qué hacemos el sábado?",
+          "en": "What are we doing on Saturday?"
+        }
       }
     ]
   },
@@ -987,8 +1053,8 @@
     "project": "Santi020k",
     "color": "aqua",
     "cover": ["somos-dos", "dormir"],
-    "es": "Santi y su bebé llevan corbatines a juego. Cuatro reacciones juntos y cuatro de papá a punta de café.",
-    "en": "Four reactions with Santi and his baby in matching bow ties, plus four from a dad running on coffee.",
+    "es": "Santi y su bebé llevan corbatines a juego. Cinco reacciones juntos y cuatro de papá a punta de café.",
+    "en": "Five reactions with Santi and his baby in matching bow ties, plus four from a dad running on coffee.",
     "extra": null,
     "topics": [],
     "stickers": [
@@ -1079,6 +1145,17 @@
           "es": "¿Qué te traigo para el turno de las tres?",
           "en": "What can I bring you for the 3 a.m. shift?"
         }
+      },
+      {
+        "id": "hora-del-tetero",
+        "es": "Hora del tetero",
+        "en": "Bottle time",
+        "mood": "social",
+        "keywords": "bebé hijo tetero biberón leche turno familia baby son dad bottle milk feeding family",
+        "prompt": {
+          "es": "¿Ya comió el bebé?",
+          "en": "Has the baby eaten yet?"
+        }
       }
     ]
   },
@@ -1088,8 +1165,8 @@
     "project": "Santi020k",
     "color": "peach",
     "cover": ["quiubo", "mil-gracias"],
-    "es": "Un saludo, un tintico y ocho maneras de contestarle al parche con el bigote de Santi.",
-    "en": "Say hi, grab a coffee and reply to the group chat with eight of Santi’s signature mustache reactions.",
+    "es": "Un saludo, un tintico y nueve maneras de contestarle al parche con el bigote de Santi.",
+    "en": "Say hi, grab a coffee and reply to the group chat with nine of Santi’s signature mustache reactions.",
     "extra": null,
     "topics": [],
     "stickers": [
@@ -1180,6 +1257,17 @@
           "es": "Movieron la reunión para las seis de la mañana.",
           "en": "They moved the meeting to six in the morning."
         }
+      },
+      {
+        "id": "ni-de-riesgos",
+        "es": "Ni de riesgos",
+        "en": "Not a chance",
+        "mood": "no",
+        "keywords": "no nunca jamás brazos cruzados rechazo negarse nope never crossed arms refuse",
+        "prompt": {
+          "es": "¿Me prestás la moto el fin de semana?",
+          "en": "Can I borrow your motorbike this weekend?"
+        }
       }
     ]
   },
@@ -1189,8 +1277,8 @@
     "project": "Santi020k",
     "color": "sky",
     "cover": ["a-produccion", "se-cayo"],
-    "es": "Del «en local sirve» al «se cayó». Ocho respuestas para el chat del equipo cuando alguien despliega un viernes.",
-    "en": "From “works on my machine” to “it’s down”. Eight replies for the team chat when someone ships on Friday.",
+    "es": "Del «en local sirve» al «se cayó». Nueve respuestas para el chat del equipo cuando alguien despliega un viernes.",
+    "en": "From “works on my machine” to “it’s down”. Nine replies for the team chat when someone ships on Friday.",
     "extra": null,
     "topics": ["dev"],
     "stickers": [
@@ -1280,6 +1368,17 @@
         "prompt": {
           "es": "Son las dos de la mañana. ¿Seguís ahí?",
           "en": "It’s two in the morning. Still there?"
+        }
+      },
+      {
+        "id": "era-un-typo",
+        "es": "¡Era un typo!",
+        "en": "It was a typo!",
+        "mood": "meme",
+        "keywords": "error tipeo letra culpa bug portátil laptop typo mistake spelling",
+        "prompt": {
+          "es": "¿Por qué no compilaba?",
+          "en": "Why wasn’t it building?"
         }
       }
     ]
@@ -1381,6 +1480,17 @@
         "prompt": {
           "es": "¿Hoy sí hay revancha?",
           "en": "Rematch tonight?"
+        }
+      },
+      {
+        "id": "chocan-los-cinco",
+        "es": "Fede y Lito chocan los cinco",
+        "en": "Fede and Lito high-five",
+        "mood": "celebrate",
+        "keywords": "choque cinco manos equipo lograr fede lito high five team",
+        "prompt": {
+          "es": "¡Salió todo como lo planeamos!",
+          "en": "Everything went according to plan!"
         }
       }
     ]
@@ -1707,6 +1817,17 @@
           "es": "¿Nos vamos de viaje?",
           "en": "Road trip?"
         }
+      },
+      {
+        "id": "desempate",
+        "es": "¡Desempate!",
+        "en": "Tiebreaker!",
+        "mood": "council",
+        "keywords": "lito balanza desempatar empate votación decisión tiebreak tie vote scales",
+        "prompt": {
+          "es": "Quedamos tres contra tres.",
+          "en": "It’s three against three."
+        }
       }
     ]
   },
@@ -1807,6 +1928,17 @@
         "prompt": {
           "es": "Se armó la pelea en el grupo.",
           "en": "The group chat is kicking off."
+        }
+      },
+      {
+        "id": "yo-no-vi-nada",
+        "es": "Yo no vi nada",
+        "en": "I didn’t see anything",
+        "mood": "meme",
+        "keywords": "fede ojos tapar inocente testigo ignorar eyes covering innocent witness",
+        "prompt": {
+          "es": "¿Viste quién se comió el último pedazo de torta?",
+          "en": "Did you see who ate the last slice of cake?"
         }
       }
     ]
