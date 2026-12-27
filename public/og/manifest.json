@@ -200,15 +200,15 @@
       ]
     },
     "/packs/modo-aleja/": {
-      "alt": "Modo Aleja · 8 stickers para WhatsApp",
+      "alt": "Modo Aleja · 9 stickers para WhatsApp",
       "images": [
         {
           "format": "jpg",
           "height": 630,
           "output": "og/es/modo-aleja.jpg",
           "primary": true,
-          "url": "/og/es/modo-aleja.jpg?v=647f087f9a15",
-          "version": "647f087f9a15",
+          "url": "/og/es/modo-aleja.jpg?v=9cea227eab76",
+          "version": "9cea227eab76",
           "width": 1200
         }
       ],
@@ -218,15 +218,15 @@
       ]
     },
     "/en/packs/modo-aleja/": {
-      "alt": "Modo Aleja · 8 stickers for WhatsApp",
+      "alt": "Modo Aleja · 9 stickers for WhatsApp",
       "images": [
         {
           "format": "jpg",
           "height": 630,
           "output": "og/en/modo-aleja.jpg",
           "primary": true,
-          "url": "/og/en/modo-aleja.jpg?v=94af9658a933",
-          "version": "94af9658a933",
+          "url": "/og/en/modo-aleja.jpg?v=a7989eb83fcd",
+          "version": "a7989eb83fcd",
           "width": 1200
         }
       ],

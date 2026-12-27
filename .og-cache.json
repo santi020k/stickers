@@ -69,14 +69,14 @@
     },
     "og/es/modo-aleja.jpg": {
       "baseDirectory": "public",
-      "digest": "74929b7fa680e9086de7aaedc702d0c4642802264b72f4677eea010db30967a9",
-      "fingerprint": "647f087f9a15a14fd2ca0f5a32f0da09fad36bdeea3444a8baae0d44b73c48e8",
+      "digest": "b3a6a03a297db08214e38557e1cc28d5302aecf20bc55c9c07d628f83b66ab1b",
+      "fingerprint": "9cea227eab76df0badfad4f7e376c4d7f915efc4248914eccf7236255ee66b5e",
       "output": "og/es/modo-aleja.jpg"
     },
     "og/en/modo-aleja.jpg": {
       "baseDirectory": "public",
-      "digest": "568c3384c02b0f18f16ce763cb47ebef14c510b3479c2ce8175731f918833823",
-      "fingerprint": "94af9658a9335177b96686dad82f09b729eaf40886c62a06393d8072d80c466c",
+      "digest": "f9120537fcd54b837fe87eebbce148d532490950329ee00f35d552128c31925f",
+      "fingerprint": "a7989eb83fcd67dfcf0d1b4310c3b02f326a2b92cbd68b07030f6acd69fe69ef",
       "output": "og/en/modo-aleja.jpg"
     },
     "og/es/con-aleja.jpg": {

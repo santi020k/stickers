@@ -866,6 +866,17 @@
           "es": "¿Vemos otro capítulo?",
           "en": "One more episode?"
         }
+      },
+      {
+        "id": "aleja-otra-monster",
+        "es": "Otra Monster",
+        "en": "Another Monster",
+        "mood": "plans",
+        "keywords": "energía bebida lata cafeína despierta trasnocho pila otra más energy drink can caffeine awake refill wired",
+        "prompt": {
+          "es": "¿Te traigo un café?",
+          "en": "Want me to bring you a coffee?"
+        }
       }
     ]
   },
