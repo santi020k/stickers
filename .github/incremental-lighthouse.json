@@ -1,0 +1,35 @@
+{
+  "workflow": "lighthouse.yml",
+  "shared": [".node-version", ".quality-version", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"],
+  "ignore": [
+    "tests/**",
+    "playwright.config.ts",
+    "scripts/*.test.mjs",
+    "scripts/prepush.sh",
+    "scripts/verify.sh",
+    "README.md",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    ".changeset/*.md",
+    "docs/*.md",
+    "docs/gallery.webp"
+  ],
+  "jobs": {
+    "measure": {
+      "paths": [
+        "src/**",
+        "public/**",
+        ".og-cache.json",
+        "astro.config.ts",
+        "og.audit.config.mjs",
+        "tsconfig.json",
+        "scripts/run-lighthouse.ts",
+        "scripts/lighthouse-budgets.ts",
+        "scripts/generate-og-images.mjs",
+        "scripts/og-pack-card.mjs",
+        "scripts/site-url.mjs",
+        "scripts/check-public-privacy.mjs"
+      ]
+    }
+  }
+}

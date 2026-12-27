@@ -247,8 +247,8 @@ importers:
         specifier: 1.2.0
         version: 1.2.0(@santi020k/pawl@1.2.0(@biomejs/biome@2.6.12)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(prettier@3.10.3))(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(@typescript-eslint/utils@8.77.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(jiti@2.7.0)(supports-color@10.2.2)(tailwindcss@4.3.5)(zod@4.6.7)
       '@santi020k/quality':
-        specifier: 4.6.0
-        version: 4.6.0
+        specifier: 4.7.0
+        version: 4.7.0
       '@santi020k/tilde':
         specifier: 1.1.0
         version: 1.1.0
@@ -1971,35 +1971,35 @@ packages:
       prettier:
         optional: true
 
-  '@santi020k/quality-darwin-arm64@4.6.0':
-    resolution: {integrity: sha512-6ul9w4wd9XlgWqFbMo9Sl6km0MVp7L4aJJrekkHbcHcnQd0RuSAzphOz8RqDIGqVgTrx5f2dTD31dR9cMOdxmg==}
+  '@santi020k/quality-darwin-arm64@4.7.0':
+    resolution: {integrity: sha512-+DNi30RjCgTr/2V08XpjKlfh9sgH9A0luy34PYGIbz+xP592Q8IB3Hnk/b/m8sQyWosNuAxVKEutzl8mDZXVuw==}
     cpu: [arm64]
     os: [darwin]
 
-  '@santi020k/quality-darwin-x64@4.6.0':
-    resolution: {integrity: sha512-A4phCY5VKyGHvxo/cGplCEILmVm7ncm93TsuzbMH3jtId7KJdFDU1nKzrzrxAH/r9pgegtxp6okjfryk7z5VMg==}
+  '@santi020k/quality-darwin-x64@4.7.0':
+    resolution: {integrity: sha512-OxKlSGlzFAx6y7m9PO8sMWh2j0jJa0/Wk/Rw4+anSRPBfD6E1xuMeZ1h79+whYUi8pzm0DpBz8QyYGfy81UBMA==}
     cpu: [x64]
     os: [darwin]
 
-  '@santi020k/quality-linux-arm64-gnu@4.6.0':
-    resolution: {integrity: sha512-pjncnb08l1aBw6ooO87lNdcksXOYsHLshSnzSs+wdP4BaFIa+QO3x99F4zZ3Hal/72sFiVbHAfmAgf+YGjxrkQ==}
+  '@santi020k/quality-linux-arm64-gnu@4.7.0':
+    resolution: {integrity: sha512-OQOVjYxrrjbg9GlmHsUCJBr+ymbl4se6hkolVk30Al1C6fuv7KUn78DdwYTAOpoNHZt7q04dWONMH/qnN+GJlA==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@santi020k/quality-linux-x64-gnu@4.6.0':
-    resolution: {integrity: sha512-gcbX4wF5ztYy0Vpx37N4TVlZjI1KacYqnovMNp1x9IkdsnaLm/x71PSNaQMdx3Zk4vF0dwg4aslw//m9BppNfQ==}
+  '@santi020k/quality-linux-x64-gnu@4.7.0':
+    resolution: {integrity: sha512-ifae3XLL6/+wyUB1/SQwFUULtkQ2LDr5G2rs3H6Xrfl3oaH8uXxDKBo8oYBgSsKUFkYyAn7I2kBt2fl9jZ/p7g==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@santi020k/quality-win32-x64@4.6.0':
-    resolution: {integrity: sha512-ynVOCLdyn0ILK5NA6W70zo7N3Mx+Ey7bN46U+EZgxHYdS06tiasHvMJpyPGamX6inox6frv/GiZIjZ/CoDrgIg==}
+  '@santi020k/quality-win32-x64@4.7.0':
+    resolution: {integrity: sha512-/akSWKRldGFP4x7LgXJyR2rOa7pVYkFglbLypA6ezrDNMQcZxwnjHyfvGQb4YBpt9XcdwzlQkrbSYC33yt23QA==}
     cpu: [x64]
     os: [win32]
 
-  '@santi020k/quality@4.6.0':
-    resolution: {integrity: sha512-oi4tehndLGlx9/MUgi+kEzKmBZIRhgUO7n7JcCimcScgFYZAmqPcoQJcDoA2f21zB+3mxDDTi3u19PIl4VRa2A==}
+  '@santi020k/quality@4.7.0':
+    resolution: {integrity: sha512-m5Ox7L2wlkx5Mf2JYizW9fGZwaosQWowCeQAdSIqXSdgXBW+LNXlo+EIT1Nf4qhWcaKZEUjX8XvD8SnbdwbQYQ==}
     engines: {node: '>=18'}
     hasBin: true
 
@@ -6555,28 +6555,28 @@ snapshots:
       eslint: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
       prettier: 3.10.3
 
-  '@santi020k/quality-darwin-arm64@4.6.0':
+  '@santi020k/quality-darwin-arm64@4.7.0':
     optional: true
 
-  '@santi020k/quality-darwin-x64@4.6.0':
+  '@santi020k/quality-darwin-x64@4.7.0':
     optional: true
 
-  '@santi020k/quality-linux-arm64-gnu@4.6.0':
+  '@santi020k/quality-linux-arm64-gnu@4.7.0':
     optional: true
 
-  '@santi020k/quality-linux-x64-gnu@4.6.0':
+  '@santi020k/quality-linux-x64-gnu@4.7.0':
     optional: true
 
-  '@santi020k/quality-win32-x64@4.6.0':
+  '@santi020k/quality-win32-x64@4.7.0':
     optional: true
 
-  '@santi020k/quality@4.6.0':
+  '@santi020k/quality@4.7.0':
     optionalDependencies:
-      '@santi020k/quality-darwin-arm64': 4.6.0
-      '@santi020k/quality-darwin-x64': 4.6.0
-      '@santi020k/quality-linux-arm64-gnu': 4.6.0
-      '@santi020k/quality-linux-x64-gnu': 4.6.0
-      '@santi020k/quality-win32-x64': 4.6.0
+      '@santi020k/quality-darwin-arm64': 4.7.0
+      '@santi020k/quality-darwin-x64': 4.7.0
+      '@santi020k/quality-linux-arm64-gnu': 4.7.0
+      '@santi020k/quality-linux-x64-gnu': 4.7.0
+      '@santi020k/quality-win32-x64': 4.7.0
 
   '@santi020k/tilde-darwin-arm64@1.1.0':
     optional: true

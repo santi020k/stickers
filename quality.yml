@@ -36,11 +36,8 @@ tasks:
     command: pnpm
     args: [run, audit]
   pawl:
-    name: Pawl
-    command: pnpm
+    uses: pawl
     args: [--silent, run, lint, --format, json]
-    parser: pawl-json
-    required: true
     inputs: ["."]
   configuration:
     name: Pawl and Commitprompt configuration
@@ -77,11 +74,9 @@ tasks:
   # The build already gates on this audit. This task reports every finding by route and runs in
   # about a second, so a failure names the page instead of a build log.
   og-audit:
+    uses: og-audit
     name: Social image and metadata audit
-    command: pnpm
     args: [--silent, exec, santi-og, audit, --config, og.audit.config.mjs, --json]
-    parser: santi-og-json
-    required: true
     depends_on: [site]
 hooks:
   commit-msg:
@@ -103,12 +98,8 @@ hooks:
         args: [diff, --check, HEAD, --]
   pre-push:
     steps:
-      - name: Verify the frozen lockfile
-        command: pnpm
-        args: [install, --lockfile-only, --frozen-lockfile, --ignore-scripts]
-      - name: Check tool versions
-        command: quality
-        args: [stack, check]
+      - uses: frozen-lockfile
+      - uses: stack-check
       - name: Validate the deployment impact plan
         command: quality
         args: [impact, plan, --full]
@@ -132,7 +123,6 @@ deploy:
     - AGENTS.md
     - docs/**
     - scripts/*.test.mjs
-    - scripts/install-quality-hooks.mjs
     - scripts/lighthouse-budgets.ts
     - scripts/prepush.sh
     - scripts/run-lighthouse.ts
@@ -154,11 +144,8 @@ deploy:
         - tsconfig.json
         - wrangler.jsonc
       # The workflow builds and verifies dist before this target runs.
+      revision_file: dist/release.json
       steps:
-        # Written at deploy time, so the live check proves this commit is served.
-        - name: Write the deployed revision
-          command: sh
-          args: [-c, 'printf ''{"revision":"%s"}\n'' "$QUALITY_DEPLOY_REVISION" > dist/release.json']
         - name: Deploy to Cloudflare Pages
           command: sh
           args:

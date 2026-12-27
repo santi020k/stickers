@@ -59,7 +59,7 @@ The El Culto - El Consejo page also offers **El Culto - La invocación**, an eig
 ## Local development
 
 Use Node.js from `.node-version`, pnpm from `package.json` and
-[Quality CLI v4.6.0](https://github.com/santi020k/quality/releases/tag/v4.6.0)
+[Quality CLI v4.7.0](https://github.com/santi020k/quality/releases/tag/v4.7.0)
 from [`.quality-version`](.quality-version). `@santi020k/quality` is a development
 dependency pinned to the same version, so `pnpm install` gives you the CLI and Git hooks
 and `pnpm exec quality` run that release.
@@ -161,12 +161,40 @@ privacy checks, and Playwright on Chromium and mobile WebKit.
 - Lighthouse runs five routes three times in Chrome and saves reports under `.lighthouseci/`.
   Set `CHROME_PATH` if Chrome is outside the standard locations.
 
-CI checks pull request titles with `quality commit check`, compares the santi020k tool
-versions with `quality stack check`, lints the workflows with actionlint and selects the full suite. Only
-the default branch saves Quality results for other runs. Production runs every check
-without reusing results. Both workflows cache the Playwright browsers. The
-`Quality gate` check also requires a successful [impact plan](quality-impact.json).
-The plan records which checks a change affects without skipping verification.
+### Checking a follow-up commit
+
+Keep `Quality gate` and `lighthouse` as the stable checks. Inspect the decision table in
+each workflow summary. The [impact plan](quality-impact.json) artifact describes changes
+from the base. The pinned planner compares each job with its last successful ancestor
+on the same PR, workflow, head repository, branch and base SHA, within four hours.
+
+- [CI](.github/incremental-ci.json) can reuse the unit tests, Astro types, build, metadata
+  audit and browsers for documentation or title edits. It still checks the title, tool
+  versions, dependencies, source privacy, spelling, workflow syntax, Pawl, Knip,
+  Astro Doctor and committed social images.
+- [Lighthouse](.github/incremental-lighthouse.json) can also reuse measurements after
+  test-only changes. Its build and budgets run together. Scheduled and manual runs are full.
+- Failed jobs retry. Missing history, unknown paths, shared changes and uncertain comparisons
+  run the suite. A failed plan blocks its gate. Add `ci:full` before the next push to force
+  all triggered jobs. Push verification and production stay full. Only the default branch
+  saves Quality results. Production disables result reuse.
+
+Test both planners offline with a local checkout of the pinned Quality release using
+`node .github/check-incremental.mjs /path/to/quality/scripts/incremental-ci.mjs`.
+
+Run `pnpm exec quality ci parity` locally. Use `pnpm exec quality release doctor --pr NUMBER`
+and `pnpm exec quality ci diagnose --pr NUMBER` to inspect hosted CI evidence. The policy
+covers the stable CI checks. Review security and release workflows separately.
+
+On a clean checkout, repeat the repository contracts to investigate intermittent failures.
+Keep the reports outside the checkout and inspect them even if validation fails.
+
+```sh
+out=$(mktemp -d)
+pnpm exec quality release validate --full --repeat 2 --environment "$(uname -sm) $(node -v)" \
+  --history "$out/history.json" --format json > "$out/validation.json"
+pnpm exec quality ci flaky --history "$out/history.json" --format json > "$out/flaky.json"
+```
 
 ## Cloudflare Pages
 

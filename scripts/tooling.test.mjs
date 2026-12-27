@@ -67,7 +67,7 @@ test('CI, deployment and the local CLI use the same pinned Quality release', asy
   const names = (await readdir(directory)).filter(name => /\.ya?ml$/u.test(name))
   const workflows = await Promise.all(names.map(name => readFile(join(directory, name), 'utf8')))
   const ci = workflows.join('\n')
-  const refs = [...ci.matchAll(/uses: santi020k\/quality(?:\/actions\/[\w-]+)?@(\S+)(.*)/gu)]
+  const refs = [...ci.matchAll(/uses: santi020k\/quality(?:\/(?:actions|\.github\/workflows)\/[\w.-]+)?@(\S+)(.*)/gu)]
   const revision = refs[0]?.[1]
   assert.match(revision, /^[a-f0-9]{40}$/u)
   for (const [, sha, comment] of refs) {
@@ -79,7 +79,12 @@ test('CI, deployment and the local CLI use the same pinned Quality release', asy
   }
   // The hooks and `pnpm exec quality` run the development dependency, and jobs without an install
   // use the composite action that reads .quality-version.
-  const { devDependencies } = JSON.parse(await readFile('package.json', 'utf8'))
+  const { devDependencies, packageManager } = JSON.parse(await readFile('package.json', 'utf8'))
+  const policy = JSON.parse(await readFile('quality-readiness.json', 'utf8'))
+  const versions = Object.fromEntries(policy.tools.map(tool => [tool.name, tool.version]))
+  assert.equal(versions.quality, version)
+  assert.equal(versions.node, (await readFile('.node-version', 'utf8')).trim())
+  assert.equal(`pnpm@${versions.pnpm}`, packageManager)
   assert.equal(devDependencies['@santi020k/quality'], version)
   assert.ok(ci.includes(`uses: santi020k/quality/actions/setup-quality@${revision}`))
   assert.ok(!ci.includes('uses: ./.github/actions/setup-quality'))
@@ -132,5 +137,6 @@ test('only the verified artifact publish step receives and checks production cre
     quality,
     /wrangler pages deploy dist\s+--project-name="\$\{CLOUDFLARE_PAGES_PROJECT_NAME:-stickers\}"\s+--branch=main/u
   )
+  assert.ok(quality.includes('revision_file: dist/release.json'))
   assert.match(quality, /revision_url: https:\/\/stickers\.santi020k\.com\/release\.json/u)
 })

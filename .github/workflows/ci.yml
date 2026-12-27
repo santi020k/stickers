@@ -19,6 +19,8 @@ concurrency:
 
 jobs:
   web:
+    needs: plan
+    if: fromJSON(needs.plan.outputs.jobs).web
     name: Repository verification
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -28,7 +30,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
+        uses: santi020k/quality/actions/setup-pnpm@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
         env:
           PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/ms-playwright
         with:
@@ -39,13 +41,6 @@ jobs:
           quality-cache-path: ${{ runner.temp }}/quality-cache
           quality-cache-key: stickers-ci
           quality-cache-save: default-branch
-
-      - name: Validate pull request title
-        if: github.event_name == 'pull_request'
-        env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
-        # `--message=` keeps a title that starts with "-" from being read as an option.
-        run: pnpm exec quality commit check --message="$PR_TITLE"
 
       - name: Install Tilde languages
         run: pnpm exec tilde install
@@ -60,27 +55,41 @@ jobs:
         run: pnpm exec quality stack check
 
       - name: Verify repository
-        uses: santi020k/quality@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
+        uses: santi020k/quality@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
         with:
-          version: v4.6.0
+          version: v4.7.0
           changed-only: "false"
           report-level: warning
           fail-level: warning
           require-checks: "true"
           prune-cache: "true"
 
-  impact-plan:
+  plan:
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      jobs: ${{ steps.select.outputs.jobs }}
     name: Quality impact plan
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           persist-credentials: false
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
-      - name: Record shadow plan
+        uses: santi020k/quality/actions/setup-quality@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+      - name: Validate pull request title
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        # `--message=` keeps a title that starts with "-" from being read as an option.
+        run: quality commit check --message="$PR_TITLE"
+
+      - id: select
+        uses: santi020k/quality/actions/incremental-ci@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+      - name: Record impact plan
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           EVENT_NAME: ${{ github.event_name }}
@@ -99,17 +108,31 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      # A skipped web job must remain skipped in Actions history. These checks
+      # still read documentation, untracked output or live advisory data.
+      - uses: santi020k/quality/actions/setup-pnpm@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+        if: fromJSON(steps.select.outputs.jobs).web == false
+        with:
+          cache-save: default-branch
+          node-version-file: ".node-version"
+      - name: Verify repository-wide inputs on reuse
+        if: fromJSON(steps.select.outputs.jobs).web == false
+        run: |
+          pnpm exec quality stack check
+          pnpm exec tilde install
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          go_home="$(go env GOPATH)"
+          export PATH="$go_home/bin:$PATH"
+          pnpm run check:privacy --source-only
+          pnpm run quality --exclude site,og-audit,types,unit
+
   gate:
     name: Quality gate
     if: always()
-    needs: [web, impact-plan]
+    needs: [plan, web]
     runs-on: ubuntu-latest
     steps:
-      - name: Require validation and planning
-        env:
-          WEB: ${{ needs.web.result }}
-          IMPACT: ${{ needs.impact-plan.result }}
-        run: |
-          for result in "$WEB" "$IMPACT"; do
-            [[ "$result" == success ]] || exit 1
-          done
+      - uses: santi020k/quality/actions/incremental-ci@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+        with:
+          command: gate
+          needs: ${{ toJSON(needs) }}
