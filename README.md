@@ -180,7 +180,7 @@ on the same PR, workflow, head repository, branch and base SHA, within four hour
   saves Quality results. Production disables result reuse.
 
 Test both planners offline with a local checkout of the pinned Quality release using
-`node .github/check-incremental.mjs /path/to/quality/scripts/incremental-ci.mjs`.
+`pnpm run test:planner /path/to/quality/scripts/incremental-ci.mjs`.
 
 Run `pnpm exec quality ci parity` locally. Use `pnpm exec quality release doctor --pr NUMBER`
 and `pnpm exec quality ci diagnose --pr NUMBER` to inspect hosted CI evidence. The policy

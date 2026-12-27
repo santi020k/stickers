@@ -46,6 +46,7 @@
     "test:ci": "node --test scripts/*.test.mjs",
     "test:e2e": "playwright test",
     "test:e2e:install": "playwright install chromium webkit",
+    "test:planner": "node .github/check-incremental.mjs",
     "verify": "bash scripts/verify.sh"
   },
   "lint-staged": {
