@@ -21,6 +21,9 @@ type Copy = Record<
   | 'deleted'
   | 'confirmDelete'
   | 'confirmLabel'
+  | 'confirmReplace'
+  | 'replaceLabel'
+  | 'save'
   | 'delete'
   | 'choose'
   | 'none'
@@ -85,9 +88,7 @@ const same = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivi
 
 /** Adds or replaces a collection by name, keeping the newest first. */
 function upsertCollection(list: Collection[], entry: Collection) {
-  const existing = list.some(item => same(item.name, entry.name))
-  const next = [entry, ...list.filter(item => !same(item.name, entry.name))]
-  return { next, existing }
+  return [entry, ...list.filter(item => !same(item.name, entry.name))]
 }
 
 /** Builds a 96 × 96 PNG tray icon from the first sticker, as in the repository archives. */
@@ -156,19 +157,24 @@ export function setupCollections(): (saved: Set<string>) => void {
   const openButton = element(root, '#collections-open', HTMLButtonElement)
   const deleteButton = element(root, '#collections-delete', HTMLButtonElement)
   const deleteLabel = element(root, '#collections-delete-label', HTMLElement)
+  const saveLabel = element(root, '#collections-save-label', HTMLElement)
   const tiles = [...document.querySelectorAll<HTMLElement>('article.tile[data-id]')]
   const isRetired = (tile: HTMLElement) => tile.dataset.retired === 'true'
 
   let favorites = new Set<string>()
+  // Opening a collection keeps its stickers available without adding them back to favorites.
+  let opened = new Set<string>()
   const known = new Set<string>()
   const chosen = new Set<string>()
   let pendingDelete = ''
+  let pendingReplace = ''
   let busy = false
 
   const announce = (message: string) => {
     status.value = message
   }
-  const eligible = () => tiles.filter(tile => favorites.has(tile.dataset.id ?? '') && !isRetired(tile))
+  const listed = (tile: HTMLElement) => favorites.has(tile.dataset.id ?? '') || opened.has(tile.dataset.id ?? '')
+  const eligible = () => tiles.filter(tile => listed(tile) && !isRetired(tile))
   /** Selected IDs in gallery order, so the archive keeps a predictable sequence. */
   const selected = () => eligible().flatMap(tile => (chosen.has(tile.dataset.id ?? '') ? [tile.dataset.id ?? ''] : []))
 
@@ -177,7 +183,13 @@ export function setupCollections(): (saved: Set<string>) => void {
     deleteLabel.textContent = copy.delete
   }
 
+  function resetReplace() {
+    pendingReplace = ''
+    saveLabel.textContent = copy.save
+  }
+
   function sync() {
+    if (pendingReplace) resetReplace()
     const count = selected().length
     const valid = count >= minStickers && count <= maxStickers
     summary.textContent = format(copy.count, { count, min: minStickers, max: maxStickers })
@@ -212,7 +224,7 @@ export function setupCollections(): (saved: Set<string>) => void {
   }
 
   function renderPicker() {
-    const items = tiles.filter(tile => favorites.has(tile.dataset.id ?? ''))
+    const items = tiles.filter(listed)
     picker.replaceChildren(
       ...items.map(tile => {
         const id = tile.dataset.id ?? ''
@@ -246,11 +258,11 @@ export function setupCollections(): (saved: Set<string>) => void {
 
   function update(saved: Set<string>) {
     favorites = new Set(saved)
-    for (const id of chosen) if (!favorites.has(id)) chosen.delete(id)
+    for (const id of chosen) if (!favorites.has(id) && !opened.has(id)) chosen.delete(id)
     // New favorites join the selection while there is room, so exporting all favorites is one step.
-    for (const tile of eligible()) {
+    for (const tile of tiles) {
       const id = tile.dataset.id ?? ''
-      if (known.has(id)) continue
+      if (!favorites.has(id) || isRetired(tile) || known.has(id)) continue
       known.add(id)
       if (chosen.size < maxStickers) chosen.add(id)
     }
@@ -286,10 +298,25 @@ export function setupCollections(): (saved: Set<string>) => void {
     }
     name.value = title
     const ids = selected()
-    const { next, existing } = upsertCollection(readCollections(), { name: title, ids })
-    if (!writeCollections(next)) return announce(copy.storage)
+    const collections = readCollections()
+    // Names match without case or accents, so “Papa” would replace “Papá”. A second press confirms.
+    const existing = collections.find(item => same(item.name, title))
+    if (existing && pendingReplace !== title) {
+      pendingReplace = title
+      saveLabel.textContent = copy.replaceLabel
+      announce(format(copy.confirmReplace, { existing: existing.name, name: title }))
+      return
+    }
+    resetReplace()
+    if (!writeCollections(upsertCollection(collections, { name: title, ids }))) return announce(copy.storage)
     renderSaved(title)
     announce(format(existing ? copy.updated : copy.saved, { name: title, count: ids.length }))
+  })
+  saveButton.addEventListener('blur', () => {
+    if (pendingReplace) resetReplace()
+  })
+  name.addEventListener('input', () => {
+    if (pendingReplace) resetReplace()
   })
 
   list.addEventListener('change', () => {
@@ -304,10 +331,13 @@ export function setupCollections(): (saved: Set<string>) => void {
       renderSaved()
       return
     }
-    const available = new Set(eligible().map(tile => tile.dataset.id ?? ''))
+    const available = new Set(tiles.flatMap(tile => (isRetired(tile) ? [] : [tile.dataset.id ?? ''])))
     chosen.clear()
     for (const id of entry.ids) if (available.has(id) && chosen.size < maxStickers) chosen.add(id)
+    opened = new Set(chosen)
     name.value = entry.name
+    resetReplace()
+    renderPicker()
     sync()
     const missing = entry.ids.length - chosen.size
     announce(

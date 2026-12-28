@@ -99,6 +99,7 @@ let filter = filters.find(button => button.dataset.filter === params.get('filter
 let matches = cards
 let selection: HTMLElement | undefined
 let isFavorites = false
+const wall = get('.wall', HTMLElement)
 
 function results() {
   const terms = normalize(search.value).split(' ')
@@ -126,8 +127,10 @@ function results() {
     card.querySelector('button')?.setAttribute('aria-pressed', String(active))
     return !card.hidden
   })
+  // Move the tiles instead of using CSS order, so Tab follows the visible order. Leaving Recent restores the original.
   if (inRecent) matches.sort((a, b) => recent.indexOf(a.dataset.id ?? '') - recent.indexOf(b.dataset.id ?? ''))
-  for (const card of cards) card.style.order = inRecent ? String(recent.indexOf(card.dataset.id ?? '')) : ''
+  const ordered = inRecent ? matches : cards
+  if (ordered.some((card, index) => wall.children[index] !== card)) wall.prepend(...ordered)
   random.disabled = !matches.some(card => !card.dataset.retired)
   const emptyList = isFavorites && !cards.some(card => saved.has(card.dataset.id ?? ''))
   get('.count', HTMLElement).textContent = String(matches.length)

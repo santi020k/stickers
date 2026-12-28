@@ -62,11 +62,11 @@ The El Culto - El Consejo page also offers **El Culto - La invocación**, a nine
 
 ## Find a reply and make a pack
 
-Search in either language, including the conversation above a sticker. [Try “voice note”](https://stickers.santi020k.com/en/?q=voice+note) or [browse Zero across packs](https://stickers.santi020k.com/en/characters/zero/). The address keeps your query and topic. **Surprise me** picks from the current results. The daily sticker changes at midnight UTC.
+Search in either language, including the conversation above a sticker. [Try “voice note”](https://stickers.santi020k.com/en/?q=voice+note) or [browse Zero across packs](https://stickers.santi020k.com/en/characters/zero/). Switching languages keeps your search and topic. Each character page links directly to the packs that feature that character. **Surprise me** picks from the current results. The daily sticker changes at midnight UTC.
 
 Type a message in the preview to compare replies. The message stays on the page and is left out of shared files and links. Browsers with file sharing can send the original WebP to another app.
 
-Open **Favorites → Build your own pack** to name a selection and save it in this browser. Select 3 to 30 stickers to download a custom `.wastickers` file. The first selected sticker in gallery order supplies the tray icon. Retired stickers remain available in their original packs.
+Open **Favorites → Build your own pack** to name a selection and save it in this browser. Removing a favorite leaves saved collections intact. Confirm before replacing an existing collection, including a name that differs only in accents or capitalization. Select 3 to 30 stickers to download a custom `.wastickers` file. The first selected sticker in gallery order supplies the tray icon. Retired stickers remain available in their original packs.
 
 When adding a collection, update the latest pack IDs in `src/components/Gallery.astro` and character membership in `src/lib/characters.ts`. Regenerate social cards and check both languages.
 

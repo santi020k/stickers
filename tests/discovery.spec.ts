@@ -35,6 +35,87 @@ test('conversation search, filters and personal preview text survive navigation 
   await expect(page).toHaveURL('/en/characters/zero/')
 })
 
+test('switching language keeps the search and topic', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('#query').fill('voice note')
+  await page.locator('[data-filter="pets"]').click()
+  await page.locator('[hreflang="en"]:visible').click()
+  await expect(page).toHaveURL('/en/?q=voice+note&filter=pets')
+  await expect(page.locator('#query')).toHaveValue('voice note')
+  await expect(page.locator('[data-filter="pets"]')).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.tile:visible')).toHaveCount(2)
+})
+
+test('character pages link the pack downloads, including La manada for the dogs', async ({ page }) => {
+  await page.goto('/characters/noah/')
+  const downloads = page.locator('.detail a[download$=".wastickers"]')
+  await expect(downloads).toHaveCount(2)
+  await expect(page.locator('.detail a[download="noah.wastickers"]')).toHaveAttribute(
+    'href',
+    '/downloads/noah.wastickers'
+  )
+  await expect(page.locator('.detail a[download="la-manada.wastickers"]')).toHaveText(/Descargar pack · La manada/u)
+  await page.goto('/en/characters/emma/')
+  await expect(downloads).toHaveCount(1)
+  await expect(page.locator('.detail a[download="la-manada.wastickers"]')).toHaveText(/Download pack · La manada/u)
+})
+
+test('recent stickers follow the same visual and keyboard order and restore the gallery order', async ({
+  browserName,
+  page
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('santi020k.stickers.recent.v1', JSON.stringify(['aleja-holaaa', 'santi-que-mas-pues']))
+  })
+  await page.goto('/en/')
+  const ids = () => page.locator('.wall > .tile').evaluateAll(tiles => tiles.map(tile => tile.getAttribute('data-id')))
+  const original = await ids()
+  expect(original.indexOf('santi-que-mas-pues')).toBeLessThan(original.indexOf('aleja-holaaa'))
+  await page.locator('[data-filter="recent"]').click()
+  const visible = page.locator('.tile:visible')
+  await expect(visible).toHaveCount(2)
+  await expect(visible.first()).toHaveAttribute('data-id', 'aleja-holaaa')
+  const [first, second] = await visible.evaluateAll(tiles => tiles.map(tile => tile.getBoundingClientRect()))
+  expect(first && second && (first.top < second.top || first.left < second.left)).toBe(true)
+  await visible.first().locator('a').focus()
+  const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab'
+  await page.keyboard.press(tab)
+  await page.keyboard.press(tab)
+  await expect(page.locator('[data-id="santi-que-mas-pues"] a')).toBeFocused()
+  await page.locator('[data-filter="all"]').click()
+  expect(await ids()).toEqual(original)
+})
+
+test('saved collections reopen after removing a favorite and confirm before replacing a matching name', async ({
+  page
+}) => {
+  await page.goto('/')
+  const ids = ['santi-que-mas-pues', 'aleja-holaaa', 'zero-te-escucho']
+  await Array.fromAsync(ids, id => page.locator(`[data-id="${id}"] .heart`).click())
+  await page.locator('.saved').click()
+  await page.locator('#collections summary').click()
+  await expect(page.locator('#collections-summary')).toHaveText('3 elegidos · de 3 a 30')
+  await page.locator('#collections-name').fill('Papá')
+  await page.locator('#collections-save').click()
+  await expect(page.locator('#collections-status')).toHaveText(/Guardaste «Papá»/u)
+  await page.locator('[data-id="santi-que-mas-pues"] .heart').click()
+  await expect(page.locator('#collections-picker input')).toHaveCount(2)
+  await page.locator('#collections-saved').selectOption('Papá')
+  await page.locator('#collections-open').click()
+  await expect(page.locator('#collections-picker input:checked')).toHaveCount(3)
+  await expect(page.locator('#collections-export')).toBeEnabled()
+  await expect(page.locator('#liked-total')).toHaveText('2')
+  await page.locator('#collections-name').fill('Papa')
+  await page.locator('#collections-save').click()
+  await expect(page.locator('#collections-status')).toHaveText(/Ya tenés «Papá»/u)
+  await expect(page.locator('#collections-save')).toHaveText('Reemplazar colección')
+  await expect(page.locator('#collections-saved option[value="Papá"]')).toHaveCount(1)
+  await page.locator('#collections-save').click()
+  await expect(page.locator('#collections-status')).toHaveText(/Actualizaste «Papa»/u)
+  await expect(page.locator('#collections-saved option')).toHaveText(['Elegí una colección', 'Papa (3)'])
+  await expect(page.locator('#collections-save')).toHaveText('Guardar colección')
+})
+
 test('the daily sticker shares an original file and appears in recent activity', async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperties(navigator, {
@@ -70,6 +151,8 @@ test('save a collection and export the exact selected images with a tray icon', 
   await expect(page.locator('#collections-picker input:disabled')).toHaveCount(1)
   await page.locator('#collections-name').fill('Friends')
   await page.locator('#collections-save').click()
+  await Array.fromAsync(ids, id => page.locator(`[data-id="${id}"] .heart`).click())
+  await expect(page.locator('#collections-picker input')).toHaveCount(1)
   await page.goto('/#favorites')
   await page.locator('#collections summary').click()
   await page.locator('#collections-none').click()

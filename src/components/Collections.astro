@@ -18,22 +18,24 @@ const copy = {
     none: 'Quitar selección',
     name: 'Nombre de la colección',
     placeholder: 'Mis favoritos',
-    save: 'Guardar colección',
     export: 'Descargar .wastickers',
     savedLabel: 'Colecciones guardadas',
     open: 'Abrir',
     messages: {
-      count: 'Selección · {count} / {max}',
+      count: '{count} elegidos · de {min} a {max}',
       tooFew: 'Elegí al menos {min} stickers.',
       tooMany: 'Un pack admite hasta {max} stickers.',
       noName: 'Escribí un nombre para guardar la colección.',
       saved: 'Guardaste «{name}» con {count} stickers.',
       updated: 'Actualizaste «{name}» con {count} stickers.',
       opened: 'Abriste «{name}» con {count} stickers.',
-      missing: '{count} ya no están en tus favoritos.',
+      missing: '{count} ya no están disponibles.',
       deleted: 'Borraste «{name}».',
       confirmDelete: 'Tocá de nuevo para borrar «{name}».',
       confirmLabel: 'Confirmar borrado',
+      confirmReplace: 'Ya tenés «{existing}». Tocá «Reemplazar colección» para cambiarla por «{name}».',
+      replaceLabel: 'Reemplazar colección',
+      save: 'Guardar colección',
       delete: 'Borrar',
       choose: 'Elegí una colección',
       none: 'Sin colecciones',
@@ -53,7 +55,6 @@ const copy = {
     none: 'Clear selection',
     name: 'Collection name',
     placeholder: 'My favorites',
-    save: 'Save collection',
     export: 'Download .wastickers',
     savedLabel: 'Saved collections',
     open: 'Open',
@@ -65,10 +66,13 @@ const copy = {
       saved: 'Saved “{name}” with {count} stickers.',
       updated: 'Updated “{name}” with {count} stickers.',
       opened: 'Opened “{name}” with {count} stickers.',
-      missing: '{count} are no longer in your favorites.',
+      missing: '{count} are no longer available.',
       deleted: 'Deleted “{name}”.',
       confirmDelete: 'Press again to delete “{name}”.',
       confirmLabel: 'Confirm delete',
+      confirmReplace: 'You already have “{existing}”. Press “Replace collection” to overwrite it with “{name}”.',
+      replaceLabel: 'Replace collection',
+      save: 'Save collection',
       delete: 'Delete',
       choose: 'Choose a collection',
       none: 'No saved collections',
@@ -122,7 +126,7 @@ const t = copy[lang]
         />
       </label>
       <Button id="collections-save" type="button" variant="outline">
-        {t.save}
+        <span id="collections-save-label">{t.messages.save}</span>
       </Button>
       <Button id="collections-export" type="button" class="primary">
         <Icon name="download" />
