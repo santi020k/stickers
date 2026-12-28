@@ -9,6 +9,6 @@
   "tools": [
     { "name": "node", "version": "22.24.0", "compare": "exact" },
     { "name": "pnpm", "version": "12.31.0", "compare": "exact" },
-    { "name": "quality", "version": "5.0.0", "compare": "exact" }
+    { "name": "quality", "version": "5.1.0", "compare": "exact" }
   ]
 }
