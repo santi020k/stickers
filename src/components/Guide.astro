@@ -1,6 +1,9 @@
 ---
+import Accordion from '@santi020k/lumen-astro/components/Accordion'
+import Collapsible from '@santi020k/lumen-astro/components/Collapsible'
 import Icon from '@santi020k/lumen-astro/components/Icon'
 import Link from '@santi020k/lumen-astro/components/Link'
+import links from '../data/sticker-maker.json'
 import { type Locale, type Pack, packUrl } from '../lib/catalog'
 import { copy } from '../lib/copy'
 
@@ -10,51 +13,80 @@ interface Props {
 }
 const { lang, pack } = Astro.props
 const t = copy[lang]
+const published: Readonly<Record<string, string | undefined>> = links
+// A pack without a Sticker Maker page sends its install button here, so only the file route applies.
+const direct = pack && published[pack.id]
+const help = [
+  [t.iphoneTitle, t.iphoneText],
+  [t.androidTitle, t.androidText],
+  [t.updateTitle, t.updateText]
+] as const
 ---
 
 <h2 id="guide-title">{t.installTitle}</h2>
-<h3>{pack?.name ?? t.packsTitle}</h3>
-<p>{t.quickText}</p>
-<ol>
-  <li>
-    {t.stepOne}
-    <div class="stores">
-      <Link
-        href="https://apps.apple.com/app/sticker-maker-studio/id1443326857"
-        newTab
-        variant="inherit"
-        aria-description={t.newTab}
-      >
-        iPhone · Sticker Maker Studio <Icon name="arrow-up-right" />
+<p>{t.appsText}</p>
+<div class="stores">
+  <Link
+    href="https://apps.apple.com/app/sticker-maker-studio/id1443326857"
+    newTab
+    variant="inherit"
+    aria-description={t.newTab}
+  >
+    iPhone · Sticker Maker Studio <Icon name="arrow-up-right" />
+  </Link>
+  <Link
+    href="https://play.google.com/store/apps/details?id=com.marsvard.stickermakerforwhatsapp"
+    newTab
+    variant="inherit"
+    aria-description={t.newTab}
+  >
+    Android · Sticker Maker <Icon name="arrow-up-right" />
+  </Link>
+</div>
+{(!pack || direct) && (
+  <section class="method" aria-labelledby="guide-direct">
+    <h3 id="guide-direct">{t.directTitle}</h3>
+    <p>{t.directText}</p>
+    {direct && pack && (
+      <Link href={direct} newTab aria-description={t.newTab}>
+        {t.install} · {pack.name} <Icon name="arrow-up-right" />
       </Link>
-      <Link
-        href="https://play.google.com/store/apps/details?id=com.marsvard.stickermakerforwhatsapp"
-        newTab
-        variant="inherit"
-        aria-description={t.newTab}
-      >
-        Android · Sticker Maker <Icon name="arrow-up-right" />
-      </Link>
-    </div>
-  </li>
-  <li>
-    {t.stepTwo}
-    {pack && (
-      <div class="stores">
-        <a href={packUrl(pack)} download={`${pack.id}.wastickers`}>
-          <Icon name="download" /> {t.download} · {pack.name} ({pack.stickers.length})
-        </a>
-        {pack.extra && (
-          <a href={`/downloads/${pack.extra.file}`} download={pack.extra.file}>
-            <Icon name="download" /> {t.extra} · {pack.extra.name}
-          </a>
-        )}
-      </div>
     )}
-  </li>
-  <li>{t.stepThree}</li>
-  <li>{t.stepFour}</li>
-</ol>
+  </section>
+)}
+<section class="method" aria-labelledby="guide-manual">
+  <h3 id="guide-manual">{pack && !direct ? pack.name : t.manualTitle}</h3>
+  <ol>
+    <li>
+      {t.stepTwo}
+      {pack && (
+        <div class="stores">
+          <a href={packUrl(pack)} download={`${pack.id}.wastickers`}>
+            <Icon name="download" /> {t.download} · {pack.name} ({pack.stickers.length})
+          </a>
+          {pack.extra && (
+            <a href={`/downloads/${pack.extra.file}`} download={pack.extra.file}>
+              <Icon name="download" /> {t.extra} · {pack.extra.name}
+            </a>
+          )}
+        </div>
+      )}
+    </li>
+    <li>{t.stepThree}</li>
+    <li>{t.stepFour}</li>
+  </ol>
+</section>
+<section class="method" aria-labelledby="guide-help">
+  <h3 id="guide-help">{t.troubleTitle}</h3>
+  <Accordion class="troubleshooting" variant="hairline">
+    {help.map(([title, text]) => (
+      <Collapsible>
+        <summary>{title}</summary>
+        <p>{text}</p>
+      </Collapsible>
+    ))}
+  </Accordion>
+</section>
 <p class="tip">{t.guideNote}</p>
 <h3>{t.oneTitle}</h3>
 <p>{t.oneText}</p>

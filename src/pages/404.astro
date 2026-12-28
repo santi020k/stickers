@@ -1,6 +1,9 @@
 ---
 import Image from '@santi020k/lumen-astro/components/Image'
+import { copy } from '../lib/copy'
 import '../styles'
+
+const { es, en } = copy
 ---
 
 <!doctype html>
@@ -9,18 +12,25 @@ import '../styles'
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <meta name="description" content="No encontramos esta página en la galería de stickers de Santi020k." />
+    <meta name="description" content={`${es.notFoundText} ${en.notFoundText}`} />
     <title>404 · Stickers by Santi020k</title>
     <link rel="icon" href="/favicon.svg" />
   </head>
   <body>
     <main class="shell error">
       <Image radius="none" src="/stickers/y-el-plan-b.webp" width={230} height={230} alt="¿Y el plan B?" />
-      <h1>404 · Este sticker se despegó.</h1>
+      <div class="error-copy">
+        <h1>{es.notFoundTitle}</h1>
+        <p>{es.notFoundText}</p>
+      </div>
+      <div class="error-copy" lang="en">
+        <p class="error-title">{en.notFoundTitle}</p>
+        <p>{en.notFoundText}</p>
+      </div>
       <p>
-        <a href="/">Volver a la galería</a> ·{' '}
-        <a href="/en/" lang="en">
-          Browse all stickers
+        <a href="/">{es.notFoundBack}</a> ·{' '}
+        <a href="/en/" lang="en" hreflang="en">
+          {en.notFoundBack}
         </a>
       </p>
     </main>

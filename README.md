@@ -120,9 +120,17 @@ The Spanish gallery lives at `/`. Prefix a page with `/en/` for English. Press `
 6. Run `pnpm run generate:og` to draw the pack's social card in both languages. Commit `public/og/` and `.og-cache.json` with the pack.
 7. Review both languages and add tests for any new behavior in `tests/gallery.spec.ts`.
 
+## Pack updates and sharing
+
+The **New** filter shows additions from the latest catalog date across active packs. On a pack page it shows that pack’s last additions. New packs show the date alone. Retired packs stay downloadable and never appear in this filter.
+
+When appending stickers, update [updates.json](src/data/updates.json) with the date of the catalog change in YYYY-MM-DD format, the number added at the end of that archive and its new total. For a new pack both counts match. Keep the original order. Dates describe the gallery files, independent of Sticker Maker approval.
+
+Open a preview to copy a link or share it through the browser’s native share menu when available. A recipient opens the same reaction in the same language. If sharing fails, the link remains available to copy.
+
 ## Sticker Maker
 
-Browse the published packs on [Santi020k’s Sticker Maker profile](https://getstickerpack.com/publisher/santi020k). The **Install on WhatsApp** button on each pack card and detail page opens its public Sticker Maker page. Until a link is available, the button opens the installation guide with the selected pack’s download and links to the iPhone and Android apps. The separate download button always serves the original archive.
+Browse the published packs on [Santi020k’s Sticker Maker profile](https://getstickerpack.com/publisher/santi020k). The **Install on WhatsApp** button on each pack card and detail page opens its public Sticker Maker page. Until a link is available, **How to install** opens the installation guide with the selected pack’s download and links to the iPhone and Android apps. The separate download button always serves the original archive.
 
 In the [Sticker Maker](https://getstickerpack.com/) dashboard, choose **Import .wastickers file** and select the pack from `public/downloads/`. If the import fails, open the archive as a ZIP and create the pack manually using `title.txt`, `cover.png` and the numbered WebP files in order. Check the name, tray icon and stickers before submitting the pack for review. After approval, verify the public page and add its full URL to [sticker-maker.json](src/data/sticker-maker.json) under the archive name without `.wastickers`. El Culto - La invocación has its own key, `el-consejo-extra`. Rebuild the site to pick up new links.
 

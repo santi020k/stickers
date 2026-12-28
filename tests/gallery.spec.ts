@@ -60,7 +60,10 @@ for (const lang of ['es', 'en'] as const) {
         'href',
         route(lang, pack)
       )
-      const install = page.getByRole('link', { name: `${t.install} · ${pack.name}`, exact: true })
+      const install = page.getByRole('link', {
+        name: `${published[pack.id] ? t.install : t.help} · ${pack.name}`,
+        exact: true
+      })
       await expect(install).toHaveAttribute('href', published[pack.id] ?? `${route(lang, pack)}#guide`)
       const [download] = await Promise.all([
         page.waitForEvent('download'),
@@ -373,7 +376,7 @@ for (const lang of ['es', 'en'] as const) {
       )
       await expect(page.locator('.detail .primary')).toHaveAttribute('href', packUrl(pack))
       const install = page.locator('.detail .actions .install-pack')
-      await expect(install).toHaveAccessibleName(t.install)
+      await expect(install).toHaveAccessibleName(published[pack.id] ? t.install : t.help)
       await expect(install).toHaveAttribute('href', published[pack.id] ?? '#guide')
       await page.locator('nav .guide-link').click()
       const dialog = page.getByRole('dialog')
@@ -391,7 +394,9 @@ for (const lang of ['es', 'en'] as const) {
       if (pack.extra) {
         await expect(page.locator('.addition')).toContainText(pack.extra.name)
         const extra = page.locator('.addition .install-pack')
-        await expect(extra).toHaveAccessibleName(t.installExtra)
+        await expect(extra).toHaveAccessibleName(
+          published[pack.extra.file.replace('.wastickers', '')] ? t.installExtra : t.help
+        )
         await expect(extra).toHaveAttribute('href', published[pack.extra.file.replace('.wastickers', '')] ?? '#guide')
         const [download] = await Promise.all([
           page.waitForEvent('download'),
@@ -406,16 +411,74 @@ for (const lang of ['es', 'en'] as const) {
     const pack = packs.find(item => !published[item.id])
     if (!pack) return
     await page.goto(home(lang))
-    await page.getByRole('link', { name: `${t.install} · ${pack.name}`, exact: true }).click()
+    await page
+      .getByRole('link', { name: `${published[pack.id] ? t.install : t.help} · ${pack.name}`, exact: true })
+      .click()
     await expect(page).toHaveURL(`${route(lang, pack)}#guide`)
     const guide = page.locator('#install')
     await expect(guide).toBeVisible()
+    await expect(guide.getByRole('button', { name: t.close })).toBeInViewport()
     await expect(guide.locator(`a[download="${pack.id}.wastickers"]`)).toHaveAttribute('href', packUrl(pack))
+    // The fallback must not send people back to the button that brought them here.
+    await expect(guide.locator('#guide-manual')).toHaveText(pack.name)
+    await expect(guide).not.toContainText(t.directText)
     await guide.getByRole('button', { name: t.close }).click()
     await page.locator('.detail .actions .install-pack').click()
     await expect(guide).toBeVisible()
   })
+
+  test(`${lang} guide separates Sticker Maker from the manual file and answers common problems`, async ({ page }) => {
+    const pack = packs.find(item => published[item.id])
+    if (!pack) throw new Error('Expected at least one pack on Sticker Maker')
+    await page.goto(route(lang, pack))
+    await page.locator('nav .guide-link').click()
+    const dialog = page.getByRole('dialog')
+    await expect(dialog.getByRole('heading', { name: t.directTitle })).toBeVisible()
+    await expect(dialog.getByRole('heading', { name: t.manualTitle })).toBeVisible()
+    await expect(dialog).toContainText(t.directText)
+    await expect(dialog.locator('[aria-labelledby="guide-direct"] a')).toHaveAttribute('href', published[pack.id] ?? '')
+    await expect(dialog.getByRole('heading', { name: t.troubleTitle })).toBeVisible()
+    const topics = [
+      [t.iphoneTitle, t.iphoneText],
+      [t.androidTitle, t.androidText],
+      [t.updateTitle, t.updateText]
+    ] as const
+    await Array.fromAsync(topics, async ([title, text]) => {
+      const summary = dialog.locator('.troubleshooting summary', { hasText: title })
+      await expect(dialog.getByText(text)).toBeHidden()
+      await summary.focus()
+      await page.keyboard.press('Enter')
+      await expect(dialog.getByText(text)).toBeVisible()
+    })
+  })
+
+  test(`${lang} footer explains usage and privacy on request`, async ({ page }) => {
+    await page.goto(home(lang))
+    const trust = page.locator('footer #trust')
+    const summary = trust.locator('summary')
+    await expect(summary).toHaveText(t.trustTitle)
+    await expect(trust.getByText(t.trustFavorites)).toBeHidden()
+    await summary.focus()
+    await page.keyboard.press('Enter')
+    await expect(trust.getByText(t.trustUse)).toBeVisible()
+    await expect(trust.getByText(t.trustFavorites)).toBeVisible()
+    await expect(trust.getByText(t.trustRemoval)).toBeVisible()
+    await expect(trust.locator('li')).toHaveCount(4)
+    const analytics = await trust.locator('li').nth(2).textContent()
+    expect([t.trustAnalytics, t.trustNoAnalytics]).toContain(analytics?.trim())
+    await expect(trust.locator('a')).toHaveCount(0)
+  })
 }
+
+test('the missing page speaks both languages and links to each gallery', async ({ page }) => {
+  const response = await page.goto('/this-sticker-does-not-exist/')
+  expect(response?.status()).toBe(404)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.es.notFoundTitle)
+  await expect(page.locator('main')).toContainText(copy.es.notFoundText)
+  await expect(page.locator('main [lang="en"]').first()).toContainText(copy.en.notFoundTitle)
+  await expect(page.getByRole('link', { name: copy.es.notFoundBack })).toHaveAttribute('href', '/')
+  await expect(page.getByRole('link', { name: copy.en.notFoundBack })).toHaveAttribute('href', '/en/')
+})
 
 test('the gallery shows small copies and opens the original sticker', async ({ page, request }) => {
   await page.goto('/')
@@ -471,10 +534,15 @@ test('pack downloads, individual links and instructions work without scripts', a
   await expect(page.locator('.pack .install-pack')).toHaveCount(packs.length)
   await expect(page.locator('.sticker[download]')).toHaveCount(all.length)
   await expect(page.locator('#guide')).toBeVisible()
+  await expect(page.locator('#guide .troubleshooting summary')).toHaveCount(3)
+  await page.locator('#guide .troubleshooting summary').first().click()
+  await expect(page.getByText(copy.es.iphoneText)).toBeVisible()
+  await page.locator('#trust summary').click()
+  await expect(page.getByText(copy.es.trustFavorites)).toBeVisible()
   await expect(page.locator('.interactive:visible')).toHaveCount(0)
   const pack = packs.find(item => !published[item.id])
   if (pack) {
-    await page.getByRole('link', { name: `${copy.es.install} · ${pack.name}`, exact: true }).click()
+    await page.getByRole('link', { name: `${copy.es.help} · ${pack.name}`, exact: true }).click()
     await expect(page).toHaveURL(`${route('es', pack)}#guide`)
     await expect(page.locator(`#guide a[download="${pack.id}.wastickers"]`)).toHaveAttribute('href', packUrl(pack))
   }

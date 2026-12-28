@@ -17,6 +17,9 @@ const t = copy[lang]
 <Dialog id="preview" aria-labelledby="caption" closedby="any">
   <div class="modal-bar">
     <span id="position"></span>
+    <Button id="share-link" size="icon" variant="ghost" aria-label={t.shareLink} title={t.shareLink} hidden>
+      <Icon name="share-2" />
+    </Button>
     <Button id="night" size="icon" variant="ghost" aria-label={t.dark} aria-pressed="false">
       <Icon living={['moon', 'sun']} />
     </Button>

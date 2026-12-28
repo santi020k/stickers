@@ -250,10 +250,28 @@ night.addEventListener('click', () => {
   get('#night .ui-icon', HTMLElement).dataset.uiLivingState = active ? '1' : '0'
   night.setAttribute('aria-pressed', String(active))
 })
+function stickerUrl(card: HTMLElement) {
+  return `${location.origin + location.pathname}#sticker-${card.dataset.id}`
+}
+
+const shareButton = get('#share-link', HTMLButtonElement)
+shareButton.hidden = typeof navigator.share !== 'function'
+shareButton.addEventListener('click', async () => {
+  if (!selection) return
+  const card = selection
+  feedback.value = ''
+  try {
+    await navigator.share({ title: card.dataset.caption ?? document.title, url: stickerUrl(card) })
+  } catch (error) {
+    if (error instanceof DOMException && error.name === 'AbortError') return
+    if (selection === card) feedback.value = stickerUrl(card)
+  }
+})
+
 async function copyLink() {
   if (!selection) return
   const card = selection
-  const url = `${location.origin + location.pathname}#sticker-${selection.dataset.id}`
+  const url = stickerUrl(card)
   try {
     await navigator.clipboard.writeText(url)
     if (selection !== card) return

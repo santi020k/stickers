@@ -2,6 +2,7 @@
 import BackToTop from '@santi020k/lumen-astro/components/BackToTop'
 import Button from '@santi020k/lumen-astro/components/Button'
 import ButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
+import Collapsible from '@santi020k/lumen-astro/components/Collapsible'
 import Dialog from '@santi020k/lumen-astro/components/Dialog'
 import DialogClose from '@santi020k/lumen-astro/components/DialogClose'
 import Icon from '@santi020k/lumen-astro/components/Icon'
@@ -15,6 +16,7 @@ import { breadcrumbSchema, composeJsonLd, serializeJsonLd, webPageSchema } from 
 import rawManifest from '../../public/og/manifest.json'
 import { home, type Locale, type Pack, packs, packUrl, route } from '../lib/catalog'
 import { copy } from '../lib/copy'
+import { packUpdate } from '../lib/updates'
 import { Artwork, Gallery, Guide, InstallLink, Preview } from './index'
 import '../styles'
 
@@ -24,6 +26,7 @@ interface Props {
 }
 const { lang, pack } = Astro.props
 const t = copy[lang]
+const update = pack && packUpdate(pack)
 const site = { siteName: 'Stickers by Santi020k', siteUrl: Astro.site ?? Astro.url.origin }
 const manifest = parseRouteManifest(rawManifest)
 // Both home pages share the original card. Each pack page has its own.
@@ -124,6 +127,15 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
               </p>
               <h1>{pack.name}</h1>
               <p>{pack[lang]}{pack.deprecated && <strong> {t.retiredPack}</strong>}</p>
+              {update && (
+                <div class="pack-update">
+                  {update.stickers.length === pack.stickers.length ? t.released : t.updated}{' '}
+                  <time datetime={update.date}>
+                    {new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(update.date))}
+                  </time>
+                  {update.stickers.length < pack.stickers.length && ` · +${update.stickers.length} ${update.stickers.length === 1 ? 'sticker' : 'stickers'}`}
+                </div>
+              )}
               <div class="actions">
                 <InstallLink lang={lang} pack={pack} />
                 <ButtonLink class="primary" href={packUrl(pack)} download={`${pack.id}.wastickers`}>
@@ -237,6 +249,17 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
         <Link href="https://cult.santi020k.com/#stickers" newTab variant="inherit" aria-description={t.newTab}>
           El Culto <Icon name="arrow-up-right" />
         </Link>
+      </div>
+      <div class="shell">
+        <Collapsible id="trust" class="trust" icon="plus">
+          <summary>{t.trustTitle}</summary>
+          <ul>
+            <li>{t.trustUse}</li>
+            <li>{t.trustFavorites}</li>
+            <li>{analyticsToken ? t.trustAnalytics : t.trustNoAnalytics}</li>
+            <li>{t.trustRemoval}</li>
+          </ul>
+        </Collapsible>
       </div>
     </footer>
     <BackToTop class="to-top" revealAfter={800} focusTarget="#main" aria-label={t.backToTop} title={t.backToTop}>

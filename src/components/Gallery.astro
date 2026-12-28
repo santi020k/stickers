@@ -5,6 +5,7 @@ import Image from '@santi020k/lumen-astro/components/Image'
 import Input from '@santi020k/lumen-astro/components/Input'
 import { gallery, imageUrl, type Locale, type Pack, packs, route, thumbnails } from '../lib/catalog'
 import { copy } from '../lib/copy'
+import { packUpdate } from '../lib/updates'
 
 interface Props {
   lang: Locale
@@ -12,15 +13,19 @@ interface Props {
 }
 const { lang, pack } = Astro.props
 const t = copy[lang]
+const updates = (pack ? [pack] : packs).map(packUpdate)
+const latest = updates.map(update => update?.date ?? '').sort().at(-1)
+const additions = new Set(updates.flatMap(update => update?.date === latest ? update?.stickers ?? [] : []))
 const sharedTopics: readonly string[] = pack?.topics ?? []
 const items = gallery(pack).map(item => {
   const parent = packs.find(set => set.stickers.includes(item))
   if (!parent) throw new Error(`Missing pack for ${item.id}`)
   const mood = ['no', 'yes', 'social'].includes(item.mood) ? 'reactions' : item.mood
-  return { item, parent, topics: [mood, ...parent.topics] }
+  const topics = [mood, ...parent.topics]
+  if (additions.has(item)) topics.push('added')
+  return { item, parent, topics }
 })
 const filters = [
-  { id: 'all', icon: 'layout-grid' },
   { id: 'reactions', icon: 'face-slightly-smiling' },
   { id: 'pets', icon: 'paw-print' },
   { id: 'dev', icon: 'code-xml' },
@@ -61,18 +66,28 @@ const filters = [
     </div>
   </div>
   <fieldset class="filters interactive" aria-label={t.filter}>
+    <Button class="filter" liquid data-filter="all" aria-pressed="true" variant="ghost">
+      <Icon name="layout-grid" />
+      {t.moods[0]}
+    </Button>
+    {additions.size > 0 && additions.size < items.length && (
+      <Button class="filter" liquid data-filter="added" aria-pressed="false" variant="ghost">
+        <Icon name="sparkles" />
+        {t.added} ({additions.size})
+      </Button>
+    )}
     {filters.map(
       ({ id, icon }, index) =>
-        (id === 'all' || (!sharedTopics.includes(id) && items.some(s => s.topics.includes(id)))) && (
+        (!sharedTopics.includes(id) && items.some(s => s.topics.includes(id))) && (
           <Button
             class="filter"
             liquid
             data-filter={id}
-            aria-pressed={index === 0 ? 'true' : 'false'}
+            aria-pressed="false"
             variant="ghost"
           >
             <Icon name={icon} />
-            {t.moods[index]}
+            {t.moods[index + 1]}
           </Button>
         )
     )}

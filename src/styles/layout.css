@@ -444,3 +444,16 @@ html:not(.ready) .wall {
 .error a {
   text-decoration: underline;
 }
+.error-copy {
+  display: grid;
+  gap: 6px;
+}
+.error-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.pack-update {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
