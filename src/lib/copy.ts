@@ -1,5 +1,11 @@
 export const copy = {
   es: {
+    characters: 'Personajes',
+    newItems: 'Lo último de Zero',
+    recent: 'Recientes',
+    daily: 'Sticker del día',
+    random: 'Al azar',
+    noRecent: 'Acá vas a ver los stickers que descargues o compartas desde este navegador.',
     retiredPack: 'Este pack ya no recibe actualizaciones.',
     skip: 'Ir al contenido',
     language: 'Idioma',
@@ -66,7 +72,8 @@ export const copy = {
     guideNote: '¿Alguien del parche ya lo tiene? Pedile que comparta el pack en el chat para agregarlo desde WhatsApp.',
     trustTitle: 'Uso y privacidad',
     trustUse: 'Los stickers son para compartir en tus chats personales.',
-    trustFavorites: 'Tus favoritos se guardan solo en este navegador. No hay cuentas y no los recibimos.',
+    trustFavorites:
+      'Tus favoritos, packs personales y stickers recientes se guardan en este navegador. Si compartís la dirección de una búsqueda, incluye lo que escribiste.',
     trustAnalytics: 'Contamos visitas de forma agregada con Cloudflare Web Analytics.',
     trustNoAnalytics: 'Este sitio no usa analítica.',
     trustRemoval: 'Para pedir que retiremos un sticker, usá el correo de santi020k.com e incluí el enlace al sticker.',
@@ -82,6 +89,12 @@ export const copy = {
     backToTop: 'Volver arriba'
   },
   en: {
+    characters: 'Characters',
+    newItems: 'Latest from Zero',
+    recent: 'Recent',
+    daily: 'Sticker of the day',
+    random: 'Surprise me',
+    noRecent: 'Stickers you download or share from this browser will appear here.',
     retiredPack: 'This pack no longer receives updates.',
     skip: 'Skip to content',
     language: 'Language',
@@ -149,7 +162,8 @@ export const copy = {
       'Already have a friend who uses the pack? Ask them to share it in your chat so you can add it directly in WhatsApp.',
     trustTitle: 'Usage and privacy',
     trustUse: 'The stickers are for sharing in your personal chats.',
-    trustFavorites: 'Your favorites stay in this browser only. There are no accounts and we never receive them.',
+    trustFavorites:
+      'Favorites, custom packs and recent stickers stay in this browser. Sharing a search address includes your search terms.',
     trustAnalytics: 'We count visits in aggregate with Cloudflare Web Analytics.',
     trustNoAnalytics: 'This site doesn’t use analytics.',
     trustRemoval:

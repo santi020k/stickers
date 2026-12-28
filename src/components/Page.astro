@@ -15,6 +15,7 @@ import MetadataHead from '@santi020k/og/astro/head'
 import { breadcrumbSchema, composeJsonLd, serializeJsonLd, webPageSchema } from '@santi020k/og/schema'
 import rawManifest from '../../public/og/manifest.json'
 import { home, type Locale, type Pack, packs, packUrl, route } from '../lib/catalog'
+import { type Character, characterPath } from '../lib/characters'
 import { copy } from '../lib/copy'
 import { packUpdate } from '../lib/updates'
 import { Artwork, Gallery, Guide, InstallLink, Preview } from './index'
@@ -22,28 +23,33 @@ import '../styles'
 
 interface Props {
   lang: Locale
+  character?: Character
   pack?: Pack
 }
-const { lang, pack } = Astro.props
+const { lang, pack, character } = Astro.props
+const path = (locale: Locale) => character ? characterPath(locale, character) : route(locale, pack)
+const name = character?.name ?? pack?.name
 const t = copy[lang]
 const update = pack && packUpdate(pack)
 const site = { siteName: 'Stickers by Santi020k', siteUrl: Astro.site ?? Astro.url.origin }
 const manifest = parseRouteManifest(rawManifest)
 // Both home pages share the original card. Each pack page has its own.
-const cardPath = pack ? route(lang, pack) : '/'
+const cardPath = name ? path(lang) : '/'
 const card = getRouteManifestRoute(manifest, cardPath)
 const image = getRouteManifestImage(manifest, cardPath)
 if (!card?.alt || !image?.url) throw new Error(`Missing social image for ${cardPath}. Run pnpm run generate:og.`)
+const description = pack ? `${pack[lang]} ${pack.stickers.length} stickers ${t.forWhatsApp}.` : t.description
+const title = character ? `${character.name} · ${t.characters}` : name
 const page = {
-  title: pack ? `${pack.name} · ${t.title}` : `${t.title} ${t.forWhatsApp}`,
-  description: pack ? `${pack[lang]} ${pack.stickers.length} stickers ${t.forWhatsApp}.` : t.description,
-  pathname: route(lang, pack),
+  title: title ? `${title} · ${t.title}` : `${t.title} ${t.forWhatsApp}`,
+  description: character ? `${character.name} · ${t.characters} · ${t.description}` : description,
+  pathname: path(lang),
   locale: lang === 'es' ? 'es_CO' : 'en_US',
   alternateLocales: [lang === 'es' ? 'en_US' : 'es_CO'],
   alternates: [
-    { language: 'es', href: route('es', pack) },
-    { language: 'en', href: route('en', pack) },
-    { language: 'x-default', href: route('es', pack) }
+    { language: 'es', href: path('es') },
+    { language: 'en', href: path('en') },
+    { language: 'x-default', href: path('es') }
   ],
   image: { alt: card.alt, url: image.url, width: image.width, height: image.height }
 }
@@ -55,10 +61,10 @@ const schema = webPageSchema({
   url: new URL(page.pathname, site.siteUrl),
   image: new URL(image.url, site.siteUrl)
 })
-const breadcrumbs = pack
+const breadcrumbs = name
   ? breadcrumbSchema([
       { name: t.title, url: new URL(home(lang), site.siteUrl) },
-      { name: pack.name, url: new URL(page.pathname, site.siteUrl) }
+      { name, url: new URL(page.pathname, site.siteUrl) }
     ])
   : undefined
 const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
@@ -98,7 +104,7 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
             {(['es', 'en'] as const).map(locale => (
               <li>
                 <a
-                  href={route(locale, pack)}
+                  href={path(locale)}
                   hreflang={locale}
                   lang={locale}
                   aria-label={locale === 'en' ? 'English' : 'Español'}
@@ -113,7 +119,13 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
       </div>
     </header>
     <main id="main" class="shell">
-      {pack ? (
+      {character && (
+        <section class="detail">
+          <a class="back" href={home(lang)}><Icon name="arrow-left" />{t.allPacks}</a>
+          <h1>{character.name}</h1>
+        </section>
+      )}
+      {pack && (
         <section class="detail">
           <a class="back" href={home(lang)}>
             <Icon name="arrow-left" />
@@ -158,7 +170,8 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
             </div>
           )}
         </section>
-      ) : (
+      )}
+      {!pack && !character && (
         <section class="featured" aria-labelledby="featured-title">
           <div class="section-row">
             <h1 id="featured-title">
@@ -230,7 +243,7 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
           </div>
         </section>
       )}
-      <Gallery lang={lang} pack={pack} />
+      <Gallery character={character} lang={lang} pack={pack} />
       <section id="guide">
         <Guide lang={lang} pack={pack} />
       </section>

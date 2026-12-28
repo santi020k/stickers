@@ -4,14 +4,17 @@ import Icon from '@santi020k/lumen-astro/components/Icon'
 import Image from '@santi020k/lumen-astro/components/Image'
 import Input from '@santi020k/lumen-astro/components/Input'
 import { gallery, imageUrl, type Locale, type Pack, packs, route, thumbnails } from '../lib/catalog'
+import { appearsIn, type Character, characterPath, characters } from '../lib/characters'
 import { copy } from '../lib/copy'
 import { packUpdate } from '../lib/updates'
+import Collections from './Collections.astro'
 
 interface Props {
   lang: Locale
+  character?: Character | undefined
   pack?: Pack | undefined
 }
-const { lang, pack } = Astro.props
+const { lang, pack, character } = Astro.props
 const t = copy[lang]
 const updates = (pack ? [pack] : packs).map(packUpdate)
 const latest = updates.map(update => update?.date ?? '').sort().at(-1)
@@ -23,8 +26,10 @@ const items = gallery(pack).map(item => {
   const mood = ['no', 'yes', 'social'].includes(item.mood) ? 'reactions' : item.mood
   const topics = [mood, ...parent.topics]
   if (additions.has(item)) topics.push('added')
+  if (['zero-extra', 'zero-memes', 'con-zero'].includes(parent.id)) topics.push('new')
   return { item, parent, topics }
-})
+}).filter(({ item, parent }) => !character || appearsIn(character, parent.id, item.id))
+const addedCount = items.filter(({ item }) => additions.has(item)).length
 const filters = [
   { id: 'reactions', icon: 'face-slightly-smiling' },
   { id: 'pets', icon: 'paw-print' },
@@ -43,7 +48,7 @@ const filters = [
         <Icon name="arrow-left" />
       </a>
       <span id="gallery-label" data-favorites={t.favorites}>
-        {pack ? 'Stickers' : t.all}
+        {pack || character ? 'Stickers' : t.all}
       </span>
       <span class="count" aria-live="polite" aria-atomic="true">
         {items.length}
@@ -70,10 +75,10 @@ const filters = [
       <Icon name="layout-grid" />
       {t.moods[0]}
     </Button>
-    {additions.size > 0 && additions.size < items.length && (
+    {addedCount > 0 && addedCount < items.length && (
       <Button class="filter" liquid data-filter="added" aria-pressed="false" variant="ghost">
         <Icon name="sparkles" />
-        {t.added} ({additions.size})
+        {t.added} ({addedCount})
       </Button>
     )}
     {filters.map(
@@ -92,11 +97,28 @@ const filters = [
         )
     )}
   </fieldset>
+  <div class="discover">
+    {!pack && <details>
+      <summary>{t.characters}</summary>
+      <nav aria-label={t.characters}>
+        {characters.map(person => <a href={characterPath(lang, person)} aria-current={character === person ? 'page' : undefined}>{person.name}</a>)}
+      </nav>
+    </details>}
+    {!pack && !character && <>
+      <Button variant="ghost" class="interactive" data-filter="new" aria-pressed="false">{t.newItems}</Button>
+      <Button variant="ghost" class="interactive" data-filter="recent" aria-pressed="false">{t.recent}</Button>
+      <Button variant="ghost" class="interactive" id="daily">{t.daily}</Button>
+    </>}
+    <Button variant="ghost" class="interactive" id="random">{t.random}</Button>
+  </div>
+  {!pack && !character && <div hidden id="personal"><Collections lang={lang} /></div>}
   <div class="wall">
     {items.map(({ item, parent, topics }, index) => (
       <article
         class="tile"
         data-id={item.id}
+        data-retired={parent.deprecated ? "true" : undefined}
+        data-conversation={[item.prompt.es, item.prompt.en].join(" ")}
         data-topics={topics.join(' ')}
         data-pack={parent.name}
         data-text={[item.es, item.en, parent.name, parent.project, item.keywords].join(' ')}
@@ -136,7 +158,7 @@ const filters = [
   <div id="empty" hidden>
     <Icon name="search-x" size="xl" />
     <h3>{t.empty}</h3>
-    <p>{t.tryAgain}</p>
+    <p id="empty-tip" data-recent={t.noRecent}>{t.tryAgain}</p>
     <Button id="reset" variant="outline">
       {t.reset}
     </Button>

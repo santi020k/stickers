@@ -1,0 +1,166 @@
+/* Custom pack builder in the favorites view. Markup: src/components/Collections.astro. */
+.collections {
+  margin: 0 0 22px;
+  background: hsl(var(--surface));
+  border: var(--border);
+  border-radius: var(--ui-radius-card);
+}
+.collections > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 18px;
+  font: 700 1rem / 1.2 var(--ui-font);
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--ui-radius-card);
+}
+.collections > summary::-webkit-details-marker {
+  display: none;
+}
+.collections > summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-left: 4px;
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.collections[open] > summary::after {
+  transform: rotate(225deg);
+}
+.collections-summary {
+  margin-left: auto;
+  color: hsl(var(--ink-muted));
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+.collections-body {
+  display: grid;
+  gap: 14px;
+  padding: 0 18px 18px;
+}
+.collections-body > p {
+  color: hsl(var(--ink-muted));
+  font-size: 0.94rem;
+}
+.collections-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 9px;
+}
+.collections-fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.collections-legend {
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+.collections-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.collections-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 4px 8px;
+  border: var(--border);
+  border-radius: 14px;
+  font-size: 0.86rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.collections-option:has(:checked) {
+  border-color: hsl(var(--brand));
+  background: hsl(var(--brand) / 0.07);
+}
+.collections-option:has(:focus-visible) {
+  outline: 3px solid var(--ui-focus-ring);
+  outline-offset: 2px;
+}
+.collections-option:has(:disabled) {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.collections-option input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: hsl(var(--brand));
+}
+.collections-option input:focus-visible {
+  outline: none;
+}
+.collections-option img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+.collections-caption {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.collections-field {
+  display: grid;
+  flex: 1 1 200px;
+  gap: 4px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.collections-field .ui-input,
+.collections-select {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  background: white;
+  border: 1px solid #dddbd6;
+  border-radius: 40px;
+  color: hsl(var(--ink));
+  font: 400 1rem var(--ui-font);
+}
+.collections-select:disabled {
+  color: hsl(var(--ink-muted));
+}
+/* Stays rendered while empty so screen readers announce the first message. */
+.collections-status {
+  font-size: 0.9rem;
+  color: hsl(var(--ink-muted));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .collections > summary::after {
+    transition: transform 0.2s ease;
+  }
+}
+@media (max-width: 520px) {
+  .collections > summary {
+    flex-wrap: wrap;
+  }
+  .collections > summary::after {
+    margin-left: auto;
+  }
+  .collections-summary {
+    order: 1;
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+  .collections-picker {
+    grid-template-columns: 1fr 1fr;
+  }
+}
