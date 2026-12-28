@@ -40,6 +40,7 @@
     "prepush": "bash scripts/prepush.sh",
     "preview": "astro preview",
     "quality": "quality check --require-checks --fail-level warning",
+    "review:stickers": "node scripts/review-stickers.mjs",
     "spellcheck": "tilde check",
     "test": "pnpm run test:ci && pnpm run test:e2e",
     "test:assets": "node --test scripts/packs.test.mjs",
