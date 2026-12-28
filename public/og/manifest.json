@@ -55,6 +55,114 @@
         "CollectionPage"
       ]
     },
+    "/packs/zero-extra/": {
+      "alt": "Más Zero · 6 stickers para WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/es/zero-extra.jpg",
+          "primary": true,
+          "url": "/og/es/zero-extra.jpg?v=bda2fa2aa14c",
+          "version": "bda2fa2aa14c",
+          "width": 1200
+        }
+      ],
+      "pathname": "/packs/zero-extra/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/en/packs/zero-extra/": {
+      "alt": "Más Zero · 6 stickers for WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/en/zero-extra.jpg",
+          "primary": true,
+          "url": "/og/en/zero-extra.jpg?v=e808d5f7aa78",
+          "version": "e808d5f7aa78",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/packs/zero-extra/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/packs/zero-memes/": {
+      "alt": "Memes de Zero · 6 stickers para WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/es/zero-memes.jpg",
+          "primary": true,
+          "url": "/og/es/zero-memes.jpg?v=aa8919f99dd6",
+          "version": "aa8919f99dd6",
+          "width": 1200
+        }
+      ],
+      "pathname": "/packs/zero-memes/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/en/packs/zero-memes/": {
+      "alt": "Memes de Zero · 6 stickers for WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/en/zero-memes.jpg",
+          "primary": true,
+          "url": "/og/en/zero-memes.jpg?v=bdae3203a9b7",
+          "version": "bdae3203a9b7",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/packs/zero-memes/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/packs/con-zero/": {
+      "alt": "Con Zero · 6 stickers para WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/es/con-zero.jpg",
+          "primary": true,
+          "url": "/og/es/con-zero.jpg?v=5e499cac62c9",
+          "version": "5e499cac62c9",
+          "width": 1200
+        }
+      ],
+      "pathname": "/packs/con-zero/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/en/packs/con-zero/": {
+      "alt": "Con Zero · 6 stickers for WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/en/con-zero.jpg",
+          "primary": true,
+          "url": "/og/en/con-zero.jpg?v=adf8934393cf",
+          "version": "adf8934393cf",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/packs/con-zero/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
     "/packs/modo-apps/": {
       "alt": "Modo apps · 17 stickers para WhatsApp",
       "images": [

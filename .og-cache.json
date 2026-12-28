@@ -19,6 +19,42 @@
       "fingerprint": "f4c90b00cdf87ead3f65819bf851fcbcf5963b17bb1c0d665a6e10b0cb5bf25e",
       "output": "og/en/zero.jpg"
     },
+    "og/es/zero-extra.jpg": {
+      "baseDirectory": "public",
+      "digest": "b12298365888bba52b3d83a7ace00e5c9fe1445a783cb5724a14298821b8fee7",
+      "fingerprint": "bda2fa2aa14c68a49cb59cac7f69c975fe01e211d5c10a87a1873b7acc2e24ef",
+      "output": "og/es/zero-extra.jpg"
+    },
+    "og/en/zero-extra.jpg": {
+      "baseDirectory": "public",
+      "digest": "43cb9c8bb87c584dc0225b69bd26525677d03ac50b0885cad19e97edefc02f75",
+      "fingerprint": "e808d5f7aa784d236f371dc0251df431a454d85ef8c43e10f0287e474c2d69d8",
+      "output": "og/en/zero-extra.jpg"
+    },
+    "og/es/zero-memes.jpg": {
+      "baseDirectory": "public",
+      "digest": "68487330b839a7c322e35af42a9dcd101505107c83bbd706ff9050d2c39b2ff5",
+      "fingerprint": "aa8919f99dd65a1d3d6210cd3141c1407525e73cf3ce25aecf5e4771f575ecee",
+      "output": "og/es/zero-memes.jpg"
+    },
+    "og/en/zero-memes.jpg": {
+      "baseDirectory": "public",
+      "digest": "006055375b64a8d17a4cd04472e666dba0f99091995a785c2a3eddba5eedb99b",
+      "fingerprint": "bdae3203a9b7a60e2d98080b9b679bb7c51947d488fc3710d674493c917a9a73",
+      "output": "og/en/zero-memes.jpg"
+    },
+    "og/es/con-zero.jpg": {
+      "baseDirectory": "public",
+      "digest": "8381b712ff05d8076982df085df4e2cdb619f7b378958c003540b86b5c0eeeb1",
+      "fingerprint": "5e499cac62c942ffb7e36b4347e7a4bda44b1093d90fe439749affc14b3279fc",
+      "output": "og/es/con-zero.jpg"
+    },
+    "og/en/con-zero.jpg": {
+      "baseDirectory": "public",
+      "digest": "f2275767bd9236cd7b5a2815b0abfeeff6bc257cf0fd826567c1bc0aadb560a4",
+      "fingerprint": "adf8934393cf9399755ad0c5ed1f035feaba6de2468b3895144efcbf6b84206c",
+      "output": "og/en/con-zero.jpg"
+    },
     "og/es/modo-apps.jpg": {
       "baseDirectory": "public",
       "digest": "dfa2c47f1b7221c8cf5241fc3717aa4a1237f9f20cc9f5f1d37805663db1320e",

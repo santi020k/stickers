@@ -156,6 +156,243 @@
     ]
   },
   {
+    "id": "zero-extra",
+    "name": "Más Zero",
+    "project": "Santi020k",
+    "color": "mint",
+    "cover": ["zero-que-rico", "zero-con-toda"],
+    "es": "Zero vuelve con un regalo, un paraguas y una arepa. También trae karate, un corazón roto y mucha prisa.",
+    "en": "Zero is back with a gift, an umbrella and an arepa. Plus karate, a broken heart and a big hurry.",
+    "extra": null,
+    "topics": ["pets"],
+    "stickers": [
+      {
+        "id": "zero-me-guardas",
+        "es": "¿Me guardás?",
+        "en": "Hold it for me?",
+        "mood": "social",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet regalo caja moño paquete detalle gift box bow present",
+        "prompt": {
+          "es": "Te llegó un paquete y no estás en la casa.",
+          "en": "A package came for you and you’re not home."
+        }
+      },
+      {
+        "id": "zero-que-aguacero",
+        "es": "¡Qué aguacero!",
+        "en": "What a downpour!",
+        "mood": "social",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet paraguas lluvia tormenta mojado clima umbrella rain storm wet weather",
+        "prompt": {
+          "es": "¿Tenés con qué taparte? Se está nublando.",
+          "en": "Got something to cover up with? It’s clouding over."
+        }
+      },
+      {
+        "id": "zero-que-rico",
+        "es": "¡Qué rico!",
+        "en": "Yum!",
+        "mood": "yes",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet arepa desayuno queso antojo delicioso breakfast cheese tasty delicious",
+        "prompt": {
+          "es": "Hice arepas con queso, ¿querés una?",
+          "en": "I made cheese arepas. Want one?"
+        }
+      },
+      {
+        "id": "zero-con-toda",
+        "es": "¡Con toda!",
+        "en": "All in!",
+        "mood": "yes",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet karate cinta ánimo fuerza energía headband strength pumped motivated",
+        "prompt": {
+          "es": "¿Le metemos al proyecto este fin de semana?",
+          "en": "Shall we tackle the project this weekend?"
+        }
+      },
+      {
+        "id": "zero-me-duele",
+        "es": "Me dolió",
+        "en": "That hurt",
+        "mood": "no",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet corazón roto tristeza despecho llorar broken heart sad heartbreak ouch",
+        "prompt": {
+          "es": "Se acabó la serie y no va a haber otra temporada.",
+          "en": "The show ended and there won’t be another season."
+        }
+      },
+      {
+        "id": "zero-ya-vuelvo",
+        "es": "¡Ya vuelvo!",
+        "en": "Be right back!",
+        "mood": "social",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet papel higiénico baño urgencia corriendo prisa toilet paper bathroom rushing hurry",
+        "prompt": {
+          "es": "¿Seguimos con la reunión?",
+          "en": "Shall we carry on with the meeting?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "zero-memes",
+    "name": "Memes de Zero",
+    "project": "Santi020k",
+    "color": "gold",
+    "cover": ["zero-puro-negocio", "zero-roll-safe"],
+    "es": "Zero duda entre dos botones, hace cuentas y te juzga de reojo en seis memes clásicos.",
+    "en": "Zero hesitates over two buttons, does the math and gives you the side-eye in six classic memes.",
+    "extra": null,
+    "topics": ["pets", "meme"],
+    "stickers": [
+      {
+        "id": "zero-cual-pulso",
+        "es": "¿Cuál pulso?",
+        "en": "Which one do I press?",
+        "mood": "meme",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet meme dos botones decisión dilema sudor elegir two buttons choice sweating",
+        "prompt": {
+          "es": "¿Querés ir a cine o nos quedamos viendo series?",
+          "en": "Want to go to the movies or stay in and watch shows?"
+        }
+      },
+      {
+        "id": "zero-se-armo",
+        "es": "Se armó",
+        "en": "Here comes the drama",
+        "mood": "meme",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet meme Disaster Girl incendio sonrisa caos fuego chaos smirk fire",
+        "prompt": {
+          "es": "Alguien sacó el tema de la política en el grupo de la familia.",
+          "en": "Someone brought up politics in the family group chat."
+        }
+      },
+      {
+        "id": "zero-no-me-cuadra",
+        "es": "No me cuadra",
+        "en": "Doesn’t add up",
+        "mood": "meme",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet meme Math Lady matemáticas cálculo confusión números confused numbers equations",
+        "prompt": {
+          "es": "Gasté poquito este mes, te lo juro.",
+          "en": "I barely spent anything this month, I swear."
+        }
+      },
+      {
+        "id": "zero-puro-negocio",
+        "es": "Puro negocio",
+        "en": "Pure business",
+        "mood": "meme",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet meme Stonks gráfica flecha inversión plata ganancia chart arrow investment profit money",
+        "prompt": {
+          "es": "Compré dos y me regalaron el tercero.",
+          "en": "I bought two and got the third one free."
+        }
+      },
+      {
+        "id": "zero-te-juzgo",
+        "es": "Te juzgo",
+        "en": "Judging you",
+        "mood": "meme",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet meme Side Eye Chloe mirada reojo desconfianza sospecha suspicious skeptical",
+        "prompt": {
+          "es": "Me compré otro par de tenis.",
+          "en": "I bought another pair of sneakers."
+        }
+      },
+      {
+        "id": "zero-roll-safe",
+        "es": "Pensalo",
+        "en": "Think about it",
+        "mood": "meme",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet meme Roll Safe sien astuto truco lógica clever smart trick logic",
+        "prompt": {
+          "es": "Si no abro el correo, no tengo trabajo pendiente.",
+          "en": "If I don’t open my email, I have no work waiting."
+        }
+      }
+    ]
+  },
+  {
+    "id": "con-zero",
+    "name": "Con Zero",
+    "project": "Santi020k",
+    "color": "sky",
+    "cover": ["zero-entre-nos", "zero-trato-hecho"],
+    "es": "Santi y Zero se cuentan secretos, se reparten la última porción de pizza y tratan de leer el mapa.",
+    "en": "Santi and Zero trade secrets, split the last slice of pizza and try to read the map.",
+    "extra": null,
+    "topics": ["pets"],
+    "stickers": [
+      {
+        "id": "zero-entre-nos",
+        "es": "Entre nos",
+        "en": "Our little secret",
+        "mood": "social",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet susurro secreto chisme confidencia whisper gossip confidential",
+        "prompt": {
+          "es": "Contá, ¿qué pasó anoche?",
+          "en": "Come on, what happened last night?"
+        }
+      },
+      {
+        "id": "zero-adivina-quien",
+        "es": "¿Adiviná quién?",
+        "en": "Guess who?",
+        "mood": "social",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet esconder ojos tapar sorpresa escondite juego hide eyes peekaboo surprise game",
+        "prompt": {
+          "es": "Ya estoy en la puerta de tu casa.",
+          "en": "I’m at your front door."
+        }
+      },
+      {
+        "id": "zero-trato-hecho",
+        "es": "¡Trato hecho!",
+        "en": "Deal!",
+        "mood": "yes",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet puño chocar acuerdo cerrado equipo fist bump agreement team",
+        "prompt": {
+          "es": "Yo pongo la música y vos la comida.",
+          "en": "I’ll bring the music, you bring the food."
+        }
+      },
+      {
+        "id": "zero-de-incognito",
+        "es": "De incógnito",
+        "en": "Undercover",
+        "mood": "social",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet gafas sol disfraz espía escondido sunglasses disguise spy hidden",
+        "prompt": {
+          "es": "¿Vas a ir a la fiesta de tu ex?",
+          "en": "Are you going to your ex’s party?"
+        }
+      },
+      {
+        "id": "zero-mitad-y-mitad",
+        "es": "Mitad y mitad",
+        "en": "Half and half",
+        "mood": "plans",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet pizza compartir porción cena domicilio share slice dinner split",
+        "prompt": {
+          "es": "¿Pedimos algo de comer esta noche?",
+          "en": "Should we order something to eat tonight?"
+        }
+      },
+      {
+        "id": "zero-por-aca",
+        "es": "Por acá",
+        "en": "This way",
+        "mood": "plans",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet mapa ruta dirección guía explorar map route directions path guide",
+        "prompt": {
+          "es": "¿Sabés para dónde vamos?",
+          "en": "Do you know where we’re going?"
+        }
+      }
+    ]
+  },
+  {
     "id": "modo-apps",
     "name": "Modo apps",
     "project": "Santi020k",

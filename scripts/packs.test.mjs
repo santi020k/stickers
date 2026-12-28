@@ -43,8 +43,8 @@ test('El Culto contains 47 individually addressable stickers across three packs'
   )
   const additions = collection.flatMap(pack => (pack.extra ? [pack.stickers.length - pack.extra.start] : []))
   assert.deepEqual(additions, [9])
-  assert.equal(packs.length, 14)
-  assert.equal(packs.flatMap(pack => pack.stickers).length, 253)
+  assert.equal(packs.length, 17)
+  assert.equal(packs.flatMap(pack => pack.stickers).length, 271)
   const ids = packs.flatMap(pack => pack.stickers.map(sticker => sticker.id))
   assert.equal(ids.length, new Set(ids).size)
 })
@@ -55,6 +55,9 @@ test('Santi020k packs have distinct tray icons and the expected sticker counts',
     personal.map(pack => [pack.id, pack.stickers.length]),
     [
       ['zero', 13],
+      ['zero-extra', 6],
+      ['zero-memes', 6],
+      ['con-zero', 6],
       ['modo-apps', 17],
       ['modo-ci', 13],
       ['la-manada', 13],
@@ -74,6 +77,23 @@ test('Santi020k packs have distinct tray icons and the expected sticker counts',
     })
   )
   assert.equal(new Set(icons.map(icon => createHash('sha256').update(icon).digest('hex'))).size, personal.length)
+})
+
+test('new Zero reactions have distinct captions across the catalog', () => {
+  const additions = packs.filter(pack => ['zero-extra', 'zero-memes', 'con-zero'].includes(pack.id))
+  const existing = packs.filter(pack => !additions.includes(pack))
+  for (const lang of ['es', 'en']) {
+    const caption = sticker =>
+      sticker[lang]
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[^a-z0-9]/gu, '')
+    const seen = new Set(existing.flatMap(pack => pack.stickers.map(caption)))
+    for (const sticker of additions.flatMap(pack => pack.stickers)) {
+      assert.ok(!seen.has(caption(sticker)), sticker.id)
+      seen.add(caption(sticker))
+    }
+  }
 })
 
 test('only the two mustache packs are retired from future updates', () => {
