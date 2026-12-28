@@ -130,6 +130,18 @@ The Spanish gallery lives at `/`. Prefix a page with `/en/` for English. Press `
 6. Run `pnpm run generate:og` to draw the pack's social card in both languages. Commit `public/og/` and `.og-cache.json` with the pack.
 7. Review both languages and add tests for any new behavior in `tests/gallery.spec.ts`.
 
+## Reviewing stickers
+
+Use the [character reference sheet](docs/character-references.png) when choosing poses and checking faces, markings and colors. Before releasing sticker changes, run `pnpm run review:stickers` and open `.work/sticker-review/index.html` locally. The report reads the original WebPs from the packs. It works offline and stays out of the published site.
+
+To focus on changes since a local revision, run `pnpm run review:stickers --base origin/main` or substitute another commit that contains the catalog. The sheet shows additions and changes to artwork or either caption. Open **Previous version** to compare an edit. **All packs** keeps the current catalog available for comparison.
+
+1. Hide the labels and lower third first. Check that the expression alone conveys the intended reply. Compare poses, props and jokes with existing reactions.
+2. Restore the labels. Read the lettering at 100 px on both backgrounds. Check spelling, accents, punctuation, natural Colombian voseo and the meaning of the English reply.
+3. Open each image at full size. Trace each limb, count fingers and ears, check grips and overlaps, and look for stray pixels, broken outlines, clipped text or accidental logos.
+4. Review **Similar replies**. Matching captions, common equivalent phrases and identical WebPs are leads for a human review. A different character can give a familiar reply a new meaning. The checks cannot judge anatomy or catch every paraphrase.
+5. After corrections, rebuild the report and inspect the exported stickers again. The checklist is temporary. Record findings with the release review.
+
 ## Sticker Maker
 
 Browse the published packs on [Santi020k’s Sticker Maker profile](https://getstickerpack.com/publisher/santi020k). The **Install on WhatsApp** button on each pack card and detail page opens its public Sticker Maker page. Until a link is available, the button opens the installation guide with the selected pack’s download and links to the iPhone and Android apps. The separate download button always serves the original archive.

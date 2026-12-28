@@ -144,6 +144,8 @@ hidden = true
 files = [
     "src/data/packs.json",
     "src/lib/catalog.ts",
+    "scripts/review-stickers.mjs",
+    "scripts/sticker-similarity.test.mjs",
     "tests/gallery.spec.ts",
 ]
 words = [
@@ -176,3 +178,7 @@ words = [
     "sonrio",
     "vamonos",
 ]
+
+[[overrides]]
+files = ["scripts/sticker-similarity.mjs"]
+words = ["tranqui", "jaja", "jajajaja", "haha"]
