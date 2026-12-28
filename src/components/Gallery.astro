@@ -4,21 +4,25 @@ import Icon from '@santi020k/lumen-astro/components/Icon'
 import Image from '@santi020k/lumen-astro/components/Image'
 import Input from '@santi020k/lumen-astro/components/Input'
 import { gallery, imageUrl, type Locale, type Pack, packs, route, thumbnails } from '../lib/catalog'
+import { appearsIn, type Character, characterPath, characters } from '../lib/characters'
 import { copy } from '../lib/copy'
+import Collections from './Collections.astro'
 
 interface Props {
   lang: Locale
+  character?: Character | undefined
   pack?: Pack | undefined
 }
-const { lang, pack } = Astro.props
+const { lang, pack, character } = Astro.props
 const t = copy[lang]
 const sharedTopics: readonly string[] = pack?.topics ?? []
 const items = gallery(pack).map(item => {
   const parent = packs.find(set => set.stickers.includes(item))
   if (!parent) throw new Error(`Missing pack for ${item.id}`)
   const mood = ['no', 'yes', 'social'].includes(item.mood) ? 'reactions' : item.mood
-  return { item, parent, topics: [mood, ...parent.topics] }
-})
+  const latest = ['zero-extra', 'zero-memes', 'con-zero'].includes(parent.id)
+  return { item, parent, topics: [mood, ...parent.topics, ...(latest ? ['new'] : [])] }
+}).filter(({item,parent}) => !character || appearsIn(character, parent.id, item.id))
 const filters = [
   { id: 'all', icon: 'layout-grid' },
   { id: 'reactions', icon: 'face-slightly-smiling' },
@@ -38,7 +42,7 @@ const filters = [
         <Icon name="arrow-left" />
       </a>
       <span id="gallery-label" data-favorites={t.favorites}>
-        {pack ? 'Stickers' : t.all}
+        {pack || character ? 'Stickers' : t.all}
       </span>
       <span class="count" aria-live="polite" aria-atomic="true">
         {items.length}
@@ -77,11 +81,28 @@ const filters = [
         )
     )}
   </fieldset>
+  <div class="discover">
+    {!pack && <details>
+      <summary>{t.characters}</summary>
+      <nav aria-label={t.characters}>
+        {characters.map(person => <a href={characterPath(lang, person)} aria-current={character === person ? 'page' : undefined}>{person.name}</a>)}
+      </nav>
+    </details>}
+    {!pack && !character && <>
+      <Button variant="ghost" class="interactive" data-filter="new" aria-pressed="false">{t.newItems}</Button>
+      <Button variant="ghost" class="interactive" data-filter="recent" aria-pressed="false">{t.recent}</Button>
+      <Button variant="ghost" class="interactive" id="daily">{t.daily}</Button>
+    </>}
+    <Button variant="ghost" class="interactive" id="random">{t.random}</Button>
+  </div>
+  {!pack && !character && <div hidden id="personal"><Collections lang={lang} /></div>}
   <div class="wall">
     {items.map(({ item, parent, topics }, index) => (
       <article
         class="tile"
         data-id={item.id}
+        data-retired={parent.deprecated ? "true" : undefined}
+        data-conversation={[item.prompt.es, item.prompt.en].join(" ")}
         data-topics={topics.join(' ')}
         data-pack={parent.name}
         data-text={[item.es, item.en, parent.name, parent.project, item.keywords].join(' ')}
@@ -121,7 +142,7 @@ const filters = [
   <div id="empty" hidden>
     <Icon name="search-x" size="xl" />
     <h3>{t.empty}</h3>
-    <p>{t.tryAgain}</p>
+    <p id="empty-tip" data-recent={t.noRecent}>{t.tryAgain}</p>
     <Button id="reset" variant="outline">
       {t.reset}
     </Button>

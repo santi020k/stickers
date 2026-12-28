@@ -4,6 +4,8 @@ import ButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
 import Dialog from '@santi020k/lumen-astro/components/Dialog'
 import DialogClose from '@santi020k/lumen-astro/components/DialogClose'
 import Icon from '@santi020k/lumen-astro/components/Icon'
+import Input from '@santi020k/lumen-astro/components/Input'
+import Label from '@santi020k/lumen-astro/components/Label'
 import type { Locale } from '../lib/catalog'
 import { copy } from '../lib/copy'
 
@@ -12,6 +14,24 @@ interface Props {
 }
 const { lang } = Astro.props
 const t = copy[lang]
+const tools = {
+  es: {
+    message: 'Tu mensaje',
+    placeholder: 'Escribí lo que te dijeron…',
+    restore: 'Restaurar la pregunta',
+    share: 'Compartir sticker',
+    shared: '¡Sticker compartido!',
+    failed: 'No se pudo compartir. Probá con la descarga.'
+  },
+  en: {
+    message: 'Your message',
+    placeholder: 'Type what they said…',
+    restore: 'Restore the question',
+    share: 'Share sticker',
+    shared: 'Sticker shared!',
+    failed: "Couldn't share it. Download it and try again."
+  }
+}[lang]
 ---
 
 <Dialog id="preview" aria-labelledby="caption" closedby="any">
@@ -41,6 +61,21 @@ const t = copy[lang]
       4:20 <Icon name="check-check" />
     </span>
   </div>
+  <div class="prompt-editor">
+    <Label for="message">{tools.message}</Label>
+    <div class="prompt-field">
+      <Input
+        id="message"
+        placeholder={tools.placeholder}
+        autocomplete="off"
+        enterkeyhint="done"
+        maxlength="120"
+      />
+      <Button id="restore" variant="ghost" size="icon" title={tools.restore} aria-label={tools.restore} hidden>
+        <Icon name="rotate-ccw" />
+      </Button>
+    </div>
+  </div>
   <div class="caption-line">
     <div>
       <a id="source" href={lang === 'en' ? '/en/' : '/'}>{t.allPacks}</a>
@@ -66,6 +101,18 @@ const t = copy[lang]
       data-copied={t.copied}
     >
       <Icon living="copy" />
+    </Button>
+    <Button
+      id="share"
+      variant="outline"
+      size="icon"
+      title={tools.share}
+      aria-label={tools.share}
+      data-shared={tools.shared}
+      data-failed={tools.failed}
+      hidden
+    >
+      <Icon name="share-2" />
     </Button>
   </div>
   <output id="feedback"></output>

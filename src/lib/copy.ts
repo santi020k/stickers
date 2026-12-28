@@ -1,5 +1,11 @@
 export const copy = {
   es: {
+    characters: 'Personajes',
+    newItems: 'Novedades',
+    recent: 'Recientes',
+    daily: 'Sticker del día',
+    random: 'Al azar',
+    noRecent: 'Acá vas a ver los stickers que descargues o compartas desde este navegador.',
     retiredPack: 'Este pack ya no recibe actualizaciones.',
     skip: 'Ir al contenido',
     language: 'Idioma',
@@ -57,6 +63,12 @@ export const copy = {
     backToTop: 'Volver arriba'
   },
   en: {
+    characters: 'Characters',
+    newItems: 'What’s new',
+    recent: 'Recent',
+    daily: 'Sticker of the day',
+    random: 'Surprise me',
+    noRecent: 'Stickers you download or share from this browser will appear here.',
     retiredPack: 'This pack no longer receives updates.',
     skip: 'Skip to content',
     language: 'Language',

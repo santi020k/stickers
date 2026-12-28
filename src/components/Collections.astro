@@ -1,0 +1,147 @@
+---
+import Button from '@santi020k/lumen-astro/components/Button'
+import Icon from '@santi020k/lumen-astro/components/Icon'
+import Input from '@santi020k/lumen-astro/components/Input'
+import type { Locale } from '../lib/catalog'
+
+interface Props {
+  lang: Locale
+}
+const { lang } = Astro.props
+// Strings for the panel and for messages set by src/lib/collections.ts. Placeholders use {name}.
+const copy = {
+  es: {
+    title: 'Crear mi pack',
+    hint: 'Elegí de 3 a 30 favoritos. Los packs retirados no se pueden exportar.',
+    picker: 'Favoritos para el pack',
+    all: 'Elegir todos',
+    none: 'Quitar selección',
+    name: 'Nombre de la colección',
+    placeholder: 'Mis favoritos',
+    save: 'Guardar colección',
+    export: 'Descargar .wastickers',
+    savedLabel: 'Colecciones guardadas',
+    open: 'Abrir',
+    messages: {
+      count: 'Selección · {count} / {max}',
+      tooFew: 'Elegí al menos {min} stickers.',
+      tooMany: 'Un pack admite hasta {max} stickers.',
+      noName: 'Escribí un nombre para guardar la colección.',
+      saved: 'Guardaste «{name}» con {count} stickers.',
+      updated: 'Actualizaste «{name}» con {count} stickers.',
+      opened: 'Abriste «{name}» con {count} stickers.',
+      missing: '{count} ya no están en tus favoritos.',
+      deleted: 'Borraste «{name}».',
+      confirmDelete: 'Tocá de nuevo para borrar «{name}».',
+      confirmLabel: 'Confirmar borrado',
+      delete: 'Borrar',
+      choose: 'Elegí una colección',
+      none: 'Sin colecciones',
+      exporting: 'Preparando el pack…',
+      exported: 'Listo: «{name}» con {count} stickers.',
+      storage: 'No pudimos guardar los cambios en este navegador.',
+      failed: 'No pudimos crear el pack. Probá de nuevo.',
+      defaultName: 'Mis favoritos',
+      retired: 'retirado'
+    }
+  },
+  en: {
+    title: 'Build your own pack',
+    hint: 'Choose 3 to 30 favorites. Retired packs can’t be exported.',
+    picker: 'Favorites for the pack',
+    all: 'Select all',
+    none: 'Clear selection',
+    name: 'Collection name',
+    placeholder: 'My favorites',
+    save: 'Save collection',
+    export: 'Download .wastickers',
+    savedLabel: 'Saved collections',
+    open: 'Open',
+    messages: {
+      count: '{count} selected · {min} to {max}',
+      tooFew: 'Choose at least {min} stickers.',
+      tooMany: 'A pack holds up to {max} stickers.',
+      noName: 'Enter a name to save the collection.',
+      saved: 'Saved “{name}” with {count} stickers.',
+      updated: 'Updated “{name}” with {count} stickers.',
+      opened: 'Opened “{name}” with {count} stickers.',
+      missing: '{count} are no longer in your favorites.',
+      deleted: 'Deleted “{name}”.',
+      confirmDelete: 'Press again to delete “{name}”.',
+      confirmLabel: 'Confirm delete',
+      delete: 'Delete',
+      choose: 'Choose a collection',
+      none: 'No saved collections',
+      exporting: 'Preparing the pack…',
+      exported: 'Done: “{name}” with {count} stickers.',
+      storage: 'This browser could not save the changes.',
+      failed: 'We couldn’t create the pack. Please try again.',
+      defaultName: 'My favorites',
+      retired: 'retired'
+    }
+  }
+}
+const t = copy[lang]
+---
+
+<details
+  id="collections"
+  class="collections interactive"
+  data-copy={JSON.stringify(t.messages)}
+  hidden
+>
+  <summary>
+    <Icon name="download" />
+    <span>{t.title}</span>
+    <span id="collections-summary" class="collections-summary"></span>
+  </summary>
+  <div class="collections-body">
+    <p id="collections-hint">{t.hint}</p>
+    <div class="collections-row">
+      <Button id="collections-all" type="button" variant="ghost">
+        {t.all}
+      </Button>
+      <Button id="collections-none" type="button" variant="ghost">
+        {t.none}
+      </Button>
+    </div>
+    <fieldset class="collections-fieldset" aria-describedby="collections-hint collections-summary">
+      <legend class="collections-legend">{t.picker}</legend>
+      <div id="collections-picker" class="collections-picker"></div>
+    </fieldset>
+    <div class="collections-row">
+      <label for="collections-name" class="collections-field">
+        <span>{t.name}</span>
+        <Input
+          id="collections-name"
+          type="text"
+          placeholder={t.placeholder}
+          maxlength="40"
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </label>
+      <Button id="collections-save" type="button" variant="outline">
+        {t.save}
+      </Button>
+      <Button id="collections-export" type="button" class="primary">
+        <Icon name="download" />
+        {t.export}
+      </Button>
+    </div>
+    <div class="collections-row">
+      <label class="collections-field">
+        <span>{t.savedLabel}</span>
+        <select id="collections-saved" class="collections-select"></select>
+      </label>
+      <Button id="collections-open" type="button" variant="outline">
+        {t.open}
+      </Button>
+      <Button id="collections-delete" type="button" variant="ghost">
+        <Icon name="x" />
+        <span id="collections-delete-label">{t.messages.delete}</span>
+      </Button>
+    </div>
+    <output id="collections-status" class="collections-status" aria-live="polite"></output>
+  </div>
+</details>

@@ -1,3 +1,7 @@
+import { setupCollections } from './collections'
+import { recent, setupDiscovery, syncQuery, trackRecent } from './discovery'
+import { updatePreview } from './preview-tools'
+
 function get<E extends HTMLElement>(selector: string, kind: { new (): E }) {
   const el = document.querySelector(selector)
   if (!(el instanceof kind)) throw new Error(`Missing ${selector}`)
@@ -81,8 +85,16 @@ function setupPacks() {
 
 if (onHome) setupPacks()
 
+const personal = document.querySelector<HTMLElement>('#personal')
+const collections = onHome ? setupCollections() : undefined
+const random = get('#random', HTMLButtonElement)
+const tip = get('#empty-tip', HTMLElement)
+const defaultTip = tip.textContent
+const indexText = cards.map(card => normalize(`${card.dataset.text ?? ''} ${card.dataset.conversation ?? ''}`))
 let saved = readSaved()
-let filter = 'all'
+const params = new URLSearchParams(location.search)
+search.value = (params.get('q') ?? '').slice(0, search.maxLength)
+let filter = filters.find(button => button.dataset.filter === params.get('filter'))?.dataset.filter ?? 'all'
 let matches = cards
 let selection: HTMLElement | undefined
 let isFavorites = false
@@ -97,15 +109,25 @@ function results() {
   else savedLink.removeAttribute('aria-current')
   get('#liked-total', HTMLElement).textContent = saved.size ? String(saved.size) : ''
   for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.filter === filter))
-  matches = cards.filter(card => {
+  syncQuery(search.value, filter)
+  if (personal) personal.hidden = !isFavorites
+  if (isFavorites) collections?.(saved)
+  const inRecent = filter === 'recent'
+  tip.textContent = inRecent && !recent.length ? (tip.dataset.recent ?? '') : defaultTip
+  matches = cards.filter((card, index) => {
     const active = saved.has(card.dataset.id ?? '')
-    const text = normalize(card.dataset.text ?? '')
-    const byTopic = filter === 'all' || card.dataset.topics?.split(' ').includes(filter)
+    const text = indexText[index] ?? ''
+    const byTopic = inRecent
+      ? recent.includes(card.dataset.id ?? '')
+      : filter === 'all' || card.dataset.topics?.split(' ').includes(filter)
     const inScope = (!isFavorites || active) && byTopic
     card.hidden = !(inScope && terms.every(term => text.includes(term)))
     card.querySelector('button')?.setAttribute('aria-pressed', String(active))
     return !card.hidden
   })
+  if (inRecent) matches.sort((a, b) => recent.indexOf(a.dataset.id ?? '') - recent.indexOf(b.dataset.id ?? ''))
+  for (const card of cards) card.style.order = inRecent ? String(recent.indexOf(card.dataset.id ?? '')) : ''
+  random.disabled = !matches.some(card => !card.dataset.retired)
   const emptyList = isFavorites && !cards.some(card => saved.has(card.dataset.id ?? ''))
   get('.count', HTMLElement).textContent = String(matches.length)
   get('#empty', HTMLElement).hidden = Boolean(matches.length) || emptyList
@@ -149,6 +171,7 @@ function show(card: HTMLElement) {
   next.disabled = matches.length <= 1
   copyIcon.dataset.uiLivingState = 'idle'
   feedback.value = ''
+  updatePreview(card)
   if (!preview.open) preview.showModal()
 }
 
@@ -158,23 +181,24 @@ function move(step: number) {
   if (target) show(target)
 }
 
-function toggleSavedView(value: boolean) {
+function toggleSavedView(value: boolean, initial: boolean) {
   isFavorites = value
-  search.value = ''
-  filter = 'all'
+  if (!initial) {
+    search.value = ''
+    filter = 'all'
+  }
   results()
   gallery.focus({ preventScroll: true })
   gallery.scrollIntoView({ block: 'start' })
 }
 
-function followLink() {
+function followLink(initial = false) {
   if (location.hash === '#guide') guide.showModal()
-  if (onHome && (location.hash === '#favorites' || isFavorites)) toggleSavedView(location.hash === '#favorites')
+  if (onHome && (location.hash === '#favorites' || isFavorites))
+    toggleSavedView(location.hash === '#favorites', initial)
   const target = cards.find(card => location.hash === `#sticker-${card.dataset.id}`)
   if (target) {
-    filter = 'all'
-    search.value = ''
-    results()
+    if (target.hidden) reset()
     show(target)
   }
 }
@@ -222,7 +246,7 @@ if (onHome)
     event.preventDefault()
     location.hash = isFavorites ? 'gallery' : 'favorites'
   })
-window.addEventListener('hashchange', followLink)
+window.addEventListener('hashchange', () => followLink())
 window.addEventListener('storage', event => {
   if (event.key === storageKey || event.key === null) {
     saved = readSaved()
@@ -273,6 +297,7 @@ preview.addEventListener('close', () => {
   if (selection?.hidden) gallery.focus({ preventScroll: true })
 })
 document.addEventListener('keydown', event => {
+  if (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable]')) return
   if (guide.open || event.metaKey || event.ctrlKey || event.altKey) return
   if (preview.open) {
     if (event.key === 'ArrowRight') move(1)
@@ -295,6 +320,22 @@ if (typeof guide.showModal === 'function') {
     if (location.hash === '#guide') history.replaceState(null, '', location.pathname + location.search)
   })
 }
+random.addEventListener('click', () => {
+  const choices = matches.filter(card => !card.dataset.retired)
+  const pick = choices[Math.floor(Math.random() * choices.length)]
+  if (pick) show(pick)
+})
+setupDiscovery(cards, card => {
+  if (isFavorites) {
+    history.replaceState(null, '', location.pathname)
+    toggleSavedView(false, false)
+  }
+  if (card.hidden) reset()
+  show(card)
+})
+trackRecent(download, () => {
+  if (filter === 'recent') results()
+})
 document.documentElement.classList.add('ready')
 results()
-followLink()
+followLink(true)

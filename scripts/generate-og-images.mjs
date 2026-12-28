@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig, PRESET_VERSION } from '@santi020k/og'
 import { createPresetRenderer } from '@santi020k/og/presets'
 import sharp from 'sharp'
+import { appearsIn, characterPath, characters } from '../src/lib/characters.ts'
 import { renderPackCard } from './og-pack-card.mjs'
 
 const root = new URL('../', import.meta.url)
@@ -46,6 +47,17 @@ function packCard(pack, lang) {
     },
     sources: [archive]
   }
+}
+
+function characterCard(character, lang) {
+  const source = packs.find(pack => pack.id === (character.packs[0] ?? 'la-manada'))
+  const count = packs.flatMap(pack => pack.stickers.filter(item => appearsIn(character, pack.id, item.id))).length
+  const card = packCard({ ...source, name: character.name, cover: character.cover ?? source.cover }, lang)
+  card.output = `og/${lang}/character-${character.id}.jpg`
+  card.route.pathname = characterPath(lang, character)
+  card.data.summary = `${count} stickers ${lang === 'es' ? 'para' : 'for'} WhatsApp`
+  card.route.alt = `${character.name} · ${card.data.summary}`
+  return card
 }
 
 const renderPack = createPresetRenderer({
@@ -93,7 +105,8 @@ export default defineConfig({
       },
       sources: [share]
     },
-    ...packs.flatMap(pack => ['es', 'en'].map(lang => packCard(pack, lang)))
+    ...packs.flatMap(pack => ['es', 'en'].map(lang => packCard(pack, lang))),
+    ...characters.flatMap(character => ['es', 'en'].map(lang => characterCard(character, lang)))
   ],
   renderer
 })

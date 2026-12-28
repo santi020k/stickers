@@ -194,3 +194,43 @@
   margin-bottom: 20px;
   color: hsl(var(--ink-muted));
 }
+.discover {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: -10px 0 16px;
+  color: hsl(var(--brand));
+}
+.discover .ui-button,
+.discover summary,
+.discover a {
+  color: inherit;
+  font: 700 0.91rem var(--ui-font);
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.discover details {
+  position: relative;
+}
+.discover nav {
+  display: grid;
+  position: absolute;
+  top: 100%;
+  background: white;
+  border: var(--border);
+  border-radius: 18px;
+  z-index: 3;
+  box-shadow: 0 8px 22px #23173814;
+  min-width: 155px;
+  padding: 6px;
+}
+.discover a:hover,
+.discover a[aria-current],
+.discover [aria-pressed="true"] {
+  background: #eee8ff;
+  border-radius: 20px;
+}
+.discover [hidden] {
+  display: none;
+}

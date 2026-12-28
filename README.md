@@ -58,7 +58,17 @@ Modo papá features Santi’s glasses, blond streak and bow tie from his website
 
 Santi al día answers everyday chat with Santi in glasses, a blond streak, a short goatee and a black crewneck, from “Buen día” and “¿Qué más pues?” to “Dale” and “Buenas noches”. Modo Santi and Modo dev keep the retired mustache art: Modo Santi covers everyday chat, from a wave to a birthday cake, and Modo dev follows a developer through code reviews, merge conflicts, releases and production incidents. Search for `Santi020k` to see all fourteen personal packs or use the Dev filter to find Modo CI alongside team chat reactions from Santi, Zero and Lu.
 
-The El Culto - El Consejo page also offers **El Culto - La invocación**, a nine-sticker add-on for people who already have the original 20. The full pack includes these nine. Downloads and the installation guide work without JavaScript. Favorites stay in local browser storage.
+The El Culto - El Consejo page also offers **El Culto - La invocación**, a nine-sticker add-on for people who already have the original 20. The full pack includes these nine. Downloads and the installation guide work without JavaScript. Favorites, named collections and the last 24 stickers downloaded or shared from the preview stay in local browser storage.
+
+## Find a reply and make a pack
+
+Search in either language, including the conversation above a sticker. [Try “voice note”](https://stickers.santi020k.com/en/?q=voice+note) or [browse Zero across packs](https://stickers.santi020k.com/en/characters/zero/). The address keeps your query and topic. **Surprise me** picks from the current results. The daily sticker changes at midnight UTC.
+
+Type a message in the preview to compare replies. The message stays on the page and is left out of shared files and links. Browsers with file sharing can send the original WebP to another app.
+
+Open **Favorites → Build your own pack** to name a selection and save it in this browser. Select 3 to 30 stickers to download a custom `.wastickers` file. The first selected sticker in gallery order supplies the tray icon. Retired stickers remain available in their original packs.
+
+When adding a collection, update the latest pack IDs in `src/components/Gallery.astro` and character membership in `src/lib/characters.ts`. Regenerate social cards and check both languages.
 
 ## Local development
 
