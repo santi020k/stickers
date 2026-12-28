@@ -1,14 +1,9 @@
 # yaml-language-server: $schema=https://quality.santi020k.com/quality.schema.json
 version: 1
-stack:
-  required: [quality, pawl, commitprompt, tilde, og, lumen, astro-doctor]
-output: pretty
+extends: santi020k@1
 # The tasks below own checks. Keep format and fix available without duplicate lint.
 tools:
-  astro-check:
-    enabled: true
-    check: false
-    required: true
+  astro-check: reported
   biome:
     enabled: true
     check: false
@@ -17,60 +12,33 @@ tools:
     check_args: [run, lint]
     format_args: [exec, biome, format, --write, .]
     fix_args: [run, lint:fix]
-  knip:
-    enabled: true
-    check: false
-    required: true
-  actionlint:
-    enabled: true
-    required: true
-  santi-og:
-    enabled: true
-    required: true
-  tilde:
-    enabled: true
-    required: true
+  knip: reported
+  santi-og: required
 tasks:
-  audit:
-    name: Dependency audit
-    command: pnpm
-    args: [run, audit]
-  pawl:
-    uses: pawl
-    args: [--silent, run, lint, --format, json]
-    inputs: ["."]
+  audit: { name: Dependency audit, run: [pnpm, run, audit] }
+  pawl: { args: [--silent, run, lint, --format, json], inputs: [.] }
   configuration:
     name: Pawl and Commitprompt configuration
-    command: pnpm
-    args: [run, lint:config]
     inputs:
-      [".gitignore", ".pawl/", ".commitlintrc.json", "pawl.config.mjs", "biome.json", "wrangler.jsonc", "tsconfig.json"]
-  unused:
-    name: Knip
-    command: pnpm
-    args: [run, knip]
-    inputs: ["."]
-  doctor:
-    name: Astro Doctor
-    command: pnpm
-    args: [run, doctor]
-    inputs: ["."]
-  unit:
-    name: Repository and catalog tests
-    command: pnpm
-    args: [run, test:ci]
-  types:
-    name: Astro type checking
-    command: pnpm
-    args: [run, check]
+      - .gitignore
+      - .pawl/
+      - .commitlintrc.json
+      - pawl.config.mjs
+      - biome.json
+      - wrangler.jsonc
+      - tsconfig.json
+    run: [pnpm, run, lint:config]
+  unused: { name: Knip, inputs: [.], run: [pnpm, run, knip] }
+  doctor: { name: Astro Doctor, inputs: [.], run: [pnpm, run, doctor] }
+  unit: { name: Repository and catalog tests, run: [pnpm, run, test:ci] }
+  types: { name: Astro type checking, run: [pnpm, run, check] }
   # The tests compare the checked-in manifest before the build regenerates it.
   # Astro check and build both write generated types. Never reuse a missing dist.
   site:
-    name: Build, metadata, privacy and browsers
-    command: pnpm
-    args: [run, ci:check, --site]
+    name: "Build, metadata, privacy and browsers"
     depends_on: [unit, types]
     timeout_seconds: 1200
+    run: [pnpm, run, ci:check, --site]
   # The build already gates on this audit. This task reports every finding by route and runs in
   # about a second, so a failure names the page instead of a build log.
   og-audit:
@@ -78,42 +46,19 @@ tasks:
     name: Social image and metadata audit
     args: [--silent, exec, santi-og, audit, --config, og.audit.config.mjs, --json]
     depends_on: [site]
+# Reads .commitlintrc.json, the rules Commitprompt also follows, without starting Node.js.
 hooks:
-  commit-msg:
-    steps:
-      # Reads .commitlintrc.json, the rules Commitprompt also follows, without starting Node.js.
-      - name: Validate commit message
-        command: quality
-        args: [commit, check]
-        pass_hook_args: true
   pre-commit:
-    steps:
-      - name: Check staged files
-        command: pnpm
-        args: [run, check:staged]
-  pre-pull:
-    steps:
-      - name: Check local changes for whitespace errors
-        command: git
-        args: [diff, --check, HEAD, --]
+    - { name: Check staged files, run: [pnpm, run, check:staged] }
   pre-push:
-    steps:
-      - uses: frozen-lockfile
-      - uses: stack-check
-      - name: Validate the deployment impact plan
-        command: quality
-        args: [impact, plan, --full]
-      - name: Install the browser binaries for this Playwright version
-        command: pnpm
-        args: [run, test:e2e:install]
-      - name: Verify the site and Lighthouse budgets
-        command: pnpm
-        args: [run, prepush]
+    - uses: frozen-lockfile
+    - uses: stack-check
+    - { name: Validate the deployment impact plan, run: [quality, impact, plan, --full] }
+    - { name: Install the browser binaries for this Playwright version, run: [pnpm, run, test:e2e:install] }
+    - { name: Verify the site and Lighthouse budgets, run: [pnpm, run, prepush] }
 release:
   repository: santi020k/stickers
-  workspace:
-    private: true
-    tag: v{version}
+  workspace: { private: true, tag: "v{version}" }
 # .github/workflows/deploy-web.yml deploys the site when it changed since its last recorded
 # deployment. Its build job qualifies and archives the site, so Quality only deploys and checks it.
 deploy:
