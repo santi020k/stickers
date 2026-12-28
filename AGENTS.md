@@ -17,6 +17,9 @@ Run commands from the repository root.
   include `public/og/` and `.og-cache.json` with the update.
 - Modo Santi and Modo dev use the retired curled mustache art and carry `"deprecated": true`. Keep them
   published and downloadable as they are, but never add stickers to them or choose them for new work.
+- Review every new or edited sticker at full size and at chat size before packaging it. Trace each arm
+  and paw to its owner, check fingers and ears, and look for duplicated or fused parts where characters
+  touch or hold objects. Recheck the exported WebP after corrections.
 - Show `/thumbs/` copies in the grid. Keep `/stickers/<id>.webp` and the archives byte for byte, because
   previews, downloads and installed packs use them.
 - Keep unrelated changes intact. Never commit secrets or include local work from `.work/`.

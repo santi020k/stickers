@@ -46,13 +46,13 @@
     "og/es/con-zero.jpg": {
       "baseDirectory": "public",
       "digest": "cd4a310990c09f2e4b45accf9da198fd7b65b3e94afb5d67fafeb7e67556a5f8",
-      "fingerprint": "3965d0a80b8a9438ae14e47cabb08572bc35f7e41f74c980ea3ed36570cab7c2",
+      "fingerprint": "ad4f382b69a1cbf71fe094f60799047b9bfb12c2a72d9bad5f4753736b6c05e1",
       "output": "og/es/con-zero.jpg"
     },
     "og/en/con-zero.jpg": {
       "baseDirectory": "public",
       "digest": "24dd30fd854dd870a3341a2152aa2c188c3fb19678a738ac6e5ee09515dc9724",
-      "fingerprint": "d36158cd5951f2590187a6248514e15286e698b6ef25b8032632d88ef99d111e",
+      "fingerprint": "53a42a587a97cb712a3913fc2eeb820ec656030252d0472523cda5cbe679ae56",
       "output": "og/en/con-zero.jpg"
     },
     "og/es/modo-apps.jpg": {
@@ -130,13 +130,13 @@
     "og/es/modo-papa.jpg": {
       "baseDirectory": "public",
       "digest": "3e7fa97408fc487d5ae7001a563bef0bc6100dfac41acfc0329ffbfc33a22988",
-      "fingerprint": "f8221a3f804f34e27b30518aa9260a1defce223ab1acdbd4f98f17fb3c903783",
+      "fingerprint": "eaf8219dc2b68f1e5371f0bf5a5746ddd54df5fdba74bdd2a159d36ddd2055aa",
       "output": "og/es/modo-papa.jpg"
     },
     "og/en/modo-papa.jpg": {
       "baseDirectory": "public",
       "digest": "a05c920b8355af67e29e76d324e3d60c4862552d2bf2865e1521b2789cd03829",
-      "fingerprint": "c6cde497a1c31eee9fa6e715d72a689487a9cba8569e49e6747843d539175656",
+      "fingerprint": "c236fd3dca8a224ffa647defb69821419e77827e46660bf5fa9ed4b27335442c",
       "output": "og/en/modo-papa.jpg"
     },
     "og/es/santi-al-dia.jpg": {
