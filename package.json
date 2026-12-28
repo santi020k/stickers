@@ -14,7 +14,7 @@
     "prebuild": "pnpm run generate:og",
     "build": "astro build",
     "postbuild": "pnpm run audit:seo && pnpm run check:privacy",
-    "check": "astro check --minimumFailingSeverity warning",
+    "check": "astro sync && node ./node_modules/typescript-7/bin/tsc --noEmit && astro check --minimumFailingSeverity warning",
     "check:og": "santi-og check --config scripts/generate-og-images.mjs",
     "check:privacy": "node scripts/check-public-privacy.mjs",
     "check:staged": "lint-staged --concurrent false",
@@ -81,6 +81,7 @@
     "lint-staged": "17.7.1",
     "sharp": "0.35.6",
     "typescript": "6.0.3",
+    "typescript-7": "npm:typescript@7.1.2",
     "vite": "8.4.6",
     "wrangler": "4.177.0"
   },
