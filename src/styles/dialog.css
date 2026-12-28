@@ -79,10 +79,6 @@ dialog.ui-dialog::backdrop {
 .chat .ui-icon {
   --ui-icon-size: 20px;
 }
-:where(#night[aria-pressed="false"]) .ui-icon:last-child,
-:where(#night[aria-pressed="true"]) .ui-icon:first-child {
-  display: none;
-}
 .chat {
   background-color: #f1ece2;
   background-image: radial-gradient(#33291b1c 1px, transparent 1px);

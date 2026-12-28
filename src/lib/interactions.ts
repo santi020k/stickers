@@ -37,6 +37,7 @@ const like = get('#like', HTMLButtonElement)
 const download = get('#save', HTMLAnchorElement)
 const feedback = get('#feedback', HTMLOutputElement)
 const copyButton = get('#copy', HTMLButtonElement)
+const copyIcon = get('#copy .ui-icon', HTMLElement)
 const next = get('#next', HTMLButtonElement)
 const prev = get('#previous', HTMLButtonElement)
 const night = get('#night', HTMLButtonElement)
@@ -146,6 +147,7 @@ function show(card: HTMLElement) {
   like.setAttribute('aria-pressed', String(saved.has(id ?? '')))
   prev.disabled = matches.length <= 1
   next.disabled = matches.length <= 1
+  copyIcon.dataset.uiLivingState = 'idle'
   feedback.value = ''
   if (!preview.open) preview.showModal()
 }
@@ -245,15 +247,21 @@ prev.addEventListener('click', () => move(-1))
 next.addEventListener('click', () => move(1))
 night.addEventListener('click', () => {
   const active = get('.chat', HTMLElement).classList.toggle('dark')
+  get('#night .ui-icon', HTMLElement).dataset.uiLivingState = active ? '1' : '0'
   night.setAttribute('aria-pressed', String(active))
 })
 async function copyLink() {
   if (!selection) return
+  const card = selection
   const url = `${location.origin + location.pathname}#sticker-${selection.dataset.id}`
   try {
     await navigator.clipboard.writeText(url)
+    if (selection !== card) return
+    copyIcon.dataset.uiLivingState = 'copied'
     feedback.value = copyButton.dataset.copied ?? url
   } catch {
+    if (selection !== card) return
+    copyIcon.dataset.uiLivingState = 'idle'
     feedback.value = url
   }
 }

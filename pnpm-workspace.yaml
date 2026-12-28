@@ -15,6 +15,11 @@ minimumReleaseAgeExclude:
   - "@santi020k/quality-win32-x64@4.7.0"
   - "@santi020k/quality@4.7.0"
   - "@santi020k/commitprompt@2.1.0"
+  - "@santi020k/lumen-astro@7.1.0"
+  - "@santi020k/lumen-core@7.1.0"
+  - "@fontsource-variable/bricolage-grotesque@6.0.1"
+  - "@fontsource-variable/caveat@6.0.1"
+  - knip@6.59.0
 overrides:
   esbuild: ^0.28.1
   fflate@0.7: ^0.7.5

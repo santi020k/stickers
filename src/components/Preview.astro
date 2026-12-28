@@ -18,8 +18,7 @@ const t = copy[lang]
   <div class="modal-bar">
     <span id="position"></span>
     <Button id="night" size="icon" variant="ghost" aria-label={t.dark} aria-pressed="false">
-      <Icon name="moon" />
-      <Icon name="sun" />
+      <Icon living={['moon', 'sun']} />
     </Button>
     <form method="dialog">
       <DialogClose type="submit" variant="ghost" size="icon" aria-label={t.close}>
@@ -66,7 +65,7 @@ const t = copy[lang]
       aria-label={t.copyLink}
       data-copied={t.copied}
     >
-      <Icon name="link" />
+      <Icon living="copy" />
     </Button>
   </div>
   <output id="feedback"></output>
