@@ -200,15 +200,15 @@
       ]
     },
     "/packs/modo-aleja/": {
-      "alt": "Modo Aleja · 21 stickers para WhatsApp",
+      "alt": "Modo Aleja · 28 stickers para WhatsApp",
       "images": [
         {
           "format": "jpg",
           "height": 630,
           "output": "og/es/modo-aleja.jpg",
           "primary": true,
-          "url": "/og/es/modo-aleja.jpg?v=9dd889f35323",
-          "version": "9dd889f35323",
+          "url": "/og/es/modo-aleja.jpg?v=e2e450cec526",
+          "version": "e2e450cec526",
           "width": 1200
         }
       ],
@@ -218,15 +218,15 @@
       ]
     },
     "/en/packs/modo-aleja/": {
-      "alt": "Modo Aleja · 21 stickers for WhatsApp",
+      "alt": "Modo Aleja · 28 stickers for WhatsApp",
       "images": [
         {
           "format": "jpg",
           "height": 630,
           "output": "og/en/modo-aleja.jpg",
           "primary": true,
-          "url": "/og/en/modo-aleja.jpg?v=25db28c03418",
-          "version": "25db28c03418",
+          "url": "/og/en/modo-aleja.jpg?v=e09ae556c1ec",
+          "version": "e09ae556c1ec",
           "width": 1200
         }
       ],
@@ -236,15 +236,15 @@
       ]
     },
     "/packs/con-aleja/": {
-      "alt": "Con Aleja · 21 stickers para WhatsApp",
+      "alt": "Con Aleja · 26 stickers para WhatsApp",
       "images": [
         {
           "format": "jpg",
           "height": 630,
           "output": "og/es/con-aleja.jpg",
           "primary": true,
-          "url": "/og/es/con-aleja.jpg?v=345f61539d25",
-          "version": "345f61539d25",
+          "url": "/og/es/con-aleja.jpg?v=fa07ee153bad",
+          "version": "fa07ee153bad",
           "width": 1200
         }
       ],
@@ -254,15 +254,15 @@
       ]
     },
     "/en/packs/con-aleja/": {
-      "alt": "Con Aleja · 21 stickers for WhatsApp",
+      "alt": "Con Aleja · 26 stickers for WhatsApp",
       "images": [
         {
           "format": "jpg",
           "height": 630,
           "output": "og/en/con-aleja.jpg",
           "primary": true,
-          "url": "/og/en/con-aleja.jpg?v=925fa3bebb5a",
-          "version": "925fa3bebb5a",
+          "url": "/og/en/con-aleja.jpg?v=b683ab78dcbc",
+          "version": "b683ab78dcbc",
           "width": 1200
         }
       ],
@@ -272,15 +272,15 @@
       ]
     },
     "/packs/modo-papa/": {
-      "alt": "Modo papá · 21 stickers para WhatsApp",
+      "alt": "Modo papá · 26 stickers para WhatsApp",
       "images": [
         {
           "format": "jpg",
           "height": 630,
           "output": "og/es/modo-papa.jpg",
           "primary": true,
-          "url": "/og/es/modo-papa.jpg?v=71b386f73268",
-          "version": "71b386f73268",
+          "url": "/og/es/modo-papa.jpg?v=83321af65adf",
+          "version": "83321af65adf",
           "width": 1200
         }
       ],
@@ -290,19 +290,55 @@
       ]
     },
     "/en/packs/modo-papa/": {
-      "alt": "Modo papá · 21 stickers for WhatsApp",
+      "alt": "Modo papá · 26 stickers for WhatsApp",
       "images": [
         {
           "format": "jpg",
           "height": 630,
           "output": "og/en/modo-papa.jpg",
           "primary": true,
-          "url": "/og/en/modo-papa.jpg?v=e7c41fa126e0",
-          "version": "e7c41fa126e0",
+          "url": "/og/en/modo-papa.jpg?v=b801770f17d9",
+          "version": "b801770f17d9",
           "width": 1200
         }
       ],
       "pathname": "/en/packs/modo-papa/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/packs/santi-al-dia/": {
+      "alt": "Santi al día · 15 stickers para WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/es/santi-al-dia.jpg",
+          "primary": true,
+          "url": "/og/es/santi-al-dia.jpg?v=e891d31bf2c5",
+          "version": "e891d31bf2c5",
+          "width": 1200
+        }
+      ],
+      "pathname": "/packs/santi-al-dia/",
+      "schemaTypes": [
+        "CollectionPage"
+      ]
+    },
+    "/en/packs/santi-al-dia/": {
+      "alt": "Santi al día · 15 stickers for WhatsApp",
+      "images": [
+        {
+          "format": "jpg",
+          "height": 630,
+          "output": "og/en/santi-al-dia.jpg",
+          "primary": true,
+          "url": "/og/en/santi-al-dia.jpg?v=e13d276c84c1",
+          "version": "e13d276c84c1",
+          "width": 1200
+        }
+      ],
+      "pathname": "/en/packs/santi-al-dia/",
       "schemaTypes": [
         "CollectionPage"
       ]

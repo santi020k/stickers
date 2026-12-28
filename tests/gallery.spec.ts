@@ -108,12 +108,12 @@ for (const lang of ['es', 'en'] as const) {
     await page.keyboard.press('ArrowLeft')
     await expect(dialog.locator('#position')).toHaveText(`${all.length} / ${all.length}`)
     await dialog.getByRole('button', { name: t.next }).click()
-    await expect(dialog.locator('#picture img')).toHaveAttribute('src', '/stickers/quiubo.webp')
+    await expect(dialog.locator('#picture img')).toHaveAttribute('src', '/stickers/santi-que-mas-pues.webp')
     const [download] = await Promise.all([
       page.waitForEvent('download'),
       dialog.getByRole('link', { name: t.save }).click()
     ])
-    expect(download.suggestedFilename()).toBe('santi020k-quiubo.webp')
+    expect(download.suggestedFilename()).toBe('santi020k-santi-que-mas-pues.webp')
     await page.keyboard.press('Escape')
     await expect(dialog).not.toBeVisible()
     await page.goto(`${home(lang)}#sticker-tengo-otra-idea`)
@@ -150,8 +150,12 @@ for (const lang of ['es', 'en'] as const) {
     await page.goto(home(lang))
     const search = page.getByRole('searchbox')
     const results = page.locator('.tile:visible')
+    await search.fill('Santi al dia')
+    await expect(page.locator('[data-pack="Santi al día"]:visible')).toHaveCount(15)
+    await search.fill(lang === 'es' ? 'parce' : 'dude')
+    await expect(page.locator('[data-id="santi-parce"]')).toBeVisible()
     await search.fill('Santi020k')
-    await expect(results).toHaveCount(174)
+    await expect(results).toHaveCount(206)
     await page.getByRole('button', { name: 'Dev', exact: true }).click()
     await expect(results).toHaveCount(39)
     await expect(page.locator('[data-pack="Zero"]:visible')).toHaveCount(3)
@@ -213,16 +217,18 @@ for (const lang of ['es', 'en'] as const) {
     const results = page.locator('.tile:visible')
     const baby = lang === 'es' ? 'bebé' : 'baby'
     await search.fill(baby)
-    await expect(results).toHaveCount(14)
+    await expect(results).toHaveCount(19)
     await expect(page.locator('[data-pack="Modo apps"]:visible')).toHaveCount(1)
     await expect(page.locator('[data-pack="Con Aleja"]:visible')).toHaveCount(2)
-    await expect(page.locator('[data-pack="Modo papá"]:visible')).toHaveCount(11)
+    await expect(page.locator('[data-pack="Modo papá"]:visible')).toHaveCount(16)
+    await expect(page.locator('[data-id="cambio-de-panal"]:visible')).toHaveCount(0)
+    await expect(page.locator('[data-id="necesito-refuerzos"]:visible')).toHaveCount(0)
     await search.fill('Aleja')
-    await expect(results).toHaveCount(42)
+    await expect(results).toHaveCount(54)
     await Array.fromAsync(
       [
-        ['Modo Aleja', 21],
-        ['Con Aleja', 21]
+        ['Modo Aleja', 28],
+        ['Con Aleja', 26]
       ] as const,
       async ([name, count]) => {
         await search.fill(name)
@@ -234,10 +240,10 @@ for (const lang of ['es', 'en'] as const) {
     await expect(results).toHaveCount(2)
     await expect(page.locator('[data-pack="Con Aleja"]:visible')).toHaveCount(2)
     await search.fill('modo papa')
-    await expect(results).toHaveCount(21)
-    await expect(page.locator('[data-pack="Modo papá"]:visible')).toHaveCount(21)
+    await expect(results).toHaveCount(26)
+    await expect(page.locator('[data-pack="Modo papá"]:visible')).toHaveCount(26)
     await search.fill(`modo papa ${baby}`)
-    await expect(results).toHaveCount(11)
+    await expect(results).toHaveCount(16)
     await page.locator('[data-id="somos-dos"] .sticker').click()
     await expect(page.locator('#source')).toHaveAttribute('href', `${home(lang)}packs/modo-papa/`)
     await expect(page.locator('#save')).toHaveAttribute('download', 'santi020k-somos-dos.webp')
@@ -350,7 +356,9 @@ test('the gallery shows small copies and opens the original sticker', async ({ p
   await page.goto('/')
   const image = page.locator('.sticker img').first()
   await expect(image).toHaveJSProperty('complete', true)
-  expect(await image.evaluate((el: HTMLImageElement) => el.currentSrc)).toMatch(/\/thumbs\/(?:192|384)\/quiubo\.webp$/u)
+  expect(await image.evaluate((el: HTMLImageElement) => el.currentSrc)).toMatch(
+    /\/thumbs\/(?:192|384)\/santi-que-mas-pues\.webp$/u
+  )
   await Promise.all(
     all.flatMap(sticker =>
       thumbnailSizes.map(async size => {

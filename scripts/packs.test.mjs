@@ -43,7 +43,8 @@ test('El Culto contains 47 individually addressable stickers across three packs'
   )
   const additions = collection.flatMap(pack => (pack.extra ? [pack.stickers.length - pack.extra.start] : []))
   assert.deepEqual(additions, [9])
-  assert.equal(packs.flatMap(pack => pack.stickers).length, 221)
+  assert.equal(packs.length, 14)
+  assert.equal(packs.flatMap(pack => pack.stickers).length, 253)
   const ids = packs.flatMap(pack => pack.stickers.map(sticker => sticker.id))
   assert.equal(ids.length, new Set(ids).size)
 })
@@ -58,9 +59,10 @@ test('Santi020k packs have distinct tray icons and the expected sticker counts',
       ['modo-ci', 13],
       ['la-manada', 13],
       ['noah', 13],
-      ['modo-aleja', 21],
-      ['con-aleja', 21],
-      ['modo-papa', 21],
+      ['modo-aleja', 28],
+      ['con-aleja', 26],
+      ['modo-papa', 26],
+      ['santi-al-dia', 15],
       ['modo-santi', 21],
       ['modo-dev', 21]
     ]
@@ -78,6 +80,18 @@ test('only the two mustache packs are retired from future updates', () => {
   assert.deepEqual(
     packs.filter(pack => pack.deprecated).map(pack => pack.id),
     ['modo-santi', 'modo-dev']
+  )
+})
+
+test('retired reactions keep their direct downloads outside the active catalog', async () => {
+  const ids = new Set(packs.flatMap(pack => pack.stickers.map(sticker => sticker.id)))
+  const removed = ['mi-turno', 'modo-zombi', 'mis-amores', 'aleja-te-adoro', 'te-lo-dije', 'sin-peleas', 'todo-tuyo']
+  await Promise.all(
+    removed.map(async id => {
+      assert.ok(!ids.has(id), id)
+      const image = await sharp(`public/stickers/${id}.webp`).metadata()
+      assert.deepEqual([image.width, image.height, image.format], [512, 512, 'webp'], id)
+    })
   )
 })
 

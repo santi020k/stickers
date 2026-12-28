@@ -829,8 +829,8 @@
     "project": "Santi020k",
     "color": "periwinkle",
     "cover": ["aleja-holaaa", "aleja-aja"],
-    "es": "Aleja saluda con un «¡Holaaa!», pide el resto del chisme, dice «Ya casi» mientras se pinta los labios y te pide que la llamés.",
-    "en": "Aleja says “Heyyy!”, asks for the rest of the story, promises she’s almost ready while she puts on lipstick and tells you to call her.",
+    "es": "Aleja saluda con un «¡Holaaa!», pide el resto del chisme y avisa cuando llega.",
+    "en": "Aleja says “Heyyy!”, asks for the rest of the story and lets you know when she arrives.",
     "extra": null,
     "topics": [],
     "stickers": [
@@ -989,17 +989,6 @@
         }
       },
       {
-        "id": "aleja-te-adoro",
-        "es": "Te adoro",
-        "en": "I adore you",
-        "mood": "social",
-        "keywords": "beso amor corazón cariño ternura kiss love heart adore sweet",
-        "prompt": {
-          "es": "Te dejé un postre en la nevera.",
-          "en": "I left you dessert in the fridge."
-        }
-      },
-      {
         "id": "aleja-que-rabia",
         "es": "¡Qué rabia!",
         "en": "I’m fuming!",
@@ -1064,6 +1053,94 @@
           "es": "Tengo un chisme larguísimo.",
           "en": "I’ve got a really long story to tell you."
         }
+      },
+      {
+        "id": "aleja-perdon",
+        "es": "Perdón",
+        "en": "Sorry",
+        "mood": "social",
+        "keywords": "perdón disculpa lo siento arrepentida ojitos sorry apology my bad",
+        "prompt": {
+          "es": "Me dejaste en visto toda la tarde.",
+          "en": "You left me on read all afternoon."
+        }
+      },
+      {
+        "id": "aleja-gracias",
+        "es": "¡Gracias!",
+        "en": "Thank you!",
+        "mood": "social",
+        "keywords": "gracias agradecida cariño corazón thanks thank you grateful heart",
+        "prompt": {
+          "es": "Te guardé el último pedazo de torta.",
+          "en": "I saved you the last slice of cake."
+        }
+      },
+      {
+        "id": "aleja-queee",
+        "es": "¿Quéee?",
+        "en": "Whaaat?",
+        "mood": "meme",
+        "keywords": "qué sorpresa asombro chisme boca abierta what surprised shocked jaw drop",
+        "prompt": {
+          "es": "Se casan en dos meses.",
+          "en": "They’re getting married in two months."
+        }
+      },
+      {
+        "id": "aleja-ya-llegue",
+        "es": "Ya llegué",
+        "en": "I’m here",
+        "mood": "plans",
+        "keywords": "llegué llegada aquí estoy afuera arrived here made it outside",
+        "prompt": {
+          "es": "¿Dónde estás? Ya nos dieron la mesa.",
+          "en": "Where are you? We already got a table."
+        }
+      },
+      {
+        "id": "aleja-no-entendi",
+        "es": "No entendí",
+        "en": "I don’t get it",
+        "mood": "no",
+        "keywords": "duda perdida pregunta explicame otra vez huh lost puzzled question again",
+        "prompt": {
+          "es": "Te mandé el plan en tres audios.",
+          "en": "I sent you the plan in three voice notes."
+        }
+      },
+      {
+        "id": "aleja-me-avisas",
+        "es": "Me avisás",
+        "en": "Let me know",
+        "mood": "plans",
+        "keywords": "avisar aviso mensaje celular pendiente let me know text message phone",
+        "prompt": {
+          "es": "Creo que salgo temprano del trabajo.",
+          "en": "I think I’ll get off work early."
+        }
+      },
+      {
+        "id": "aleja-obvio-reina",
+        "es": "Obvio reina",
+        "en": "Obviously, queen",
+        "mood": "yes",
+        "keywords": "obvio claro sí reina segura yes of course queen sure",
+        "prompt": {
+          "es": "¿Vas a venir a mi cumpleaños?",
+          "en": "Are you coming to my birthday?"
+        }
+      },
+      {
+        "id": "aleja-estoy-ocupada",
+        "es": "Estoy ocupada",
+        "en": "I’m busy",
+        "mood": "no",
+        "keywords": "ocupada trabajo pendientes después ahora no busy working later not now",
+        "prompt": {
+          "es": "¿Tenés un minutico?",
+          "en": "Got a sec?"
+        }
       }
     ]
   },
@@ -1073,8 +1150,8 @@
     "project": "Santi020k",
     "color": "butter",
     "cover": ["vos-y-yo", "besitos"],
-    "es": "Aleja tenía razón, Santi quiere saber el chisme y el bebé por fin se durmió. Además, brindis, plan casero y un capítulo más en pareja.",
-    "en": "Aleja was right, Santi wants the gossip and the baby’s finally asleep. Plus toasts, nights in and one more episode as a couple.",
+    "es": "Santi y Aleja confirman el plan, preguntan dónde es y brindan con el parche.",
+    "en": "Santi and Aleja count themselves in, ask where to meet and raise a toast with friends.",
     "extra": null,
     "topics": [],
     "stickers": [
@@ -1087,17 +1164,6 @@
         "prompt": {
           "es": "¿Quiénes vamos a la playa?",
           "en": "Who’s going to the beach?"
-        }
-      },
-      {
-        "id": "te-lo-dije",
-        "es": "Te lo dije",
-        "en": "I told you so",
-        "mood": "meme",
-        "keywords": "sola razón aviso advertencia dedo solo right warned finger",
-        "prompt": {
-          "es": "Al final sí necesitaba el paraguas.",
-          "en": "Turns out I did need that umbrella."
         }
       },
       {
@@ -1233,17 +1299,6 @@
         }
       },
       {
-        "id": "sin-peleas",
-        "es": "Sin peleas",
-        "en": "No fighting",
-        "mood": "social",
-        "keywords": "pareja paz amor sonrisa tregua calma couple peace sign truce smile calm",
-        "prompt": {
-          "es": "Vos elegís la película y yo la comida.",
-          "en": "You pick the movie and I’ll pick the food."
-        }
-      },
-      {
         "id": "sorpresa",
         "es": "¡Sorpresa!",
         "en": "Surprise!",
@@ -1263,17 +1318,6 @@
         "prompt": {
           "es": "La reserva era a las ocho.",
           "en": "The reservation was at eight."
-        }
-      },
-      {
-        "id": "todo-tuyo",
-        "es": "Todo tuyo",
-        "en": "All yours",
-        "mood": "social",
-        "keywords": "pareja hamburguesa gigante comida regalo compartir couple burger giant food share",
-        "prompt": {
-          "es": "Me muero del hambre.",
-          "en": "I’m starving."
         }
       },
       {
@@ -1308,6 +1352,94 @@
           "es": "¿Escucharon ese trueno?",
           "en": "Did you hear that thunder?"
         }
+      },
+      {
+        "id": "ahi-estaremos",
+        "es": "¡Ahí estaremos!",
+        "en": "We’ll be there!",
+        "mood": "plans",
+        "keywords": "pareja confirmar invitación juntos vamos couple RSVP invite together count us in",
+        "prompt": {
+          "es": "El sábado hacemos asado en la casa. ¿Vienen?",
+          "en": "We’re having a barbecue at our place on Saturday. Are you coming?"
+        }
+      },
+      {
+        "id": "no-podemos",
+        "es": "No podemos",
+        "en": "We can’t make it",
+        "mood": "no",
+        "keywords": "pareja lo sentimos ocupados otro día rechazar couple sorry busy another time decline",
+        "prompt": {
+          "es": "¿Se animan a la fiesta del viernes?",
+          "en": "Are you two up for the party on Friday?"
+        }
+      },
+      {
+        "id": "ya-vamos",
+        "es": "Ya vamos",
+        "en": "On our way",
+        "mood": "plans",
+        "keywords": "pareja camino salir llegar afán couple heading out coming hurry",
+        "prompt": {
+          "es": "Ya estamos todos en la mesa.",
+          "en": "Everyone’s already at the table."
+        }
+      },
+      {
+        "id": "a-que-hora",
+        "es": "¿A qué hora?",
+        "en": "What time?",
+        "mood": "plans",
+        "keywords": "pareja hora plan pregunta cuándo couple time plan question when",
+        "prompt": {
+          "es": "Mañana hacemos parrillada.",
+          "en": "We’re doing a cookout tomorrow."
+        }
+      },
+      {
+        "id": "felicidades",
+        "es": "¡Felicidades!",
+        "en": "Congratulations!",
+        "mood": "celebrate",
+        "keywords": "pareja felicitar celebrar logro buena noticia couple congrats celebrate good news",
+        "prompt": {
+          "es": "¡Nos vamos a casar!",
+          "en": "We’re getting married!"
+        }
+      },
+      {
+        "id": "los-queremos",
+        "es": "Los queremos",
+        "en": "We love you guys",
+        "mood": "social",
+        "keywords": "pareja cariño amor corazón amigos familia couple love heart friends family",
+        "prompt": {
+          "es": "Gracias por cuidarnos la casa.",
+          "en": "Thanks for looking after our place."
+        }
+      },
+      {
+        "id": "nos-vemos",
+        "es": "¡Nos vemos!",
+        "en": "See you!",
+        "mood": "social",
+        "keywords": "pareja despedida adiós chao saludo couple bye goodbye wave see you",
+        "prompt": {
+          "es": "Bueno, me voy yendo.",
+          "en": "Well, I’m heading off."
+        }
+      },
+      {
+        "id": "donde-es",
+        "es": "¿Dónde es?",
+        "en": "Where is it?",
+        "mood": "plans",
+        "keywords": "pareja dirección ubicación lugar pregunta couple address location place where",
+        "prompt": {
+          "es": "Ya les mandé la invitación.",
+          "en": "I just sent you the invitation."
+        }
       }
     ]
   },
@@ -1317,8 +1449,8 @@
     "project": "Santi020k",
     "color": "aqua",
     "cover": ["somos-dos", "dormir"],
-    "es": "Santi y su bebé llevan corbatines a juego. Once reacciones juntos y diez de papá a punta de café.",
-    "en": "Eleven reactions with Santi and his baby in matching bow ties, plus ten from a dad running on coffee.",
+    "es": "Santi y su bebé, de los primeros pasos al «Ya comió». Dieciséis reacciones juntos y diez de papá a punta de café.",
+    "en": "Santi and his baby, from first steps to “He’s eaten”. Sixteen reactions together, plus ten from a dad running on coffee.",
     "extra": null,
     "topics": [],
     "stickers": [
@@ -1433,17 +1565,6 @@
         }
       },
       {
-        "id": "mis-amores",
-        "es": "Mis amores",
-        "en": "My loves",
-        "mood": "social",
-        "keywords": "bebé hijo abrazo amor ternura corazones familia baby son dad hug love hearts family",
-        "prompt": {
-          "es": "¿Qué es lo mejor de llegar a la casa?",
-          "en": "What’s the best part of coming home?"
-        }
-      },
-      {
         "id": "otra-foto",
         "es": "¡Otra foto!",
         "en": "One more photo!",
@@ -1488,17 +1609,6 @@
         }
       },
       {
-        "id": "mi-turno",
-        "es": "Mi turno",
-        "en": "My turn",
-        "mood": "yes",
-        "keywords": "turno mangas listo decidido ayuda dad turn sleeves ready determined help",
-        "prompt": {
-          "es": "Necesito descansar un ratico.",
-          "en": "I need a little break."
-        }
-      },
-      {
         "id": "que-hora-es",
         "es": "¿Qué hora es?",
         "en": "What time is it?",
@@ -1532,17 +1642,6 @@
         }
       },
       {
-        "id": "modo-zombi",
-        "es": "Modo zombi",
-        "en": "Zombie mode",
-        "mood": "meme",
-        "keywords": "cansancio ojeras sueño trasnocho agotado gafas torcidas dad tired dark circles exhausted sleepless",
-        "prompt": {
-          "es": "¿Cómo te fue anoche?",
-          "en": "How was last night?"
-        }
-      },
-      {
         "id": "que-orgullo",
         "es": "¡Qué orgullo!",
         "en": "So proud!",
@@ -1551,6 +1650,272 @@
         "prompt": {
           "es": "¡Ya dio sus primeros pasos!",
           "en": "He took his first steps!"
+        }
+      },
+      {
+        "id": "todo-bajo-control",
+        "es": "Todo bajo control",
+        "en": "Everything’s under control",
+        "mood": "yes",
+        "keywords": "bebé hijo tranquilo calma listo solos baby son dad calm got it",
+        "prompt": {
+          "es": "¿Cómo vas solo con el niño?",
+          "en": "How are you doing on your own with the little one?"
+        }
+      },
+      {
+        "id": "cambio-de-panal",
+        "es": "Cambio de pañal",
+        "en": "Diaper change",
+        "mood": "meme",
+        "keywords": "pañal cambio turno olor dad diaper change duty smell",
+        "prompt": {
+          "es": "¿Quién se encarga de este?",
+          "en": "Who’s taking this one?"
+        }
+      },
+      {
+        "id": "no-hagan-ruido",
+        "es": "No hagan ruido",
+        "en": "Keep it down",
+        "mood": "no",
+        "keywords": "bebé hijo silencio dormido siesta baby son dad quiet asleep nap",
+        "prompt": {
+          "es": "¡Ya llegamos con la torta!",
+          "en": "We’re here with the cake!"
+        }
+      },
+      {
+        "id": "primeros-pasos",
+        "es": "¡Primeros pasos!",
+        "en": "First steps!",
+        "mood": "celebrate",
+        "keywords": "bebé hijo caminar pasos logro orgullo familia baby son dad walking steps milestone proud family",
+        "prompt": {
+          "es": "¿Qué fue lo mejor de hoy?",
+          "en": "What was the best part of today?"
+        }
+      },
+      {
+        "id": "salimos-tarde",
+        "es": "Salimos tarde",
+        "en": "Running behind",
+        "mood": "plans",
+        "keywords": "bebé hijo tarde salir afán hora baby son dad late leaving hurry time",
+        "prompt": {
+          "es": "¿A qué hora llegan?",
+          "en": "What time are you getting here?"
+        }
+      },
+      {
+        "id": "necesito-refuerzos",
+        "es": "Necesito refuerzos",
+        "en": "Send backup",
+        "mood": "social",
+        "keywords": "ayuda auxilio refuerzos cansancio agotado dad help backup tired exhausted SOS",
+        "prompt": {
+          "es": "¿Cómo va la noche?",
+          "en": "How’s the night going?"
+        }
+      },
+      {
+        "id": "ya-comio",
+        "es": "Ya comió",
+        "en": "He’s eaten",
+        "mood": "yes",
+        "keywords": "bebé hijo comida almuerzo lleno baby son dad food lunch fed full",
+        "prompt": {
+          "es": "¿El niño ya almorzó?",
+          "en": "Has the little one had lunch?"
+        }
+      },
+      {
+        "id": "hoy-no-salgo",
+        "es": "Hoy no salgo",
+        "en": "Staying in tonight",
+        "mood": "no",
+        "keywords": "bebé hijo casa plan casero quedarse baby son dad home night in staying in",
+        "prompt": {
+          "es": "¿Vamos por unas cervezas?",
+          "en": "Want to go out for a beer?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "santi-al-dia",
+    "name": "Santi al día",
+    "project": "Santi020k",
+    "color": "lilac",
+    "cover": ["santi-dale", "santi-que-mas-pues"],
+    "es": "Con gafas y camiseta negra, Santi tiene una respuesta para cada hora del día, desde «¿Qué más pues?» hasta «Buenas noches».",
+    "en": "Santi’s in his black crewneck and glasses with replies for any time of day, from “What’s up?” to “Good night”.",
+    "extra": null,
+    "topics": [],
+    "stickers": [
+      {
+        "id": "santi-dale",
+        "es": "Dale",
+        "en": "Sure",
+        "mood": "yes",
+        "keywords": "dale sí listo acuerdo gafas mechón rubio barba corta camiseta negra yes okay glasses blond streak goatee black crewneck",
+        "prompt": {
+          "es": "¿Pedimos arepas para la comida?",
+          "en": "Should we get arepas for dinner?"
+        }
+      },
+      {
+        "id": "santi-listo",
+        "es": "Listo",
+        "en": "Done",
+        "mood": "yes",
+        "keywords": "listo hecho terminado gafas mechón rubio barba corta camiseta negra done ready finished glasses blond streak goatee black crewneck",
+        "prompt": {
+          "es": "¿Ya me mandaste el archivo?",
+          "en": "Did you send me the file yet?"
+        }
+      },
+      {
+        "id": "santi-gracias",
+        "es": "Gracias",
+        "en": "Thanks",
+        "mood": "social",
+        "keywords": "gracias agradecido gafas mechón rubio barba corta camiseta negra thank you thanks grateful glasses blond streak goatee black crewneck",
+        "prompt": {
+          "es": "Te dejé las llaves con el portero.",
+          "en": "I left the keys with the doorman."
+        }
+      },
+      {
+        "id": "santi-entendido",
+        "es": "Entendido",
+        "en": "Got it",
+        "mood": "yes",
+        "keywords": "entendido copiado claro gafas mechón rubio barba corta camiseta negra understood clear roger glasses blond streak goatee black crewneck",
+        "prompt": {
+          "es": "Mañana entrás a las nueve, no a las diez.",
+          "en": "Tomorrow you start at nine, not ten."
+        }
+      },
+      {
+        "id": "santi-voy",
+        "es": "Voy",
+        "en": "Coming",
+        "mood": "plans",
+        "keywords": "voy ya voy camino salir gafas mechón rubio barba corta camiseta negra coming on my way heading glasses blond streak goatee black crewneck",
+        "prompt": {
+          "es": "Te estamos esperando abajo.",
+          "en": "We’re waiting for you downstairs."
+        }
+      },
+      {
+        "id": "santi-ya-llegue",
+        "es": "Ya llegué",
+        "en": "I’m here",
+        "mood": "plans",
+        "keywords": "llegué llegada aquí estoy afuera gafas mechón rubio barba corta camiseta negra arrived here made it outside glasses blond streak goatee black crewneck",
+        "prompt": {
+          "es": "Avisame cuando estés afuera.",
+          "en": "Let me know when you’re outside."
+        }
+      },
+      {
+        "id": "santi-que-mas-pues",
+        "es": "¿Qué más pues?",
+        "en": "What’s up?",
+        "mood": "social",
+        "keywords": "hola saludo buenas cómo vas gafas mechón rubio barba corta camiseta negra hey hello hi greeting glasses blond streak goatee black crewneck",
+        "prompt": {
+          "es": "Tanto tiempo sin hablar.",
+          "en": "Long time no talk."
+        }
+      },
+      {
+        "id": "santi-parce",
+        "es": "Parce…",
+        "en": "Dude…",
+        "mood": "meme",
+        "keywords": "parce parcero amigo en serio increíble gafas mechón rubio barba corta camiseta negra dude bro seriously glasses blond streak goatee black crewneck",
+        "prompt": {
+          "es": "Se me quedaron las boletas en la casa.",
+          "en": "I left the tickets at home."
+        }
+      },
+      {
+        "id": "santi-todo-bien",
+        "es": "Todo bien",
+        "en": "All good",
+        "mood": "social",
+        "keywords": "todo bien tranquilo calma gafas mechón rubio barba corta camiseta negra all good no worries fine glasses blond streak goatee black crewneck",
+        "prompt": {
+          "es": "Perdón, se me pasó contestarte.",
+          "en": "Sorry, I forgot to reply."
+        }
+      },
+      {
+        "id": "santi-que-pena",
+        "es": "Qué pena",
+        "en": "My bad",
+        "mood": "social",
+        "keywords": "pena disculpa vergüenza perdón gafas mechón rubio barba corta camiseta negra sorry my bad embarrassed glasses blond streak goatee black crewneck",
+        "prompt": {
+          "es": "Llevamos media hora esperándote.",
+          "en": "We’ve been waiting for you for half an hour."
+        }
+      },
+      {
+        "id": "santi-nos-vemos",
+        "es": "Nos vemos",
+        "en": "See you",
+        "mood": "social",
+        "keywords": "despedida adiós chao gafas mechón rubio barba corta camiseta negra bye goodbye see you later glasses blond streak goatee black crewneck",
+        "prompt": {
+          "es": "Bueno, me voy a trabajar.",
+          "en": "Okay, I’m off to work."
+        }
+      },
+      {
+        "id": "santi-buenas-noches",
+        "es": "Buenas noches",
+        "en": "Good night",
+        "mood": "social",
+        "keywords": "noche dormir sueño descanso gafas mechón rubio barba corta camiseta negra night sleep bedtime glasses blond streak goatee black crewneck",
+        "prompt": {
+          "es": "Mañana te cuento cómo me fue.",
+          "en": "I’ll tell you how it went tomorrow."
+        }
+      },
+      {
+        "id": "santi-como-asi",
+        "es": "¿Cómo así?",
+        "en": "Wait, what?",
+        "mood": "no",
+        "keywords": "cómo así duda sorpresa pregunta gafas mechón rubio barba corta camiseta negra wait what huh surprised glasses blond streak goatee black crewneck",
+        "prompt": {
+          "es": "Cancelaron el vuelo y nos pasaron para el martes.",
+          "en": "They canceled the flight and moved us to Tuesday."
+        }
+      },
+      {
+        "id": "santi-de-acuerdo",
+        "es": "De acuerdo",
+        "en": "Agreed",
+        "mood": "yes",
+        "keywords": "acuerdo trato sí gafas mechón rubio barba corta camiseta negra agreed deal okay glasses blond streak goatee black crewneck",
+        "prompt": {
+          "es": "Vos cocinás y yo lavo los platos.",
+          "en": "You cook and I’ll do the dishes."
+        }
+      },
+      {
+        "id": "santi-buen-dia",
+        "es": "Buen día",
+        "en": "Good morning",
+        "mood": "social",
+        "keywords": "buenos días mañana saludo despertar gafas mechón rubio barba corta camiseta negra good morning greeting glasses blond streak goatee black crewneck",
+        "prompt": {
+          "es": "¿Cómo amaneciste?",
+          "en": "How did you sleep?"
         }
       }
     ]

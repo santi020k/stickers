@@ -69,39 +69,51 @@
     },
     "og/es/modo-aleja.jpg": {
       "baseDirectory": "public",
-      "digest": "41e2607b96e0c3d355336a4541a6be3387e688d7fdf699416021733eb964a96b",
-      "fingerprint": "9dd889f35323df2c8bb8cfc2d6a5416157f15a46698bb031b1e894bce9bbc6d9",
+      "digest": "bcb55d1845acdcae7f5efca473c5723e5855750e509ebfd09c6afc74d04bc115",
+      "fingerprint": "e2e450cec5268027eb01578c335cd64237c0387539968513707af03f7dc0b09a",
       "output": "og/es/modo-aleja.jpg"
     },
     "og/en/modo-aleja.jpg": {
       "baseDirectory": "public",
-      "digest": "eeac9717af4102ab1c6443ea28cc4954e6611c29903b2c8337131f824133b785",
-      "fingerprint": "25db28c034182e0c0558218fcd140d4a00c49ddf3a6837479993262341aae938",
+      "digest": "19a0c0263dfbffa2fe8255f8dd9b5b5ebed104b8a134e5d1add83e54685d5d70",
+      "fingerprint": "e09ae556c1ec36d770a381b92dbc60f4ddfc007d96ad8ad3366e489514063e0f",
       "output": "og/en/modo-aleja.jpg"
     },
     "og/es/con-aleja.jpg": {
       "baseDirectory": "public",
-      "digest": "dcef5d220e9f0d3154bb6f29e3bfa63de4ef48e7f36f8eac843d90419b4bc992",
-      "fingerprint": "345f61539d25436f72790e64b9a6a5189e42494fd284327b2941b04245e500b5",
+      "digest": "9be231cb09bb3470d1e65ad1af1f0d9738feffa2c727204d0279ed3a98d35774",
+      "fingerprint": "fa07ee153badf211388670161aaeb4681df2b432e2b4b0428783bed48552f711",
       "output": "og/es/con-aleja.jpg"
     },
     "og/en/con-aleja.jpg": {
       "baseDirectory": "public",
-      "digest": "5184effbc59e32328202ec0f1cbd74472e3ccd57a2bbd2e6db2125b6d1a588bb",
-      "fingerprint": "925fa3bebb5a8cff12358b85be7ea9f6d93f580f3edcd20554867a0e0d2a4982",
+      "digest": "5854e9e6429bfff8ca1b90dc1aa77ab983cb3366f18d399a0679cd660802b325",
+      "fingerprint": "b683ab78dcbc9d39610d351fb79b65d7c7555a213e3721edbd0123afbfaeb754",
       "output": "og/en/con-aleja.jpg"
     },
     "og/es/modo-papa.jpg": {
       "baseDirectory": "public",
-      "digest": "dcc51d74e4deb8be15168b6cff86df08efce1a7e23528c769ee196eb1d208e87",
-      "fingerprint": "71b386f732686053494152fdc617bbdd2816e4322b14af9606236a9f25b7863d",
+      "digest": "1a637cdf612cd080c201d1af5fb37349f31100df64db02a13d45582213a9d98e",
+      "fingerprint": "83321af65adf5a4bafbeb029c29a05b21e3b061eab42057bbb78e2fc62219f38",
       "output": "og/es/modo-papa.jpg"
     },
     "og/en/modo-papa.jpg": {
       "baseDirectory": "public",
-      "digest": "0b14d006bc9a556285dd0dbd27de7a98ac880cdabdd890517a47b190e0d6c283",
-      "fingerprint": "e7c41fa126e08c801db3a58419ea1c081a1d0507ee3d2c9e86ed5f3052a35d52",
+      "digest": "761b6159944b86debdb1e2bf22336d0cfa525e1fba68175e0b21af2a8bf2a085",
+      "fingerprint": "b801770f17d971000c48dea5aa39b4cb61a2e3ad372fba3ed16dc0e2e7939ee3",
       "output": "og/en/modo-papa.jpg"
+    },
+    "og/es/santi-al-dia.jpg": {
+      "baseDirectory": "public",
+      "digest": "e837591c1d18bdac9431167d51efdfc047a58de5761e83c720a04ec8da3955cf",
+      "fingerprint": "e891d31bf2c52615118ee9ad5929d6b74bf6ab651c3d4f6bce83c6783675be8f",
+      "output": "og/es/santi-al-dia.jpg"
+    },
+    "og/en/santi-al-dia.jpg": {
+      "baseDirectory": "public",
+      "digest": "e81a1e91a5338257f814067d82e2f3fe0de6a2000f4efb19354af55de6084124",
+      "fingerprint": "e13d276c84c1ed3bd7d49495e79bc64890c034fe4b8ad9d7d681f7bbea206006",
+      "output": "og/en/santi-al-dia.jpg"
     },
     "og/es/modo-santi.jpg": {
       "baseDirectory": "public",

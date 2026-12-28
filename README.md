@@ -4,7 +4,7 @@
   </a>
 </h1>
 
-<p align="center">Browse 221 stickers, preview a reaction in a light or dark chat and download a WebP or a whole WhatsApp pack.</p>
+<p align="center">Browse 253 stickers in 14 packs, preview a reaction in a light or dark chat and download a WebP or a whole WhatsApp pack.</p>
 
 <p align="center">
   <a href="https://github.com/santi020k/stickers/actions/workflows/ci.yml"><img src="https://github.com/santi020k/stickers/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
@@ -33,9 +33,10 @@
 | Modo CI                     |       13 | [Español](https://stickers.santi020k.com/packs/modo-ci/) · [English](https://stickers.santi020k.com/en/packs/modo-ci/)                   |
 | La manada                   |       13 | [Español](https://stickers.santi020k.com/packs/la-manada/) · [English](https://stickers.santi020k.com/en/packs/la-manada/)               |
 | Noah                        |       13 | [Español](https://stickers.santi020k.com/packs/noah/) · [English](https://stickers.santi020k.com/en/packs/noah/)                         |
-| Modo Aleja                  |       21 | [Español](https://stickers.santi020k.com/packs/modo-aleja/) · [English](https://stickers.santi020k.com/en/packs/modo-aleja/)             |
-| Con Aleja                   |       21 | [Español](https://stickers.santi020k.com/packs/con-aleja/) · [English](https://stickers.santi020k.com/en/packs/con-aleja/)               |
-| Modo papá                   |       21 | [Español](https://stickers.santi020k.com/packs/modo-papa/) · [English](https://stickers.santi020k.com/en/packs/modo-papa/)               |
+| Modo Aleja                  |       28 | [Español](https://stickers.santi020k.com/packs/modo-aleja/) · [English](https://stickers.santi020k.com/en/packs/modo-aleja/)             |
+| Con Aleja                   |       26 | [Español](https://stickers.santi020k.com/packs/con-aleja/) · [English](https://stickers.santi020k.com/en/packs/con-aleja/)               |
+| Modo papá                   |       26 | [Español](https://stickers.santi020k.com/packs/modo-papa/) · [English](https://stickers.santi020k.com/en/packs/modo-papa/)               |
+| Santi al día                |       15 | [Español](https://stickers.santi020k.com/packs/santi-al-dia/) · [English](https://stickers.santi020k.com/en/packs/santi-al-dia/)         |
 | Modo Santi                  |       21 | [Español](https://stickers.santi020k.com/packs/modo-santi/) · [English](https://stickers.santi020k.com/en/packs/modo-santi/)             |
 | Modo dev                    |       21 | [Español](https://stickers.santi020k.com/packs/modo-dev/) · [English](https://stickers.santi020k.com/en/packs/modo-dev/)                 |
 | El Culto - El Dúo           |        9 | [Español](https://stickers.santi020k.com/packs/el-duo/) · [English](https://stickers.santi020k.com/en/packs/el-duo/)                     |
@@ -48,11 +49,11 @@ Modo apps brings together Lu from Lumen UI, the PostLens camera, the Between Con
 
 Modo CI follows a code change from the first bug to the final merge. Astro Doctor checks the project’s pulse, Pawl cleans up the code and Quality runs the tests. Search for each tool by name to find its reactions, five for Quality and four for each of the others, or [download all 13](public/downloads/modo-ci.wastickers).
 
-Modo Aleja features 21 solo reactions, from a wink and a blush to a pizza craving and a sleepy sigh. Con Aleja includes 17 reactions with Santi, two of Aleja on her own and two with the baby. Search for `Aleja` to find all 42 or use the pack name to narrow the results.
+Modo Aleja features 28 solo reactions, from a wink and a blush to a pizza craving, a quick “Sorry” and “I’m busy”. Con Aleja includes 23 reactions with Santi, one of Aleja on her own and two with the baby, from confirming plans to “Where is it?”. Search for `Aleja` to find all 54 or use the pack name to narrow the results.
 
-Modo papá features Santi’s glasses, blond streak and bow tie from his website portraits. Eleven stickers show him with his baby and ten show him on his own. Search for `bebé` or `baby` to find all 14 baby stickers across Modo papá, Con Aleja and Modo apps.
+Modo papá features Santi’s glasses, blond streak and bow tie from his website portraits. Sixteen stickers show him with his baby and ten show him on his own. Search for `bebé` or `baby` to find all 19 baby stickers across Modo papá, Con Aleja and Modo apps.
 
-Modo Santi covers everyday chat, from a wave to a birthday cake. Modo dev follows a developer through code reviews, merge conflicts, releases and production incidents. Search for `Santi020k` to see all ten personal packs or use the Dev filter to find Modo CI alongside team chat reactions from Santi, Zero and Lu.
+Santi al día answers everyday chat with Santi in glasses, a blond streak, a short goatee and a black crewneck, from “Buen día” and “¿Qué más pues?” to “Dale” and “Buenas noches”. Modo Santi and Modo dev keep the retired mustache art: Modo Santi covers everyday chat, from a wave to a birthday cake, and Modo dev follows a developer through code reviews, merge conflicts, releases and production incidents. Search for `Santi020k` to see all eleven personal packs or use the Dev filter to find Modo CI alongside team chat reactions from Santi, Zero and Lu.
 
 The El Culto - El Consejo page also offers **El Culto - La invocación**, a nine-sticker add-on for people who already have the original 20. The full pack includes these nine. Downloads and the installation guide work without JavaScript. Favorites stay in local browser storage.
 
