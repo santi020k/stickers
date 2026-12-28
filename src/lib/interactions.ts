@@ -90,7 +90,8 @@ const collections = onHome ? setupCollections() : undefined
 const random = get('#random', HTMLButtonElement)
 const tip = get('#empty-tip', HTMLElement)
 const defaultTip = tip.textContent
-const indexText = cards.map(card => normalize(`${card.dataset.text ?? ''} ${card.dataset.conversation ?? ''}`))
+// Match a whole query within a field. A prompt containing “con” must not turn a solo sticker into “Con Aleja”.
+const indexText = cards.map(card => [card.dataset.text, card.dataset.conversation].map(text => normalize(text ?? '')))
 let saved = readSaved()
 const params = new URLSearchParams(location.search)
 search.value = (params.get('q') ?? '').slice(0, search.maxLength)
@@ -116,12 +117,12 @@ function results() {
   tip.textContent = inRecent && !recent.length ? (tip.dataset.recent ?? '') : defaultTip
   matches = cards.filter((card, index) => {
     const active = saved.has(card.dataset.id ?? '')
-    const text = indexText[index] ?? ''
+    const fields = indexText[index] ?? []
     const byTopic = inRecent
       ? recent.includes(card.dataset.id ?? '')
       : filter === 'all' || card.dataset.topics?.split(' ').includes(filter)
     const inScope = (!isFavorites || active) && byTopic
-    card.hidden = !(inScope && terms.every(term => text.includes(term)))
+    card.hidden = !(inScope && fields.some(text => terms.every(term => text.includes(term))))
     card.querySelector('button')?.setAttribute('aria-pressed', String(active))
     return !card.hidden
   })
