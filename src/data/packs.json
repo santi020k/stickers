@@ -829,8 +829,8 @@
     "project": "Santi020k",
     "color": "periwinkle",
     "cover": ["aleja-holaaa", "aleja-aja"],
-    "es": "Aleja saluda con un «¡Holaaa!», pide el resto del chisme y dice «Ya casi» mientras se pinta los labios.",
-    "en": "Aleja says “Heyyy!”, asks for the rest of the story and promises she’s almost ready while she puts on lipstick.",
+    "es": "Aleja saluda con un «¡Holaaa!», pide el resto del chisme, dice «Ya casi» mientras se pinta los labios y te pide que la llamés.",
+    "en": "Aleja says “Heyyy!”, asks for the rest of the story, promises she’s almost ready while she puts on lipstick and tells you to call her.",
     "extra": null,
     "topics": [],
     "stickers": [
@@ -932,6 +932,138 @@
           "es": "¿Te traigo un café?",
           "en": "Want me to bring you a coffee?"
         }
+      },
+      {
+        "id": "aleja-que-pena",
+        "es": "¡Qué pena!",
+        "en": "How embarrassing!",
+        "mood": "social",
+        "keywords": "pena vergüenza sonrojada mejillas tímida ups embarrassed blushing shy oops awkward",
+        "prompt": {
+          "es": "Te vi bailando sola en la cocina.",
+          "en": "I saw you dancing by yourself in the kitchen."
+        }
+      },
+      {
+        "id": "aleja-pasa-el-dato",
+        "es": "Pasá el dato",
+        "en": "Send me the details",
+        "mood": "social",
+        "keywords": "dato información celular teléfono número dirección chisme phone number info details tip",
+        "prompt": {
+          "es": "Encontré un sitio de arepas buenísimo.",
+          "en": "I found an amazing arepa place."
+        }
+      },
+      {
+        "id": "aleja-me-urge",
+        "es": "Me urge",
+        "en": "I need it now",
+        "mood": "plans",
+        "keywords": "urgente porfa ruego súplica ojitos ya please begging pleading urgent now",
+        "prompt": {
+          "es": "Mañana te mando las fotos del viaje.",
+          "en": "I’ll send you the trip photos tomorrow."
+        }
+      },
+      {
+        "id": "aleja-cero-ganas",
+        "es": "Cero ganas",
+        "en": "Not feeling it",
+        "mood": "no",
+        "keywords": "aburrida pereza flojera desgano aburrimiento bored meh lazy unmotivated nope",
+        "prompt": {
+          "es": "¿Vamos al gimnasio a las seis?",
+          "en": "Gym at six?"
+        }
+      },
+      {
+        "id": "aleja-lo-sabia",
+        "es": "¡Lo sabía!",
+        "en": "I knew it!",
+        "mood": "meme",
+        "keywords": "razón presumida sonrisa pícara orgullo intuición smug knew right called it",
+        "prompt": {
+          "es": "Al final sí eran novios.",
+          "en": "Turns out they were dating after all."
+        }
+      },
+      {
+        "id": "aleja-te-adoro",
+        "es": "Te adoro",
+        "en": "I adore you",
+        "mood": "social",
+        "keywords": "beso amor corazón cariño ternura kiss love heart adore sweet",
+        "prompt": {
+          "es": "Te dejé un postre en la nevera.",
+          "en": "I left you dessert in the fridge."
+        }
+      },
+      {
+        "id": "aleja-que-rabia",
+        "es": "¡Qué rabia!",
+        "en": "I’m fuming!",
+        "mood": "no",
+        "keywords": "rabia enojo furia brava humo llamas ceño angry mad fuming steam furious",
+        "prompt": {
+          "es": "Se cayó el internet justo en el final de la serie.",
+          "en": "The internet cut out right at the series finale."
+        }
+      },
+      {
+        "id": "aleja-en-que-vamos",
+        "es": "¿En qué vamos?",
+        "en": "Where are we at?",
+        "mood": "plans",
+        "keywords": "duda pregunta gafas sol perdida avance puzzled question sunglasses update status",
+        "prompt": {
+          "es": "Me fui cinco minutos y el grupo tiene doscientos mensajes.",
+          "en": "I stepped away for five minutes and the group chat has two hundred messages."
+        }
+      },
+      {
+        "id": "aleja-voy-tarde",
+        "es": "Voy tarde",
+        "en": "Running late",
+        "mood": "plans",
+        "keywords": "reloj tarde afán prisa hora preocupada late watch hurry time worried",
+        "prompt": {
+          "es": "¿Ya llegaste al restaurante?",
+          "en": "Are you at the restaurant yet?"
+        }
+      },
+      {
+        "id": "aleja-divina",
+        "es": "¡Divina!",
+        "en": "Gorgeous!",
+        "mood": "social",
+        "keywords": "espejo polvera maquillaje linda bella rosado mirror makeup compact pretty gorgeous",
+        "prompt": {
+          "es": "¿Cómo me veo con este vestido?",
+          "en": "How do I look in this dress?"
+        }
+      },
+      {
+        "id": "aleja-me-dio-hambre",
+        "es": "Me dio hambre",
+        "en": "Now I’m hungry",
+        "mood": "plans",
+        "keywords": "hambre comida pizza antojo mordisco hungry food craving bite slice",
+        "prompt": {
+          "es": "Mirá este video de recetas.",
+          "en": "Check out this recipe video."
+        }
+      },
+      {
+        "id": "aleja-llamame",
+        "es": "Llamame",
+        "en": "Call me",
+        "mood": "social",
+        "keywords": "llamada llamar teléfono guiño estrellas call me phone wink stars ring",
+        "prompt": {
+          "es": "Tengo un chisme larguísimo.",
+          "en": "I’ve got a really long story to tell you."
+        }
       }
     ]
   },
@@ -941,8 +1073,8 @@
     "project": "Santi020k",
     "color": "butter",
     "cover": ["vos-y-yo", "besitos"],
-    "es": "Aleja tenía razón, Santi quiere saber el chisme y el bebé por fin se durmió.",
-    "en": "Aleja was right, Santi wants the gossip and the baby’s finally asleep.",
+    "es": "Aleja tenía razón, Santi quiere saber el chisme y el bebé por fin se durmió. Además, brindis, plan casero y un capítulo más en pareja.",
+    "en": "Aleja was right, Santi wants the gossip and the baby’s finally asleep. Plus toasts, nights in and one more episode as a couple.",
     "extra": null,
     "topics": [],
     "stickers": [
@@ -1044,6 +1176,138 @@
           "es": "¿Qué hacemos el sábado?",
           "en": "What are we doing on Saturday?"
         }
+      },
+      {
+        "id": "salud",
+        "es": "¡Salud!",
+        "en": "Cheers!",
+        "mood": "celebrate",
+        "keywords": "pareja brindis vasos gaseosa celebrar couple toast cups soda cheers",
+        "prompt": {
+          "es": "¡Me dieron el ascenso!",
+          "en": "I got the promotion!"
+        }
+      },
+      {
+        "id": "yo-invito",
+        "es": "Yo invito",
+        "en": "My treat",
+        "mood": "plans",
+        "keywords": "pareja billetera pagar cuenta sorpresa couple wallet pay bill treat surprised",
+        "prompt": {
+          "es": "¿Cuánto salió la cena?",
+          "en": "How much was dinner?"
+        }
+      },
+      {
+        "id": "plan-casero",
+        "es": "Plan casero",
+        "en": "Night in",
+        "mood": "plans",
+        "keywords": "pareja cobija sofá casa juntos acurrucados couple blanket couch home cozy together cuddle",
+        "prompt": {
+          "es": "Está lloviendo. ¿Salimos o no?",
+          "en": "It’s raining. Are we going out or not?"
+        }
+      },
+      {
+        "id": "pedimos",
+        "es": "¿Pedimos?",
+        "en": "Should we order?",
+        "mood": "plans",
+        "keywords": "pareja domicilio pizza celular antojo comida couple delivery phone order food takeout",
+        "prompt": {
+          "es": "No hay nada en la nevera.",
+          "en": "There’s nothing in the fridge."
+        }
+      },
+      {
+        "id": "ganamos",
+        "es": "¡Ganamos!",
+        "en": "We won!",
+        "mood": "celebrate",
+        "keywords": "pareja victoria confeti celebrar puños triunfo couple win victory confetti celebrate",
+        "prompt": {
+          "es": "¿Cómo les fue en la noche de trivia?",
+          "en": "How did trivia night go?"
+        }
+      },
+      {
+        "id": "sin-peleas",
+        "es": "Sin peleas",
+        "en": "No fighting",
+        "mood": "social",
+        "keywords": "pareja paz amor sonrisa tregua calma couple peace sign truce smile calm",
+        "prompt": {
+          "es": "Vos elegís la película y yo la comida.",
+          "en": "You pick the movie and I’ll pick the food."
+        }
+      },
+      {
+        "id": "sorpresa",
+        "es": "¡Sorpresa!",
+        "en": "Surprise!",
+        "mood": "celebrate",
+        "keywords": "pareja regalo gorro fiesta cumpleaños celebrar couple present party hat birthday gift",
+        "prompt": {
+          "es": "¿Por qué estaban tan callados?",
+          "en": "Why were you two so quiet?"
+        }
+      },
+      {
+        "id": "se-nos-hizo-tarde",
+        "es": "Se nos hizo tarde",
+        "en": "We’re running late",
+        "mood": "plans",
+        "keywords": "pareja reloj hora susto prisa tarde couple clock late hurry startled",
+        "prompt": {
+          "es": "La reserva era a las ocho.",
+          "en": "The reservation was at eight."
+        }
+      },
+      {
+        "id": "todo-tuyo",
+        "es": "Todo tuyo",
+        "en": "All yours",
+        "mood": "social",
+        "keywords": "pareja hamburguesa gigante comida regalo compartir couple burger giant food share",
+        "prompt": {
+          "es": "Me muero del hambre.",
+          "en": "I’m starving."
+        }
+      },
+      {
+        "id": "un-capitulo-mas",
+        "es": "Un capítulo más",
+        "en": "One more episode",
+        "mood": "plans",
+        "keywords": "pareja serie televisión control crispetas maratón couple series TV remote binge movie snacks",
+        "prompt": {
+          "es": "Ya es la una de la mañana.",
+          "en": "It’s already one in the morning."
+        }
+      },
+      {
+        "id": "te-amo",
+        "es": "Te amo",
+        "en": "I love you",
+        "mood": "social",
+        "keywords": "pareja beso mejilla amor corazones cariño couple kiss cheek love hearts",
+        "prompt": {
+          "es": "Gracias por recogerme.",
+          "en": "Thanks for picking me up."
+        }
+      },
+      {
+        "id": "que-susto",
+        "es": "¡Qué susto!",
+        "en": "That was scary!",
+        "mood": "meme",
+        "keywords": "pareja susto miedo abrazo grito sorpresa couple scared fright hug scream",
+        "prompt": {
+          "es": "¿Escucharon ese trueno?",
+          "en": "Did you hear that thunder?"
+        }
       }
     ]
   },
@@ -1053,8 +1317,8 @@
     "project": "Santi020k",
     "color": "aqua",
     "cover": ["somos-dos", "dormir"],
-    "es": "Santi y su bebé llevan corbatines a juego. Cinco reacciones juntos y cuatro de papá a punta de café.",
-    "en": "Five reactions with Santi and his baby in matching bow ties, plus four from a dad running on coffee.",
+    "es": "Santi y su bebé llevan corbatines a juego. Once reacciones juntos y diez de papá a punta de café.",
+    "en": "Eleven reactions with Santi and his baby in matching bow ties, plus ten from a dad running on coffee.",
     "extra": null,
     "topics": [],
     "stickers": [
@@ -1156,6 +1420,138 @@
           "es": "¿Ya comió el bebé?",
           "en": "Has the baby eaten yet?"
         }
+      },
+      {
+        "id": "sonrio",
+        "es": "¡Sonrió!",
+        "en": "He smiled!",
+        "mood": "celebrate",
+        "keywords": "bebé hijo sonrisa feliz orgullo familia baby son dad smile happy proud family",
+        "prompt": {
+          "es": "¿Cómo amaneció el niño?",
+          "en": "How’s the little one this morning?"
+        }
+      },
+      {
+        "id": "mis-amores",
+        "es": "Mis amores",
+        "en": "My loves",
+        "mood": "social",
+        "keywords": "bebé hijo abrazo amor ternura corazones familia baby son dad hug love hearts family",
+        "prompt": {
+          "es": "¿Qué es lo mejor de llegar a la casa?",
+          "en": "What’s the best part of coming home?"
+        }
+      },
+      {
+        "id": "otra-foto",
+        "es": "¡Otra foto!",
+        "en": "One more photo!",
+        "mood": "social",
+        "keywords": "bebé hijo selfie foto celular orgullo baby son dad photo phone proud",
+        "prompt": {
+          "es": "Ya tenés como mil fotos del niño.",
+          "en": "You already have about a thousand photos of him."
+        }
+      },
+      {
+        "id": "de-paseo",
+        "es": "De paseo",
+        "en": "Out for a stroll",
+        "mood": "plans",
+        "keywords": "bebé hijo gafas sol paseo salir baby son dad sunglasses stroll outing sunny",
+        "prompt": {
+          "es": "¿Qué van a hacer este domingo?",
+          "en": "What are you two up to this Sunday?"
+        }
+      },
+      {
+        "id": "mi-clon",
+        "es": "Mi clon",
+        "en": "My mini-me",
+        "mood": "meme",
+        "keywords": "bebé hijo lengua igualito parecido risa baby son dad tongue lookalike mini me silly",
+        "prompt": {
+          "es": "¡Es igualito a vos!",
+          "en": "He looks just like you!"
+        }
+      },
+      {
+        "id": "a-dormir",
+        "es": "¡A dormir!",
+        "en": "Bedtime!",
+        "mood": "social",
+        "keywords": "bebé hijo dormido cobija luna noche siesta baby son dad asleep blanket moon night bedtime",
+        "prompt": {
+          "es": "¿Por qué tanto silencio por allá?",
+          "en": "Why so quiet over there?"
+        }
+      },
+      {
+        "id": "mi-turno",
+        "es": "Mi turno",
+        "en": "My turn",
+        "mood": "yes",
+        "keywords": "turno mangas listo decidido ayuda dad turn sleeves ready determined help",
+        "prompt": {
+          "es": "Necesito descansar un ratico.",
+          "en": "I need a little break."
+        }
+      },
+      {
+        "id": "que-hora-es",
+        "es": "¿Qué hora es?",
+        "en": "What time is it?",
+        "mood": "meme",
+        "keywords": "despertador reloj madrugada cansancio sueño trasnocho dad alarm clock tired exhausted night",
+        "prompt": {
+          "es": "¿Te desperté?",
+          "en": "Did I wake you?"
+        }
+      },
+      {
+        "id": "lo-logre",
+        "es": "¡Lo logré!",
+        "en": "I did it!",
+        "mood": "celebrate",
+        "keywords": "chupo chupete logro victoria éxito encontrado dad pacifier found win success",
+        "prompt": {
+          "es": "¿Encontraste el chupo?",
+          "en": "Did you find the pacifier?"
+        }
+      },
+      {
+        "id": "falta-poco",
+        "es": "Falta poco",
+        "en": "Almost there",
+        "mood": "social",
+        "keywords": "paciencia espera ánimo casi pronto dedos dad patience wait almost soon hang in there",
+        "prompt": {
+          "es": "¿Cuándo volvemos a dormir de corrido?",
+          "en": "When do we get to sleep through the night again?"
+        }
+      },
+      {
+        "id": "modo-zombi",
+        "es": "Modo zombi",
+        "en": "Zombie mode",
+        "mood": "meme",
+        "keywords": "cansancio ojeras sueño trasnocho agotado gafas torcidas dad tired dark circles exhausted sleepless",
+        "prompt": {
+          "es": "¿Cómo te fue anoche?",
+          "en": "How was last night?"
+        }
+      },
+      {
+        "id": "que-orgullo",
+        "es": "¡Qué orgullo!",
+        "en": "So proud!",
+        "mood": "celebrate",
+        "keywords": "orgullo lágrima emoción estrellas feliz pecho dad proud happy tears stars",
+        "prompt": {
+          "es": "¡Ya dio sus primeros pasos!",
+          "en": "He took his first steps!"
+        }
       }
     ]
   },
@@ -1165,8 +1561,8 @@
     "project": "Santi020k",
     "color": "peach",
     "cover": ["quiubo", "mil-gracias"],
-    "es": "Un saludo, un tintico y nueve maneras de contestarle al parche con el bigote de Santi.",
-    "en": "Say hi, grab a coffee and reply to the group chat with nine of Santi’s signature mustache reactions.",
+    "es": "Un saludo, un tintico y veintiuna maneras de contestarle al parche con el bigote de Santi.",
+    "en": "Say hi, grab a coffee and reply to the group chat with twenty-one of Santi’s signature mustache reactions.",
     "extra": null,
     "topics": [],
     "stickers": [
@@ -1268,6 +1664,138 @@
           "es": "¿Me prestás la moto el fin de semana?",
           "en": "Can I borrow your motorbike this weekend?"
         }
+      },
+      {
+        "id": "de-una-pues",
+        "es": "¡De una pues!",
+        "en": "You bet!",
+        "mood": "yes",
+        "keywords": "sí dale listo pulgar acuerdo yes sure thumbs up okay",
+        "prompt": {
+          "es": "¿Nos vemos a las siete?",
+          "en": "See you at seven?"
+        }
+      },
+      {
+        "id": "todo-ok",
+        "es": "¿Todo bien?",
+        "en": "You okay?",
+        "mood": "social",
+        "keywords": "preocupado pregunta apoyo inquieto worried concern okay check in",
+        "prompt": {
+          "es": "Hoy fue un día pesadísimo.",
+          "en": "Today was really rough."
+        }
+      },
+      {
+        "id": "que-nivel",
+        "es": "Qué nivel",
+        "en": "Next level",
+        "mood": "celebrate",
+        "keywords": "impresionado gafas brillo genial crack wow impressed shades sparkle amazing",
+        "prompt": {
+          "es": "Mirá lo que cociné.",
+          "en": "Look what I cooked."
+        }
+      },
+      {
+        "id": "ya-caigo",
+        "es": "Ya caigo",
+        "en": "On my way",
+        "mood": "plans",
+        "keywords": "voy llego corriendo camino rápido running coming fast way",
+        "prompt": {
+          "es": "Ya estamos todos en la tienda.",
+          "en": "We’re all at the shop already."
+        }
+      },
+      {
+        "id": "me-perdi",
+        "es": "Me perdí",
+        "en": "I’m lost",
+        "mood": "meme",
+        "keywords": "perdido mapa confundido dirección ubicación lost map confused directions where",
+        "prompt": {
+          "es": "¿Ya encontraste el edificio?",
+          "en": "Did you find the building yet?"
+        }
+      },
+      {
+        "id": "un-abrazo",
+        "es": "Un abrazo",
+        "en": "Sending a hug",
+        "mood": "social",
+        "keywords": "abrazo cariño corazones amistad apoyo hug hearts friendship support",
+        "prompt": {
+          "es": "Hoy me fue mal en la entrevista.",
+          "en": "The interview didn’t go well today."
+        }
+      },
+      {
+        "id": "que-mamera",
+        "es": "Qué mamera",
+        "en": "Ugh, what a drag",
+        "mood": "no",
+        "keywords": "pereza aburrido fastidio ojos blanco eye roll ugh boring drag",
+        "prompt": {
+          "es": "Mañana hay reunión a las siete.",
+          "en": "There’s a meeting at seven tomorrow."
+        }
+      },
+      {
+        "id": "se-me-olvido",
+        "es": "¡Se me olvidó!",
+        "en": "I forgot!",
+        "mood": "meme",
+        "keywords": "olvido frente palmada ups memoria forgot facepalm oops",
+        "prompt": {
+          "es": "¿Trajiste las llaves?",
+          "en": "Did you bring the keys?"
+        }
+      },
+      {
+        "id": "relax",
+        "es": "Relax",
+        "en": "Relax",
+        "mood": "social",
+        "keywords": "tranquilo calma descanso gafas chill relax calm easy",
+        "prompt": {
+          "es": "Se nos cayó el plan del sábado.",
+          "en": "Our Saturday plan fell through."
+        }
+      },
+      {
+        "id": "una-partida",
+        "es": "¿Una partida?",
+        "en": "One game?",
+        "mood": "plans",
+        "keywords": "videojuegos control juego jugar gaming gamer controller play",
+        "prompt": {
+          "es": "Ya terminé de trabajar.",
+          "en": "I’m done with work."
+        }
+      },
+      {
+        "id": "me-debes-una",
+        "es": "Me debés una",
+        "en": "You owe me one",
+        "mood": "meme",
+        "keywords": "favor guiño señalar deuda owe wink point",
+        "prompt": {
+          "es": "Gracias por cubrirme en la reunión.",
+          "en": "Thanks for covering for me in the meeting."
+        }
+      },
+      {
+        "id": "feliz-cumple",
+        "es": "¡Feliz cumple!",
+        "en": "Happy birthday!",
+        "mood": "celebrate",
+        "keywords": "cumpleaños torta velas gorro fiesta celebrar birthday cake candles party hat",
+        "prompt": {
+          "es": "Hoy cumplo años.",
+          "en": "It’s my birthday today."
+        }
       }
     ]
   },
@@ -1277,8 +1805,8 @@
     "project": "Santi020k",
     "color": "sky",
     "cover": ["a-produccion", "se-cayo"],
-    "es": "Del «en local sirve» al «se cayó». Nueve respuestas para el chat del equipo cuando alguien despliega un viernes.",
-    "en": "From “works on my machine” to “it’s down”. Nine replies for the team chat when someone ships on Friday.",
+    "es": "Del «en local sirve» al «se cayó». Veintiuna respuestas para el chat del equipo cuando alguien despliega un viernes.",
+    "en": "From “works on my machine” to “it’s down”. Twenty-one replies for the team chat when someone ships on Friday.",
     "extra": null,
     "topics": ["dev"],
     "stickers": [
@@ -1379,6 +1907,138 @@
         "prompt": {
           "es": "¿Por qué no compilaba?",
           "en": "Why wasn’t it building?"
+        }
+      },
+      {
+        "id": "quien-toco",
+        "es": "¿Quién tocó?",
+        "en": "Who touched this?",
+        "mood": "meme",
+        "keywords": "sospecha culpa cambio código mirada portátil suspicious blame code change laptop",
+        "prompt": {
+          "es": "Ayer funcionaba perfecto.",
+          "en": "It worked perfectly yesterday."
+        }
+      },
+      {
+        "id": "compilo",
+        "es": "¡Compiló!",
+        "en": "It compiled!",
+        "mood": "celebrate",
+        "keywords": "compilar éxito confeti chulo portátil compiled build success check confetti laptop",
+        "prompt": {
+          "es": "¿Ya pasó el build?",
+          "en": "Did the build pass?"
+        }
+      },
+      {
+        "id": "sin-wifi",
+        "es": "Sin wifi",
+        "en": "No wifi",
+        "mood": "no",
+        "keywords": "internet conexión red caída desesperación offline wifi network connection despair",
+        "prompt": {
+          "es": "¿Por qué no contestás?",
+          "en": "Why aren’t you answering?"
+        }
+      },
+      {
+        "id": "no-es-un-bug",
+        "es": "No es un bug",
+        "en": "It’s not a bug",
+        "mood": "meme",
+        "keywords": "bicho escarabajo función error bug feature beetle",
+        "prompt": {
+          "es": "El botón está haciendo algo raro.",
+          "en": "The button is doing something weird."
+        }
+      },
+      {
+        "id": "hago-rollback",
+        "es": "Hago rollback",
+        "en": "Rolling back",
+        "mood": "no",
+        "keywords": "revertir deshacer botón rojo producción rollback revert undo red button",
+        "prompt": {
+          "es": "Producción está sacando errores.",
+          "en": "Production is throwing errors."
+        }
+      },
+      {
+        "id": "estoy-en-call",
+        "es": "Estoy en call",
+        "en": "I’m on a call",
+        "mood": "no",
+        "keywords": "llamada reunión diadema micrófono ocupado call meeting headset mic busy",
+        "prompt": {
+          "es": "¿Tenés un minuto?",
+          "en": "Got a minute?"
+        }
+      },
+      {
+        "id": "hay-ticket",
+        "es": "¿Hay ticket?",
+        "en": "Is there a ticket?",
+        "mood": "meme",
+        "keywords": "tiquete tarea solicitud requerimiento ticket task request backlog",
+        "prompt": {
+          "es": "¿Le podés cambiar el color al botón?",
+          "en": "Can you change the button color?"
+        }
+      },
+      {
+        "id": "falta-el-diseno",
+        "es": "Falta el diseño",
+        "en": "Still waiting on design",
+        "mood": "no",
+        "keywords": "diseño lápiz papel blanco confundido design pencil blank paper mockup",
+        "prompt": {
+          "es": "¿Para cuándo está la pantalla nueva?",
+          "en": "When will the new screen be ready?"
+        }
+      },
+      {
+        "id": "solo-un-minuto",
+        "es": "Solo un minuto",
+        "en": "Just a minute",
+        "mood": "plans",
+        "keywords": "espera momento ya voy afán wait moment hold on hurry",
+        "prompt": {
+          "es": "¿Arrancamos la daily?",
+          "en": "Ready for the stand-up?"
+        }
+      },
+      {
+        "id": "conflictos",
+        "es": "¡Conflictos!",
+        "en": "Merge conflicts!",
+        "mood": "no",
+        "keywords": "conflicto rama ramas git pánico merge branch branches panic",
+        "prompt": {
+          "es": "¿Ya hiciste rebase?",
+          "en": "Did you rebase yet?"
+        }
+      },
+      {
+        "id": "no-toques-nada",
+        "es": "No toqués nada",
+        "en": "Don’t touch anything",
+        "mood": "no",
+        "keywords": "peligro parar alto cuidado manos stop danger warning hands",
+        "prompt": {
+          "es": "¿Y si actualizo las dependencias?",
+          "en": "What if I update the dependencies?"
+        }
+      },
+      {
+        "id": "cerre-el-portatil",
+        "es": "Cerré el portátil",
+        "en": "Laptop closed",
+        "mood": "celebrate",
+        "keywords": "fin jornada descanso noche estrellas portátil done for the day night stars laptop log off",
+        "prompt": {
+          "es": "¿Seguís conectado?",
+          "en": "Still online?"
         }
       }
     ]

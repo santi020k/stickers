@@ -43,7 +43,7 @@ test('El Culto contains 47 individually addressable stickers across three packs'
   )
   const additions = collection.flatMap(pack => (pack.extra ? [pack.stickers.length - pack.extra.start] : []))
   assert.deepEqual(additions, [9])
-  assert.equal(packs.flatMap(pack => pack.stickers).length, 161)
+  assert.equal(packs.flatMap(pack => pack.stickers).length, 221)
   const ids = packs.flatMap(pack => pack.stickers.map(sticker => sticker.id))
   assert.equal(ids.length, new Set(ids).size)
 })
@@ -58,11 +58,11 @@ test('Santi020k packs have distinct tray icons and the expected sticker counts',
       ['modo-ci', 13],
       ['la-manada', 13],
       ['noah', 13],
-      ['modo-aleja', 9],
-      ['con-aleja', 9],
-      ['modo-papa', 9],
-      ['modo-santi', 9],
-      ['modo-dev', 9]
+      ['modo-aleja', 21],
+      ['con-aleja', 21],
+      ['modo-papa', 21],
+      ['modo-santi', 21],
+      ['modo-dev', 21]
     ]
   )
   const icons = await Promise.all(

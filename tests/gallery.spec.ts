@@ -151,13 +151,13 @@ for (const lang of ['es', 'en'] as const) {
     const search = page.getByRole('searchbox')
     const results = page.locator('.tile:visible')
     await search.fill('Santi020k')
-    await expect(results).toHaveCount(114)
+    await expect(results).toHaveCount(174)
     await page.getByRole('button', { name: 'Dev', exact: true }).click()
-    await expect(results).toHaveCount(27)
+    await expect(results).toHaveCount(39)
     await expect(page.locator('[data-pack="Zero"]:visible')).toHaveCount(3)
     await expect(page.locator('[data-pack="Modo apps"]:visible')).toHaveCount(2)
     await expect(page.locator('[data-pack="Modo CI"]:visible')).toHaveCount(13)
-    await expect(page.locator('[data-pack="Modo dev"]:visible')).toHaveCount(9)
+    await expect(page.locator('[data-pack="Modo dev"]:visible')).toHaveCount(21)
     await search.fill('cache')
     await expect(results).toHaveCount(1)
     await expect(results).toHaveAttribute('data-id', 'era-la-cache')
@@ -167,7 +167,7 @@ for (const lang of ['es', 'en'] as const) {
     await expect(preview.locator('#next')).toBeDisabled()
     await preview.locator('#source').click()
     await expect(page).toHaveURL(`${home(lang)}packs/modo-dev/`)
-    await expect(page.locator('.tile')).toHaveCount(9)
+    await expect(page.locator('.tile')).toHaveCount(21)
   })
   for (const pack of [
     {
@@ -213,14 +213,16 @@ for (const lang of ['es', 'en'] as const) {
     const results = page.locator('.tile:visible')
     const baby = lang === 'es' ? 'bebé' : 'baby'
     await search.fill(baby)
-    await expect(results).toHaveCount(8)
+    await expect(results).toHaveCount(14)
     await expect(page.locator('[data-pack="Modo apps"]:visible')).toHaveCount(1)
+    await expect(page.locator('[data-pack="Con Aleja"]:visible')).toHaveCount(2)
+    await expect(page.locator('[data-pack="Modo papá"]:visible')).toHaveCount(11)
     await search.fill('Aleja')
-    await expect(results).toHaveCount(18)
+    await expect(results).toHaveCount(42)
     await Array.fromAsync(
       [
-        ['Modo Aleja', 9],
-        ['Con Aleja', 9]
+        ['Modo Aleja', 21],
+        ['Con Aleja', 21]
       ] as const,
       async ([name, count]) => {
         await search.fill(name)
@@ -232,10 +234,10 @@ for (const lang of ['es', 'en'] as const) {
     await expect(results).toHaveCount(2)
     await expect(page.locator('[data-pack="Con Aleja"]:visible')).toHaveCount(2)
     await search.fill('modo papa')
-    await expect(results).toHaveCount(9)
-    await expect(page.locator('[data-pack="Modo papá"]:visible')).toHaveCount(9)
+    await expect(results).toHaveCount(21)
+    await expect(page.locator('[data-pack="Modo papá"]:visible')).toHaveCount(21)
     await search.fill(`modo papa ${baby}`)
-    await expect(results).toHaveCount(5)
+    await expect(results).toHaveCount(11)
     await page.locator('[data-id="somos-dos"] .sticker').click()
     await expect(page.locator('#source')).toHaveAttribute('href', `${home(lang)}packs/modo-papa/`)
     await expect(page.locator('#save')).toHaveAttribute('download', 'santi020k-somos-dos.webp')
