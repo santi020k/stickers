@@ -109,6 +109,7 @@ The Spanish gallery lives at `/`. Prefix a page with `/en/` for English. Press `
 
 1. Place the original `<pack-id>.wastickers` archive in `public/downloads/`. The gallery reads the archive locally at build time. It needs no account, API key or access to another repository.
 2. Add a pack entry in `src/data/packs.json`. Provide the project, name, descriptions in both languages, color, shared filter topics, two cover sticker IDs and the ordered sticker list. Use `null` for `extra` when there is no separate add-on.
+   Packs marked `"deprecated": true` (Modo Santi and Modo dev, with the retired curled mustache) stay online unchanged and receive no new stickers. Add new reactions to another pack.
 3. Keep each sticker ID stable and unique across projects. Include both captions, chat prompts, searchable keywords and a mood. The order matches `001.webp`, `002.webp` and the remaining files in the archive. Use `src/lib/catalog.ts` to adjust the featured order independently.
 4. Run `pnpm run test:assets` to validate archive metadata, cover art and images. Each pack contains 3 to 30 transparent 512 × 512 WebP files of at most 100,000 bytes each, a 96 × 96 PNG icon named `cover.png`, `title.txt` and `author.txt`.
 5. Give a new color its `--paper` and `--pencil` in `src/styles/layout.css` and its drawings in `src/lib/doodles.ts`. The website and the social card share both.

@@ -121,7 +121,7 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
                 {pack.project} <span>·</span> {pack.stickers.length} stickers
               </p>
               <h1>{pack.name}</h1>
-              <p>{pack[lang]}</p>
+              <p>{pack[lang]}{pack.deprecated && <strong> {t.retiredPack}</strong>}</p>
               <div class="actions">
                 <InstallLink lang={lang} pack={pack} />
                 <ButtonLink class="primary" href={packUrl(pack)} download={`${pack.id}.wastickers`}>

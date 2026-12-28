@@ -1,5 +1,6 @@
 export const copy = {
   es: {
+    retiredPack: 'Este pack ya no recibe actualizaciones.',
     skip: 'Ir al contenido',
     language: 'Idioma',
     favorites: 'Favoritos',
@@ -55,6 +56,7 @@ export const copy = {
     clear: 'Borrar búsqueda'
   },
   en: {
+    retiredPack: 'This pack no longer receives updates.',
     skip: 'Skip to content',
     language: 'Language',
     favorites: 'Favorites',

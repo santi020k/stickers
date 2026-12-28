@@ -74,6 +74,13 @@ test('Santi020k packs have distinct tray icons and the expected sticker counts',
   assert.equal(new Set(icons.map(icon => createHash('sha256').update(icon).digest('hex'))).size, personal.length)
 })
 
+test('only the two mustache packs are retired from future updates', () => {
+  assert.deepEqual(
+    packs.filter(pack => pack.deprecated).map(pack => pack.id),
+    ['modo-santi', 'modo-dev']
+  )
+})
+
 for (const pack of packs) {
   test(`${pack.name} includes a tray icon and all bilingual reactions in archive order`, async () => {
     const files = await open(`${pack.id}.wastickers`)
