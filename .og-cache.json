@@ -21,38 +21,38 @@
     },
     "og/es/zero-extra.jpg": {
       "baseDirectory": "public",
-      "digest": "b12298365888bba52b3d83a7ace00e5c9fe1445a783cb5724a14298821b8fee7",
-      "fingerprint": "bda2fa2aa14c68a49cb59cac7f69c975fe01e211d5c10a87a1873b7acc2e24ef",
+      "digest": "a9384ec44d9f045d2f7080e8ba6de50de86ee263061551d94ed88e66bd88ffad",
+      "fingerprint": "b851709326ddc84c6d129a7f82e76c03308f6cad19b0e2059478f28650f17304",
       "output": "og/es/zero-extra.jpg"
     },
     "og/en/zero-extra.jpg": {
       "baseDirectory": "public",
-      "digest": "43cb9c8bb87c584dc0225b69bd26525677d03ac50b0885cad19e97edefc02f75",
-      "fingerprint": "e808d5f7aa784d236f371dc0251df431a454d85ef8c43e10f0287e474c2d69d8",
+      "digest": "eaf6f2ed60e693dbe600a7be0b1628ec69d1580e2d3b58d561e6d7273b983d71",
+      "fingerprint": "8aec12d1920636ef5372d795f0d2bc6b2f2f79eaeb3c52066157e80353d7c8ad",
       "output": "og/en/zero-extra.jpg"
     },
     "og/es/zero-memes.jpg": {
       "baseDirectory": "public",
-      "digest": "68487330b839a7c322e35af42a9dcd101505107c83bbd706ff9050d2c39b2ff5",
-      "fingerprint": "aa8919f99dd65a1d3d6210cd3141c1407525e73cf3ce25aecf5e4771f575ecee",
+      "digest": "04d25a1b5d7591a775f5ec4c022d32d28baadd7b790b62a86de26586aa4b6484",
+      "fingerprint": "6a4deceae38caf64530c4efde1d0774d65afc21b98707d07a176c022b78d1528",
       "output": "og/es/zero-memes.jpg"
     },
     "og/en/zero-memes.jpg": {
       "baseDirectory": "public",
-      "digest": "006055375b64a8d17a4cd04472e666dba0f99091995a785c2a3eddba5eedb99b",
-      "fingerprint": "bdae3203a9b7a60e2d98080b9b679bb7c51947d488fc3710d674493c917a9a73",
+      "digest": "894f4bcce0adf294da900b23e1aed9ce5dc83bce8a40247699f653cdbd389267",
+      "fingerprint": "8c15abab708ebd88735c12447d587047e235c747a17a1968f404e4637ee402b5",
       "output": "og/en/zero-memes.jpg"
     },
     "og/es/con-zero.jpg": {
       "baseDirectory": "public",
-      "digest": "8381b712ff05d8076982df085df4e2cdb619f7b378958c003540b86b5c0eeeb1",
-      "fingerprint": "5e499cac62c942ffb7e36b4347e7a4bda44b1093d90fe439749affc14b3279fc",
+      "digest": "cd4a310990c09f2e4b45accf9da198fd7b65b3e94afb5d67fafeb7e67556a5f8",
+      "fingerprint": "3965d0a80b8a9438ae14e47cabb08572bc35f7e41f74c980ea3ed36570cab7c2",
       "output": "og/es/con-zero.jpg"
     },
     "og/en/con-zero.jpg": {
       "baseDirectory": "public",
-      "digest": "f2275767bd9236cd7b5a2815b0abfeeff6bc257cf0fd826567c1bc0aadb560a4",
-      "fingerprint": "adf8934393cf9399755ad0c5ed1f035feaba6de2468b3895144efcbf6b84206c",
+      "digest": "24dd30fd854dd870a3341a2152aa2c188c3fb19678a738ac6e5ee09515dc9724",
+      "fingerprint": "d36158cd5951f2590187a6248514e15286e698b6ef25b8032632d88ef99d111e",
       "output": "og/en/con-zero.jpg"
     },
     "og/es/modo-apps.jpg": {
