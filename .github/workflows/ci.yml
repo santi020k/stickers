@@ -30,7 +30,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+        uses: santi020k/quality/actions/setup-pnpm@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
         env:
           PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/ms-playwright
         with:
@@ -55,9 +55,9 @@ jobs:
         run: pnpm exec quality stack check
 
       - name: Verify repository
-        uses: santi020k/quality@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+        uses: santi020k/quality@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
         with:
-          version: v4.7.0
+          version: v5.0.0
           changed-only: "false"
           report-level: warning
           fail-level: warning
@@ -79,7 +79,9 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+        uses: santi020k/quality/actions/setup-quality@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
+      - name: Test CI and Lighthouse plans offline
+        run: node .github/check-incremental.mjs
       - name: Validate pull request title
         if: github.event_name == 'pull_request'
         env:
@@ -88,7 +90,7 @@ jobs:
         run: quality commit check --message="$PR_TITLE"
 
       - id: select
-        uses: santi020k/quality/actions/incremental-ci@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+        uses: santi020k/quality/actions/incremental-ci@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
       - name: Record impact plan
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -110,7 +112,7 @@ jobs:
 
       # A skipped web job must remain skipped in Actions history. These checks
       # still read documentation, untracked output or live advisory data.
-      - uses: santi020k/quality/actions/setup-pnpm@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+      - uses: santi020k/quality/actions/setup-pnpm@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
         if: fromJSON(steps.select.outputs.jobs).web == false
         with:
           cache-save: default-branch
@@ -132,7 +134,7 @@ jobs:
     needs: [plan, web]
     runs-on: ubuntu-latest
     steps:
-      - uses: santi020k/quality/actions/incremental-ci@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+      - uses: santi020k/quality/actions/incremental-ci@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
         with:
           command: gate
           needs: ${{ toJSON(needs) }}

@@ -37,12 +37,12 @@ jobs:
         with:
           persist-credentials: false
       - id: select
-        uses: santi020k/quality/actions/incremental-ci@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+        uses: santi020k/quality/actions/incremental-ci@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
         with:
           config: .github/incremental-lighthouse.json
 
       # The build normally scans all tracked files, including test and documentation changes.
-      - uses: santi020k/quality/actions/setup-pnpm@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+      - uses: santi020k/quality/actions/setup-pnpm@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
         if: fromJSON(steps.select.outputs.jobs).measure == false
         with:
           cache-save: default-branch
@@ -59,7 +59,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: santi020k/quality/actions/setup-pnpm@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+      - uses: santi020k/quality/actions/setup-pnpm@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
         with:
           cache-save: default-branch
           node-version-file: ".node-version"
@@ -79,7 +79,7 @@ jobs:
     needs: [plan, measure]
     runs-on: ubuntu-latest
     steps:
-      - uses: santi020k/quality/actions/incremental-ci@92f825662bcf5fa3a6aeb53151df521149702fbb # v4.7.0
+      - uses: santi020k/quality/actions/incremental-ci@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
         with:
           command: gate
           needs: ${{ toJSON(needs) }}

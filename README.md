@@ -73,7 +73,7 @@ When adding a collection, update the latest pack IDs in `src/components/Gallery.
 ## Local development
 
 Use Node.js from `.node-version`, pnpm from `package.json` and
-[Quality CLI v4.7.0](https://github.com/santi020k/quality/releases/tag/v4.7.0)
+[Quality CLI v5.0.0](https://github.com/santi020k/quality/releases/tag/v5.0.0)
 from [`.quality-version`](.quality-version). `@santi020k/quality` is a development
 dependency pinned to the same version, so `pnpm install` gives you the CLI and Git hooks
 and `pnpm exec quality` run that release.
@@ -85,8 +85,8 @@ pnpm run test:e2e:install
 pnpm exec quality --version
 ```
 
-Install the hooks after installing the dependencies. The hooks resolve Quality through
-pnpm, so Git uses the same release as `pnpm run quality`.
+Run the hook installer once per clone after upgrading to Quality 5. It refreshes older
+launchers so Git can find the pinned project release even with an older global CLI.
 
 ```sh
 pnpm run hooks:install
@@ -214,8 +214,12 @@ on the same PR, workflow, head repository, branch and base SHA, within four hour
   all triggered jobs. Push verification and production stay full. Only the default branch
   saves Quality results. Production disables result reuse.
 
-Test both planners offline with a local checkout of the pinned Quality release using
-`pnpm run test:planner /path/to/quality/scripts/incremental-ci.mjs`.
+Test both planners offline with `pnpm run test:planner`. It runs
+`quality ci incremental test` against the scenarios in
+[`.github/incremental-ci.fixtures.json`](.github/incremental-ci.fixtures.json) and
+[`.github/incremental-lighthouse.fixtures.json`](.github/incremental-lighthouse.fixtures.json),
+including runs just inside and at the four-hour age limit. Update the fixtures together with
+any change that renames, adds or removes a job or moves a path between groups.
 
 Run `pnpm exec quality ci parity` locally. Use `pnpm exec quality release doctor --pr NUMBER`
 and `pnpm exec quality ci diagnose --pr NUMBER` to inspect hosted CI evidence. The policy

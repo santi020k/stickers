@@ -1,0 +1,48 @@
+{
+  "scenarios": [
+    { "name": "README edit reuses verification", "changed": ["README.md"], "run": [] },
+    {
+      "name": "guide and gallery capture reuse verification",
+      "changed": ["docs/guide.md", "docs/gallery.webp"],
+      "run": []
+    },
+    { "name": "change file reuses verification", "changed": [".changeset/next.md"], "run": [] },
+    {
+      "name": "failed verification retries after a README edit",
+      "changed": ["README.md"],
+      "failed": ["web"],
+      "run": ["web"]
+    },
+    { "name": "unit test change runs verification", "changed": ["scripts/packs.test.mjs"], "run": ["web"] },
+    { "name": "browser test change runs verification", "changed": ["tests/example.ts"], "run": ["web"] },
+    { "name": "Playwright config change runs verification", "changed": ["playwright.config.ts"], "run": ["web"] },
+    { "name": "catalog change runs verification", "changed": ["src/data/packs.json"], "run": ["web"] },
+    { "name": "social image change runs verification", "changed": ["public/share.png"], "run": ["web"] },
+    { "name": "OG generator change runs verification", "changed": ["scripts/generate-og-images.mjs"], "run": ["web"] },
+    { "name": "lockfile change runs verification", "changed": ["pnpm-lock.yaml"], "run": ["web"] },
+    { "name": "Node version change runs verification", "changed": [".node-version"], "run": ["web"] },
+    { "name": "Quality version change runs verification", "changed": [".quality-version"], "run": ["web"] },
+    { "name": "planner config change runs verification", "changed": [".github/incremental-ci.json"], "run": ["web"] },
+    { "name": "workflow change runs verification", "changed": [".github/workflows/ci.yml"], "run": ["web"] },
+    { "name": "unknown path runs verification", "changed": ["unknown.config"], "run": ["web"] },
+    { "name": "rename out of source runs verification", "changed": ["README.md", "src/data/file.ts"], "run": ["web"] },
+    {
+      "name": "README edit on a run just inside the age limit reuses verification",
+      "changed": ["README.md"],
+      "ageHours": 3,
+      "run": []
+    },
+    {
+      "name": "README edit on a run at the age limit runs verification",
+      "changed": ["README.md"],
+      "ageHours": 4,
+      "run": ["web"]
+    },
+    {
+      "name": "README edit on the oldest allowed run runs verification",
+      "changed": ["README.md"],
+      "ageHours": 336,
+      "run": ["web"]
+    }
+  ]
+}

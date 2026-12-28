@@ -1,4 +1,5 @@
 {
+  "maxAgeHours": 4,
   "workflow": "ci.yml",
   "impact": "quality-impact.json",
   "ignore": ["README.md", "AGENTS.md", "CHANGELOG.md", ".changeset/*.md", "docs/*.md", "docs/gallery.webp"],
