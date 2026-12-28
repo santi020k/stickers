@@ -17,6 +17,9 @@ Run commands from the repository root.
   include `public/og/` and `.og-cache.json` with the update.
 - Modo Santi and Modo dev use the retired curled mustache art and carry `"deprecated": true`. Keep them
   published and downloadable as they are, but never add stickers to them or choose them for new work.
+- Before each release with sticker changes, run `pnpm run review:stickers` and follow the
+  [visual checklist](README.md#reviewing-stickers). Check the expression before reading the caption.
+  Compare poses and meaning across packs, including near matches in both languages.
 - Review every new or edited sticker at full size and at chat size before packaging it. Trace each arm
   and paw to its owner, check fingers and ears, and look for duplicated or fused parts where characters
   touch or hold objects. Recheck the exported WebP after corrections.
