@@ -1,5 +1,11 @@
 {
   "scenarios": [
+    {
+      "name": "Failed measurements retry after a test edit",
+      "changed": ["tests/example.ts"],
+      "failed": ["measure"],
+      "run": ["measure"]
+    },
     { "name": "README edit reuses measurements", "changed": ["README.md"], "run": [] },
     {
       "name": "guide and gallery capture reuse measurements",

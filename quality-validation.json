@@ -9,6 +9,7 @@
     ".quality-version"
   ],
   "nodes": {
+    "planner": { "inputs": [".github/", "quality-impact.json"], "command": "pnpm", "args": ["run", "test:planner"] },
     "contracts": {
       "inputs": ["scripts/", "src/", "public/", ".github/", "quality.yml"],
       "command": "pnpm",

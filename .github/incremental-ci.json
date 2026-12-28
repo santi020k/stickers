@@ -1,4 +1,5 @@
 {
+  "baseFromRunName": true,
   "maxAgeHours": 4,
   "workflow": "ci.yml",
   "impact": "quality-impact.json",

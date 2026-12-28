@@ -29,6 +29,9 @@ jobs:
       - name: Set up Quality
         uses: santi020k/quality/actions/setup-quality@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
 
+      - name: Check version files
+        run: quality release sync --check
+
       - name: Show what merging releases
         run: quality release status --since "origin/$GITHUB_BASE_REF" --format markdown >> "$GITHUB_STEP_SUMMARY"
 

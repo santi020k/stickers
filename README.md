@@ -203,6 +203,9 @@ each workflow summary. The [impact plan](quality-impact.json) artifact describes
 from the base, expanded to include the build when a browser needs a retry. The planner
 compares each job, browser and step with its last successful ancestor
 on the same PR, workflow, head repository, branch and base SHA, within four hours.
+GitHub can refresh the PR metadata on past runs. CI and Lighthouse record the original
+base SHA in the run name and compare changes from the tested head. The first run after
+this rollout runs fresh. Missing, malformed or different base evidence prevents reuse.
 
 - [CI](.github/incremental-ci.json) checks unit tests and Astro types independently.
   Chromium and Mobile Safari run in parallel. Each selected browser installs its own
@@ -222,21 +225,26 @@ Test both planners offline with `pnpm run test:planner`. It runs
 `quality ci incremental test` against the scenarios in
 [`.github/incremental-ci.fixtures.json`](.github/incremental-ci.fixtures.json) and
 [`.github/incremental-lighthouse.fixtures.json`](.github/incremental-lighthouse.fixtures.json),
-including runs just inside and at the four-hour age limit. Update the fixtures together with
-any change that renames, adds or removes a job or moves a path between groups.
+including runs just inside and at the four-hour age limit. A local server simulates
+changed bases, missing history, failed and cancelled jobs and unavailable GitHub responses. Update the fixtures
+with any change that renames, adds or removes a job or moves a path between groups.
 
+For quick feedback, run `pnpm exec quality check --changed --only pawl,tilde,actionlint`.
+Use `pnpm run quality --job-budget 1` for the full suite on a busy machine.
 Run `pnpm exec quality ci parity` locally. Use `pnpm exec quality release doctor --pr NUMBER`
 and `pnpm exec quality ci diagnose --pr NUMBER` to inspect hosted CI evidence. The policy
 covers the stable CI checks. Review security and release workflows separately.
 
-On a clean checkout, repeat the repository contracts to investigate intermittent failures.
+On a clean checkout, repeat the planner and repository contracts to investigate intermittent failures.
 Keep the reports outside the checkout and inspect them even if validation fails.
 
 ```sh
 out=$(mktemp -d)
-pnpm exec quality release validate --full --repeat 2 --environment "$(uname -sm) $(node -v)" \
-  --history "$out/history.json" --format json > "$out/validation.json"
-pnpm exec quality ci flaky --history "$out/history.json" --format json > "$out/flaky.json"
+result=0
+pnpm exec quality release validate --full --repeat 2 --job-budget 1 --environment "$(uname -sm) $(node -v)" \
+  --history "$out/history.json" --format json > "$out/validation.json" || result=$?
+pnpm exec quality ci flaky --history "$out/history.json" --format json > "$out/flaky.json" || result=1
+test "$result" -eq 0
 ```
 
 ## Cloudflare Pages

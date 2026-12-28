@@ -3,6 +3,8 @@
   "global_inputs": [
     "quality-impact.json",
     "quality.yml",
+    "quality-readiness.json",
+    "quality-validation.json",
     ".quality-version",
     ".github/",
     "package.json",

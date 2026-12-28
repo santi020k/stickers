@@ -1,6 +1,13 @@
 {
   "scenarios": [
     {
+      "name": "Both failed checks and the failed browser retry together",
+      "changed": ["README.md"],
+      "failedUnits": ["verify.unit", "verify.types", "web.safari"],
+      "run": ["checks", "verify", "web"],
+      "runUnits": ["verify.unit", "verify.types", "web.safari"]
+    },
+    {
       "name": "README edit reuses verification",
       "changed": ["README.md"],
       "run": ["checks"]
