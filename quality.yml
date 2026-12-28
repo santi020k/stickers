@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://quality.santi020k.com/quality.schema.json
 version: 1
-extends: santi020k@1
+extends: "@santi020k/way@1"
 # The tasks below own checks. Keep format and fix available without duplicate lint.
 tools:
   astro-check: reported
