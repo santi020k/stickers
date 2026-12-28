@@ -3,5 +3,42 @@
   "workflow": "ci.yml",
   "impact": "quality-impact.json",
   "ignore": ["README.md", "AGENTS.md", "CHANGELOG.md", ".changeset/*.md", "docs/*.md", "docs/gallery.webp"],
-  "jobs": { "web": { "name": "Repository verification", "node": "browser" } }
+  "jobs": {
+    "checks": {
+      "name": "Repository verification",
+      "nodes": ["security", "privacy"]
+    },
+    "verify": {
+      "name": "Unit and type checks",
+      "paths": ["src/**", "public/**", ".og-cache.json"],
+      "steps": {
+        "unit": {
+          "name": "Repository and catalog tests"
+        },
+        "types": {
+          "name": "Astro type checking",
+          "paths": ["tests/**", "playwright.config.ts"]
+        }
+      }
+    },
+    "web": {
+      "nodes": ["website", "browser"],
+      "lanes": {
+        "chromium": {
+          "name": "Browser (chromium)",
+          "matrix": {
+            "project": "chromium",
+            "browser": "chromium"
+          }
+        },
+        "safari": {
+          "name": "Browser (mobile-safari)",
+          "matrix": {
+            "project": "mobile-safari",
+            "browser": "webkit"
+          }
+        }
+      }
+    }
+  }
 }

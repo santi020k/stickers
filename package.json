@@ -10,7 +10,7 @@
   "type": "module",
   "scripts": {
     "audit": "pnpm audit --audit-level=low",
-    "audit:seo": "santi-og audit",
+    "audit:seo": "santi-og audit --fail-on-warnings",
     "prebuild": "pnpm run generate:og",
     "build": "astro build",
     "postbuild": "pnpm run audit:seo && pnpm run check:privacy",

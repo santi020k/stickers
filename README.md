@@ -200,13 +200,17 @@ privacy checks, and Playwright on Chromium and mobile WebKit.
 
 Keep `Quality gate` and `lighthouse` as the stable checks. Inspect the decision table in
 each workflow summary. The [impact plan](quality-impact.json) artifact describes changes
-from the base. The pinned planner compares each job with its last successful ancestor
+from the base, expanded to include the build when a browser needs a retry. The planner
+compares each job, browser and step with its last successful ancestor
 on the same PR, workflow, head repository, branch and base SHA, within four hours.
 
-- [CI](.github/incremental-ci.json) can reuse the unit tests, Astro types, build, metadata
-  audit and browsers for documentation or title edits. It still checks the title, tool
-  versions, dependencies, source privacy, spelling, workflow syntax, Pawl, Knip,
-  Astro Doctor and committed social images.
+- [CI](.github/incremental-ci.json) checks unit tests and Astro types independently.
+  Chromium and Mobile Safari run in parallel. Each selected browser installs its own
+  engine, builds the site, checks metadata and privacy, then runs its Playwright project.
+  If only Safari fails, a documentation edit retries Safari and reuses Chromium.
+- Quality assigns the impact graph commands to their runners. Repository checks still
+  cover tool versions, dependencies, source privacy, spelling, workflow syntax, Pawl,
+  Knip, Astro Doctor and committed social images on every run.
 - [Lighthouse](.github/incremental-lighthouse.json) can also reuse measurements after
   test-only changes. Its build and budgets run together. Scheduled and manual runs are full.
 - Failed jobs retry. Missing history, unknown paths, shared changes and uncertain comparisons

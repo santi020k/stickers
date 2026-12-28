@@ -1,48 +1,145 @@
 {
   "scenarios": [
-    { "name": "README edit reuses verification", "changed": ["README.md"], "run": [] },
+    {
+      "name": "README edit reuses verification",
+      "changed": ["README.md"],
+      "run": ["checks"]
+    },
     {
       "name": "guide and gallery capture reuse verification",
       "changed": ["docs/guide.md", "docs/gallery.webp"],
-      "run": []
+      "run": ["checks"]
     },
-    { "name": "change file reuses verification", "changed": [".changeset/next.md"], "run": [] },
     {
-      "name": "failed verification retries after a README edit",
+      "name": "change file reuses verification",
+      "changed": [".changeset/next.md"],
+      "run": ["checks"]
+    },
+    {
+      "name": "failed browser job retries after a README edit",
       "changed": ["README.md"],
       "failed": ["web"],
-      "run": ["web"]
+      "run": ["checks", "web"]
     },
-    { "name": "unit test change runs verification", "changed": ["scripts/packs.test.mjs"], "run": ["web"] },
-    { "name": "browser test change runs verification", "changed": ["tests/example.ts"], "run": ["web"] },
-    { "name": "Playwright config change runs verification", "changed": ["playwright.config.ts"], "run": ["web"] },
-    { "name": "catalog change runs verification", "changed": ["src/data/packs.json"], "run": ["web"] },
-    { "name": "social image change runs verification", "changed": ["public/share.png"], "run": ["web"] },
-    { "name": "OG generator change runs verification", "changed": ["scripts/generate-og-images.mjs"], "run": ["web"] },
-    { "name": "lockfile change runs verification", "changed": ["pnpm-lock.yaml"], "run": ["web"] },
-    { "name": "Node version change runs verification", "changed": [".node-version"], "run": ["web"] },
-    { "name": "Quality version change runs verification", "changed": [".quality-version"], "run": ["web"] },
-    { "name": "planner config change runs verification", "changed": [".github/incremental-ci.json"], "run": ["web"] },
-    { "name": "workflow change runs verification", "changed": [".github/workflows/ci.yml"], "run": ["web"] },
-    { "name": "unknown path runs verification", "changed": ["unknown.config"], "run": ["web"] },
-    { "name": "rename out of source runs verification", "changed": ["README.md", "src/data/file.ts"], "run": ["web"] },
+    {
+      "name": "unit test change runs verification",
+      "changed": ["scripts/packs.test.mjs"],
+      "run": ["checks", "verify", "web"]
+    },
+    {
+      "name": "browser test change runs verification",
+      "changed": ["tests/example.ts"],
+      "run": ["checks", "verify", "web"],
+      "runUnits": ["verify.types", "web.chromium", "web.safari"]
+    },
+    {
+      "name": "Playwright config change runs verification",
+      "changed": ["playwright.config.ts"],
+      "run": ["checks", "verify", "web"],
+      "runUnits": ["verify.types", "web.chromium", "web.safari"]
+    },
+    {
+      "name": "catalog change runs verification",
+      "changed": ["src/data/packs.json"],
+      "run": ["checks", "verify", "web"]
+    },
+    {
+      "name": "social image change runs verification",
+      "changed": ["public/share.png"],
+      "run": ["checks", "verify", "web"]
+    },
+    {
+      "name": "OG generator change runs verification",
+      "changed": ["scripts/generate-og-images.mjs"],
+      "run": ["checks", "verify", "web"]
+    },
+    {
+      "name": "lockfile change runs verification",
+      "changed": ["pnpm-lock.yaml"],
+      "run": ["checks", "verify", "web"]
+    },
+    {
+      "name": "Node version change runs verification",
+      "changed": [".node-version"],
+      "run": ["checks", "verify", "web"]
+    },
+    {
+      "name": "Quality version change runs verification",
+      "changed": [".quality-version"],
+      "run": ["checks", "verify", "web"]
+    },
+    {
+      "name": "planner config change runs verification",
+      "changed": [".github/incremental-ci.json"],
+      "run": ["checks", "verify", "web"]
+    },
+    {
+      "name": "workflow change runs verification",
+      "changed": [".github/workflows/ci.yml"],
+      "run": ["checks", "verify", "web"]
+    },
+    {
+      "name": "unknown path runs verification",
+      "changed": ["unknown.config"],
+      "run": ["checks", "verify", "web"]
+    },
+    {
+      "name": "rename out of source runs verification",
+      "changed": ["README.md", "src/data/file.ts"],
+      "run": ["checks", "verify", "web"]
+    },
     {
       "name": "README edit on a run just inside the age limit reuses verification",
       "changed": ["README.md"],
       "ageHours": 3,
-      "run": []
+      "run": ["checks"]
     },
     {
       "name": "README edit on a run at the age limit runs verification",
       "changed": ["README.md"],
       "ageHours": 4,
-      "run": ["web"]
+      "run": ["checks", "verify", "web"]
     },
     {
       "name": "README edit on the oldest allowed run runs verification",
       "changed": ["README.md"],
       "ageHours": 336,
-      "run": ["web"]
+      "run": ["checks", "verify", "web"]
+    },
+    {
+      "name": "Retry only web.chromium after a README edit",
+      "changed": ["README.md"],
+      "failedUnits": ["web.chromium"],
+      "run": ["checks", "web"],
+      "runUnits": ["web.chromium"]
+    },
+    {
+      "name": "Retry only web.safari after a README edit",
+      "changed": ["README.md"],
+      "failedUnits": ["web.safari"],
+      "run": ["checks", "web"],
+      "runUnits": ["web.safari"]
+    },
+    {
+      "name": "Retry only verify.unit after a README edit",
+      "changed": ["README.md"],
+      "failedUnits": ["verify.unit"],
+      "run": ["checks", "verify"],
+      "runUnits": ["verify.unit"]
+    },
+    {
+      "name": "Retry only verify.types after a README edit",
+      "changed": ["README.md"],
+      "failedUnits": ["verify.types"],
+      "run": ["checks", "verify"],
+      "runUnits": ["verify.types"]
+    },
+    {
+      "name": "Shared inputs invalidate both lanes and steps despite one failure",
+      "changed": ["quality-impact.json"],
+      "failedUnits": ["web.safari"],
+      "run": ["checks", "verify", "web"],
+      "runUnits": ["verify.unit", "verify.types", "web.chromium", "web.safari"]
     }
   ]
 }

@@ -90,30 +90,68 @@ test('CI, deployment and the local CLI use the same pinned Quality release', asy
   assert.ok(!ci.includes('uses: ./.github/actions/setup-quality'))
 })
 
-test('CI and production install both browsers outside the checkout and only CI reuses Quality results', async () => {
+test('CI installs a single browser per lane and production verifies both without cache', async () => {
   const ci = await readFile('.github/workflows/ci.yml', 'utf8')
   const deployment = await readFile('.github/workflows/deploy-web.yml', 'utf8')
   const [build, deploy] = deployment.split('\n  deploy:\n')
-  for (const job of [ci, build]) {
+  const web = ci.split('\n  web:\n')[1].split('\n  plan:\n')[0]
+  for (const job of [web, build]) {
     const steps = job.split('\n      - ')
     const setup = steps.findIndex(step => step.includes('uses: santi020k/quality/actions/setup-pnpm@'))
-    const verify = steps.findIndex(step => step.includes('uses: santi020k/quality@'))
+    const action = job === web ? '/actions/impact-jobs@' : '@'
+    const verify = steps.findIndex(step => step.includes(`uses: santi020k/quality${action}`))
     assert.ok(setup >= 0 && verify > setup)
     assert.match(steps[setup], /node-version-file: "?\.node-version"?/u)
     assert.ok(steps[setup].includes(`PLAYWRIGHT_BROWSERS_PATH: \${{ runner.temp }}/ms-playwright`))
-    assert.ok(steps[setup].includes('playwright-browsers: chromium webkit'))
+    if (job === web) {
+      assert.ok(steps[setup].includes(`playwright-browsers: \${{ matrix.browser }}`))
+      assert.ok(steps[verify].includes(`PLAYWRIGHT_PROJECT: \${{ matrix.project }}`))
+      assert.ok(steps[verify].includes('command: run'))
+    } else {
+      assert.ok(steps[setup].includes('playwright-browsers: chromium webkit'))
+      assert.ok(steps[verify].includes('changed-only: "false"'))
+      assert.ok(steps[verify].includes('require-checks: "true"'))
+    }
     assert.doesNotMatch(job, /playwright install/u)
-    assert.ok(steps[verify].includes('changed-only: "false"'))
-    assert.ok(steps[verify].includes('require-checks: "true"'))
   }
   assert.ok(ci.includes('quality-cache: "true"'))
   assert.ok(ci.includes(`quality-cache-path: \${{ runner.temp }}/quality-cache`))
   assert.ok(ci.includes('quality-cache-key: stickers-ci'))
   assert.ok(ci.includes('quality-cache-save: default-branch'))
-  assert.ok(ci.includes('prune-cache: "true"'))
+  assert.ok(ci.includes('pnpm exec quality cache prune'))
   assert.doesNotMatch(deployment, /quality-cache/u)
   assert.ok(build.includes('no-cache: "true"'))
   assert.doesNotMatch(deploy, /playwright-browsers|pnpm run build/u)
+})
+
+test('CI maps every graph node once and gates the selected lanes and steps', async () => {
+  const ci = await readFile('.github/workflows/ci.yml', 'utf8')
+  const { jobs, impact } = JSON.parse(await readFile('.github/incremental-ci.json', 'utf8'))
+  const { nodes } = JSON.parse(await readFile(impact, 'utf8'))
+  assert.deepEqual(
+    Object.values(jobs)
+      .flatMap(job => job.nodes ?? [])
+      .sort(),
+    Object.keys(nodes).sort()
+  )
+  assert.deepEqual(nodes.browser.depends_on, ['website'])
+  assert.ok(ci.includes(`jobs: \${{ steps.impact.outputs.jobs }}`))
+  assert.ok(ci.includes(`needs: [plan, ${Object.keys(jobs).join(', ')}]`))
+  assert.ok(ci.includes(`matrix: \${{ fromJSON(needs.plan.outputs.matrix).web }}`))
+  assert.ok(ci.includes('fail-fast: false'))
+  assert.ok(ci.includes(`name: Browser (\${{ matrix.project }})`))
+  assert.deepEqual(
+    Object.values(jobs.web.lanes).map(lane => lane.matrix),
+    [
+      { project: 'chromium', browser: 'chromium' },
+      { project: 'mobile-safari', browser: 'webkit' }
+    ]
+  )
+  for (const lane of Object.values(jobs.web.lanes)) assert.equal(lane.name, `Browser (${lane.matrix.project})`)
+  for (const [id, step] of Object.entries(jobs.verify.steps)) {
+    assert.ok(ci.includes(`name: ${step.name}\n        if: fromJSON(needs.plan.outputs.steps).verify.${id}`))
+    assert.ok(ci.includes(`pnpm run quality --only ${id}`))
+  }
 })
 
 test('only the verified artifact publish step receives and checks production credentials', async () => {

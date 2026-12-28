@@ -18,9 +18,9 @@ concurrency:
   cancel-in-progress: ${{ github.event.action != 'edited' }}
 
 jobs:
-  web:
+  checks:
     needs: plan
-    if: fromJSON(needs.plan.outputs.jobs).web
+    if: fromJSON(needs.plan.outputs.jobs).checks
     name: Repository verification
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -31,12 +31,9 @@ jobs:
 
       - name: Set up pnpm workspace
         uses: santi020k/quality/actions/setup-pnpm@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
-        env:
-          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/ms-playwright
         with:
           cache-save: default-branch
           node-version-file: ".node-version"
-          playwright-browsers: chromium webkit
           quality-cache: "true"
           quality-cache-path: ${{ runner.temp }}/quality-cache
           quality-cache-key: stickers-ci
@@ -54,22 +51,78 @@ jobs:
       - name: Check santi020k tool versions
         run: pnpm exec quality stack check
 
-      - name: Verify repository
-        uses: santi020k/quality@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
+      - name: Run mandatory graph checks
+        uses: santi020k/quality/actions/impact-jobs@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
         with:
-          version: v5.0.0
-          changed-only: "false"
-          report-level: warning
-          fail-level: warning
-          require-checks: "true"
-          prune-cache: "true"
+          command: run
+          nodes: ${{ toJSON(fromJSON(needs.plan.outputs.nodes).checks) }}
+      - name: Verify repository-wide inputs
+        run: |
+          pnpm run quality --exclude audit,unit,types,site,og-audit
+          pnpm exec quality cache prune
+
+  verify:
+    needs: plan
+    if: fromJSON(needs.plan.outputs.jobs).verify
+    name: Unit and type checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm workspace
+        uses: santi020k/quality/actions/setup-pnpm@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
+        with:
+          cache-save: default-branch
+          node-version-file: ".node-version"
+      - name: Repository and catalog tests
+        if: fromJSON(needs.plan.outputs.steps).verify.unit
+        run: pnpm run quality --only unit
+      - name: Astro type checking
+        if: fromJSON(needs.plan.outputs.steps).verify.types
+        run: pnpm run quality --only types
+
+  web:
+    needs: plan
+    if: fromJSON(needs.plan.outputs.jobs).web
+    name: Browser (${{ matrix.project }})
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix).web }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm workspace
+        uses: santi020k/quality/actions/setup-pnpm@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/ms-playwright
+        with:
+          cache-save: default-branch
+          node-version-file: ".node-version"
+          playwright-browsers: ${{ matrix.browser }}
+      - name: Build and test the selected browser
+        uses: santi020k/quality/actions/impact-jobs@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
+        env:
+          PLAYWRIGHT_PROJECT: ${{ matrix.project }}
+        with:
+          command: run
+          nodes: ${{ toJSON(fromJSON(needs.plan.outputs.nodes).web) }}
 
   plan:
     permissions:
       contents: read
       actions: read
     outputs:
-      jobs: ${{ steps.select.outputs.jobs }}
+      jobs: ${{ steps.impact.outputs.jobs }}
+      nodes: ${{ steps.impact.outputs.nodes }}
+      matrix: ${{ steps.select.outputs.matrix }}
+      steps: ${{ steps.select.outputs.steps }}
     name: Quality impact plan
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -95,6 +148,7 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           EVENT_NAME: ${{ github.event_name }}
+          RUN_WEB: ${{ fromJSON(steps.select.outputs.jobs).web }}
           HEAD_REF: ${{ github.head_ref }}
         run: |
           set -euo pipefail
@@ -103,6 +157,17 @@ jobs:
           else
             quality impact plan --full --format json > "$RUNNER_TEMP/quality-impact-plan.json"
           fi
+          # A retry or expired result can require browsers even on a docs-only PR.
+          # Never let the base diff suppress a requested lane or omit its build.
+          if [[ "$RUN_WEB" == true ]] && ! jq -e 'any(.selected[]; .id == "browser")' "$RUNNER_TEMP/quality-impact-plan.json" > /dev/null; then
+            quality impact plan --full --format json > "$RUNNER_TEMP/quality-impact-plan.json"
+          fi
+      - id: impact
+        uses: santi020k/quality/actions/impact-jobs@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
+        with:
+          command: select
+          plan: ${{ runner.temp }}/quality-impact-plan.json
+          jobs: ${{ steps.select.outputs.jobs }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: quality-impact-${{ github.run_attempt }}
@@ -110,28 +175,10 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      # A skipped web job must remain skipped in Actions history. These checks
-      # still read documentation, untracked output or live advisory data.
-      - uses: santi020k/quality/actions/setup-pnpm@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
-        if: fromJSON(steps.select.outputs.jobs).web == false
-        with:
-          cache-save: default-branch
-          node-version-file: ".node-version"
-      - name: Verify repository-wide inputs on reuse
-        if: fromJSON(steps.select.outputs.jobs).web == false
-        run: |
-          pnpm exec quality stack check
-          pnpm exec tilde install
-          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
-          go_home="$(go env GOPATH)"
-          export PATH="$go_home/bin:$PATH"
-          pnpm run check:privacy --source-only
-          pnpm run quality --exclude site,og-audit,types,unit
-
   gate:
     name: Quality gate
     if: always()
-    needs: [plan, web]
+    needs: [plan, checks, verify, web]
     runs-on: ubuntu-latest
     steps:
       - uses: santi020k/quality/actions/incremental-ci@cf8143f33e8117b7e55841585482730824817a73 # v5.0.0
