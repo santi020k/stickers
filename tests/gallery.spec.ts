@@ -15,6 +15,15 @@ async function expectExternalTabs(page: Page) {
   await expect(page.locator(`a[target]:not(${external})`)).toHaveCount(0)
 }
 
+// Limit concurrent requests to the preview server and preserve archive indices across batches.
+async function checkFiles<T>(items: readonly T[], check: (item: T, index: number) => Promise<void>) {
+  const size = 8
+  const offsets = Array.from({ length: Math.ceil(items.length / size) }, (_, i) => i * size)
+  await Array.fromAsync(offsets, start =>
+    Promise.all(items.slice(start, start + size).map((item, index) => check(item, start + index)))
+  )
+}
+
 /** WCAG contrast between an element's text and its own opaque background. */
 function contrast(element: Element) {
   const { backgroundColor, color } = getComputedStyle(element)
@@ -43,7 +52,7 @@ for (const lang of ['es', 'en'] as const) {
     })
   }
 
-  test(`${lang} gallery links to every pack and its individual files`, async ({ page, request }) => {
+  test(`${lang} gallery shows every pack without errors`, async ({ page }) => {
     const errors: string[] = []
     page.on('pageerror', error => errors.push(error.message))
     await page.goto(home(lang))
@@ -53,9 +62,13 @@ for (const lang of ['es', 'en'] as const) {
     await expect(page.locator('.ui-icon:empty')).toHaveCount(0)
     await expect(page.getByRole('heading', { level: 1 })).toContainText(t.heading)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-    await Array.fromAsync(packs, async (pack, packIndex) => {
-      // Chromium can suppress downloads after ten rapid clicks on the same page.
-      if (packIndex > 0 && packIndex % 10 === 0) await page.reload()
+    expect(errors).toEqual([])
+  })
+  for (const pack of packs) {
+    test(`${lang} gallery links to ${pack.name} and its individual files`, async ({ page, request }) => {
+      const errors: string[] = []
+      page.on('pageerror', error => errors.push(error.message))
+      await page.goto(home(lang))
       await expect(page.getByRole('link', { name: `${t.open} · ${pack.name}` })).toHaveAttribute(
         'href',
         route(lang, pack)
@@ -72,17 +85,15 @@ for (const lang of ['es', 'en'] as const) {
       const bytes = await readFile(await download.path())
       expect(bytes.equals(await readFile(`public${packUrl(pack)}`))).toBe(true)
       const files = unzipSync(bytes)
-      await Promise.all(
-        pack.stickers.map(async (sticker, index) => {
-          const response = await request.get(imageUrl(sticker.id))
-          expect(response.status()).toBe(200)
-          const image = files[`${String(index + 1).padStart(3, '0')}.webp`]
-          expect(image && (await response.body()).equals(image)).toBe(true)
-        })
-      )
+      await checkFiles(pack.stickers, async (sticker, index) => {
+        const response = await request.get(imageUrl(sticker.id))
+        expect(response.status()).toBe(200)
+        const image = files[`${String(index + 1).padStart(3, '0')}.webp`]
+        expect(image && (await response.body()).equals(image)).toBe(true)
+      })
+      expect(errors).toEqual([])
     })
-    expect(errors).toEqual([])
-  })
+  }
   test(`${lang} opening Sticker Maker leaves the gallery in the original tab`, async ({ context, page }) => {
     await page.goto(home(lang))
     const install = page.locator('.install-pack[href^="https://"]').first()
@@ -208,14 +219,20 @@ for (const lang of ['es', 'en'] as const) {
       ]
     }
   ] as const) {
-    test(`${lang} finds every ${pack.name} sticker by project and opens a shared reaction`, async ({ page }) => {
-      await page.goto(home(lang))
-      const results = page.locator('.tile:visible')
-      await Array.fromAsync([...pack.projects], async ([name, prefix, count]) => {
+    for (const [name, prefix, count] of pack.projects) {
+      test(`${lang} finds every ${pack.name} sticker for ${name}`, async ({ page }) => {
+        await page.goto(home(lang))
         await page.getByRole('searchbox').fill(name)
-        await expect(results).toHaveCount(count)
+        await expect(page.locator('.tile:visible')).toHaveCount(count)
         await expect(page.locator(`[data-pack="${pack.name}"][data-id^="${prefix}-"]:visible`)).toHaveCount(count)
       })
+    }
+    test(`${lang} opens a shared ${pack.name} reaction`, async ({ page }) => {
+      const [name, , count] = pack.projects.at(-1) ?? pack.projects[0]
+      await page.goto(home(lang))
+      const results = page.locator('.tile:visible')
+      await page.getByRole('searchbox').fill(name)
+      await expect(results).toHaveCount(count)
       const id = await results.first().getAttribute('data-id')
       await page.goto(`${home(lang)}#sticker-${id}`)
       const preview = page.getByRole('dialog')
@@ -364,8 +381,8 @@ for (const lang of ['es', 'en'] as const) {
     await expect(button).toHaveAttribute('data-state', 'hidden')
     await expect(button).toBeHidden()
   })
-  test(`${lang} pack pages keep the installation guide and Council add-on accessible`, async ({ page }) => {
-    await Array.fromAsync(packs, async pack => {
+  for (const pack of packs) {
+    test(`${lang} ${pack.name} installation guide${pack.extra ? ' and add-on' : ''}`, async ({ page }) => {
       await page.goto(route(lang, pack))
       await expectExternalTabs(page)
       await expect(page.locator('h1')).toHaveText(pack.name)
@@ -405,7 +422,7 @@ for (const lang of ['es', 'en'] as const) {
         expect(download.suggestedFilename()).toBe(pack.extra.file)
       }
     })
-  })
+  }
 
   test(`${lang} install leads to the chosen pack even before Sticker Maker approval`, async ({ page }) => {
     const pack = packs.find(item => !published[item.id])
@@ -480,21 +497,23 @@ test('the missing page speaks both languages and links to each gallery', async (
   await expect(page.getByRole('link', { name: copy.en.notFoundBack })).toHaveAttribute('href', '/en/')
 })
 
-test('the gallery shows small copies and opens the original sticker', async ({ page, request }) => {
+for (const size of thumbnailSizes) {
+  test(`every sticker has a small ${size}px copy`, async ({ request }) => {
+    await checkFiles(all, async sticker => {
+      const response = await request.get(`/thumbs/${size}/${sticker.id}.webp`)
+      expect(response.status()).toBe(200)
+      expect(response.headers()['content-type']).toBe('image/webp')
+      expect((await response.body()).length).toBeLessThan(50000)
+    })
+  })
+}
+
+test('the gallery shows small copies and opens the original sticker', async ({ page }) => {
   await page.goto('/')
   const image = page.locator('.sticker img').first()
   await expect(image).toHaveJSProperty('complete', true)
   expect(await image.evaluate((el: HTMLImageElement) => el.currentSrc)).toMatch(
     /\/thumbs\/(?:192|384)\/santi-que-mas-pues\.webp$/u
-  )
-  await Promise.all(
-    all.flatMap(sticker =>
-      thumbnailSizes.map(async size => {
-        const response = await request.get(`/thumbs/${size}/${sticker.id}.webp`)
-        expect(response.headers()['content-type']).toBe('image/webp')
-        expect((await response.body()).length).toBeLessThan(50000)
-      })
-    )
   )
   // Only the covers on screen and the next few load at first. The rest load before they scroll into view.
   const lastCover = page.locator('.pack').last().locator('img').first()
