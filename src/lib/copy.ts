@@ -53,7 +53,8 @@ export const copy = {
     description:
       'Probá las reacciones de Modo CI, Modo apps, Zero, la manada, Noah, Aleja, Santi y El Culto en un chat. Descargá stickers y packs para WhatsApp.',
     site: 'Una colección de',
-    clear: 'Borrar búsqueda'
+    clear: 'Borrar búsqueda',
+    backToTop: 'Volver arriba'
   },
   en: {
     retiredPack: 'This pack no longer receives updates.',
@@ -110,6 +111,7 @@ export const copy = {
     description:
       'Preview reactions from Modo CI, Modo apps, Zero, La manada, Noah, Aleja, Santi and El Culto in a chat and download WhatsApp stickers and packs.',
     site: 'A collection by',
-    clear: 'Clear search'
+    clear: 'Clear search',
+    backToTop: 'Back to top'
   }
 }

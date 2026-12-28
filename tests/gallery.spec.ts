@@ -105,7 +105,16 @@ for (const lang of ['es', 'en'] as const) {
     await expect(dialog.locator('#position')).toHaveText(`1 / ${all.length}`)
     await dialog.getByRole('button', { name: t.dark }).click()
     await expect(dialog.locator('.chat')).toHaveClass(/dark/u)
+    await expect(dialog.locator('#night .ui-icon')).toHaveAttribute('data-ui-living-state', '1')
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async () => undefined } })
+    })
+    await dialog.getByRole('button', { name: t.copyLink }).click()
+    await expect(dialog.locator('#feedback')).toHaveText(t.copied)
+    const copyIcon = dialog.locator('#copy .ui-icon')
+    await expect(copyIcon).toHaveAttribute('data-ui-living-state', 'copied')
     await page.keyboard.press('ArrowLeft')
+    await expect(copyIcon).toHaveAttribute('data-ui-living-state', 'idle')
     await expect(dialog.locator('#position')).toHaveText(`${all.length} / ${all.length}`)
     await dialog.getByRole('button', { name: t.next }).click()
     await expect(dialog.locator('#picture img')).toHaveAttribute('src', '/stickers/santi-que-mas-pues.webp')
@@ -295,6 +304,32 @@ for (const lang of ['es', 'en'] as const) {
     await prev.click()
     await expect(prev).toBeDisabled()
     await expect(first).toBeInViewport({ ratio: 0.95 })
+  })
+  test(`${lang} back to top returns to the content without covering hearts`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(home(lang))
+    const button = page.locator('.to-top')
+    await expect(button).toHaveAttribute('data-state', 'hidden')
+    await expect(button).toBeHidden()
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight / 2))
+    const top = page.getByRole('button', { name: t.backToTop })
+    await expect(top).toBeVisible()
+    const overlaps = await page.evaluate(() => {
+      const own = document.querySelector('.to-top')?.getBoundingClientRect()
+      if (!own) return -1
+      return [...document.querySelectorAll('.tile .heart')].filter(heart => {
+        const box = heart.getBoundingClientRect()
+        return box.left < own.right && own.left < box.right && box.top < own.bottom && own.top < box.bottom
+      }).length
+    })
+    expect(overlaps).toBe(0)
+    await top.focus()
+    await page.keyboard.press('Enter')
+    // Reduced motion jumps straight to the top instead of scrolling smoothly.
+    expect(await page.evaluate(() => window.scrollY)).toBe(0)
+    await expect(page.locator('main')).toBeFocused()
+    await expect(button).toHaveAttribute('data-state', 'hidden')
+    await expect(button).toBeHidden()
   })
   test(`${lang} pack pages keep the installation guide and Council add-on accessible`, async ({ page }) => {
     await Array.fromAsync(packs, async pack => {

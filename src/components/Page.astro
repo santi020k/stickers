@@ -1,4 +1,5 @@
 ---
+import BackToTop from '@santi020k/lumen-astro/components/BackToTop'
 import Button from '@santi020k/lumen-astro/components/Button'
 import ButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
 import Dialog from '@santi020k/lumen-astro/components/Dialog'
@@ -7,6 +8,7 @@ import Icon from '@santi020k/lumen-astro/components/Icon'
 import Image from '@santi020k/lumen-astro/components/Image'
 import Link from '@santi020k/lumen-astro/components/Link'
 import SkipLink from '@santi020k/lumen-astro/components/SkipLink'
+import UIPrimitives from '@santi020k/lumen-astro/runtime'
 import { getRouteManifestImage, getRouteManifestRoute, parseRouteManifest } from '@santi020k/og'
 import MetadataHead from '@santi020k/og/astro/head'
 import { breadcrumbSchema, composeJsonLd, serializeJsonLd, webPageSchema } from '@santi020k/og/schema'
@@ -237,6 +239,9 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
         </Link>
       </div>
     </footer>
+    <BackToTop class="to-top" revealAfter={800} focusTarget="#main" aria-label={t.backToTop} title={t.backToTop}>
+      <Icon name="arrow-up" />
+    </BackToTop>
     <Preview lang={lang} />
     <Dialog id="install" closedby="any" aria-labelledby="guide-title">
       <form method="dialog">
@@ -245,6 +250,7 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
         </DialogClose>
       </form>
     </Dialog>
+    <UIPrimitives />
     <script>
       import '../lib/interactions'
     </script>

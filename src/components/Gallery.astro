@@ -66,6 +66,7 @@ const filters = [
         (id === 'all' || (!sharedTopics.includes(id) && items.some(s => s.topics.includes(id)))) && (
           <Button
             class="filter"
+            liquid
             data-filter={id}
             aria-pressed={index === 0 ? 'true' : 'false'}
             variant="ghost"
