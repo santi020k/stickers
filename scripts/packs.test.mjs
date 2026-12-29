@@ -44,7 +44,7 @@ test('El Culto contains 47 individually addressable stickers across three packs'
   const additions = collection.flatMap(pack => (pack.extra ? [pack.stickers.length - pack.extra.start] : []))
   assert.deepEqual(additions, [9])
   assert.equal(packs.length, 19)
-  assert.equal(packs.flatMap(pack => pack.stickers).length, 293)
+  assert.equal(packs.flatMap(pack => pack.stickers).length, 301)
   const ids = packs.flatMap(pack => pack.stickers.map(sticker => sticker.id))
   assert.equal(ids.length, new Set(ids).size)
 })
@@ -58,8 +58,8 @@ test('Santi020k packs have distinct tray icons and the expected sticker counts',
       ['zero-extra', 6],
       ['zero-memes', 6],
       ['con-zero', 6],
-      ['zero-sin-contexto', 12],
-      ['la-quincena', 10],
+      ['zero-sin-contexto', 15],
+      ['la-quincena', 15],
       ['modo-apps', 17],
       ['modo-ci', 13],
       ['la-manada', 13],
@@ -116,14 +116,38 @@ test('Zero sin contexto and La quincena keep their archive order', () => {
       'palomitas',
       'aplauso',
       'lagrimas',
-      'escondido'
+      'escondido',
+      'lupa',
+      'bandera',
+      'cohete'
     ].map(id => `zero-${id}`)
   )
   assert.deepEqual(
     order('la-quincena'),
-    ['pagaron', 'vacio', 'nequi', 'casa', 'deuda', 'caro', 'merezco', 'compras', 'invitas', 'ahorro'].map(
-      id => `quincena-${id}`
-    )
+    [
+      'pagaron',
+      'vacio',
+      'nequi',
+      'casa',
+      'deuda',
+      'caro',
+      'merezco',
+      'compras',
+      'invitas',
+      'ahorro',
+      'facturas',
+      'descuento',
+      'transferencia',
+      'prestamo',
+      'pago'
+    ].map(id => `quincena-${id}`)
+  )
+})
+
+test('the six Zero packs stay together at the front of the catalog', () => {
+  assert.deepEqual(
+    packs.slice(0, 6).map(pack => pack.id),
+    ['zero', 'zero-extra', 'zero-memes', 'con-zero', 'zero-sin-contexto', 'la-quincena']
   )
 })
 

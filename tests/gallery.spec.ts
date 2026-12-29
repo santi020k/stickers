@@ -194,7 +194,7 @@ for (const lang of ['es', 'en'] as const) {
     await search.fill(lang === 'es' ? 'parce' : 'dude')
     await expect(page.locator('[data-id="santi-parce"]')).toBeVisible()
     await search.fill('Santi020k')
-    await expect(results).toHaveCount(246)
+    await expect(results).toHaveCount(254)
     await page.getByRole('button', { name: 'Dev', exact: true }).click()
     await expect(results).toHaveCount(39)
     await expect(page.locator('[data-pack="Zero"]:visible')).toHaveCount(3)
@@ -298,17 +298,17 @@ for (const lang of ['es', 'en'] as const) {
     const search = page.getByRole('searchbox')
     const results = page.locator('.tile:visible')
     await page.locator('[data-filter="pets"]').click()
-    await expect(results).toHaveCount(79)
+    await expect(results).toHaveCount(87)
     await search.fill('Zero')
-    await expect(results).toHaveCount(53)
+    await expect(results).toHaveCount(61)
     await Array.fromAsync(
       [
         ['Zero', 13],
         ['Más Zero', 6],
         ['Memes de Zero', 6],
         ['Con Zero', 6],
-        ['Zero sin contexto', 12],
-        ['La quincena', 10]
+        ['Zero sin contexto', 15],
+        ['La quincena', 15]
       ] as const,
       async ([name, count]) => {
         await expect(page.locator(`[data-pack="${name}"]:visible`)).toHaveCount(count)

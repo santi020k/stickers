@@ -4,7 +4,7 @@
   </a>
 </h1>
 
-<p align="center">Browse 293 stickers in 19 packs, preview a reaction in a light or dark chat and download a WebP or a whole WhatsApp pack.</p>
+<p align="center">Browse 301 stickers in 19 packs, preview a reaction in a light or dark chat and download a WebP or a whole WhatsApp pack.</p>
 
 <p align="center">
   <a href="https://github.com/santi020k/stickers/actions/workflows/ci.yml"><img src="https://github.com/santi020k/stickers/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
@@ -32,8 +32,8 @@
 | Más Zero                    |        6 | [Español](https://stickers.santi020k.com/packs/zero-extra/) · [English](https://stickers.santi020k.com/en/packs/zero-extra/)               |
 | Memes de Zero               |        6 | [Español](https://stickers.santi020k.com/packs/zero-memes/) · [English](https://stickers.santi020k.com/en/packs/zero-memes/)               |
 | Con Zero                    |        6 | [Español](https://stickers.santi020k.com/packs/con-zero/) · [English](https://stickers.santi020k.com/en/packs/con-zero/)                   |
-| Zero sin contexto           |       12 | [Español](https://stickers.santi020k.com/packs/zero-sin-contexto/) · [English](https://stickers.santi020k.com/en/packs/zero-sin-contexto/) |
-| La quincena                 |       10 | [Español](https://stickers.santi020k.com/packs/la-quincena/) · [English](https://stickers.santi020k.com/en/packs/la-quincena/)             |
+| Zero sin contexto           |       15 | [Español](https://stickers.santi020k.com/packs/zero-sin-contexto/) · [English](https://stickers.santi020k.com/en/packs/zero-sin-contexto/) |
+| La quincena                 |       15 | [Español](https://stickers.santi020k.com/packs/la-quincena/) · [English](https://stickers.santi020k.com/en/packs/la-quincena/)             |
 | Modo apps                   |       17 | [Español](https://stickers.santi020k.com/packs/modo-apps/) · [English](https://stickers.santi020k.com/en/packs/modo-apps/)                 |
 | Modo CI                     |       13 | [Español](https://stickers.santi020k.com/packs/modo-ci/) · [English](https://stickers.santi020k.com/en/packs/modo-ci/)                     |
 | La manada                   |       13 | [Español](https://stickers.santi020k.com/packs/la-manada/) · [English](https://stickers.santi020k.com/en/packs/la-manada/)                 |
@@ -48,7 +48,7 @@
 | El Culto - El Consejo       |       29 | [Español](https://stickers.santi020k.com/packs/el-consejo/) · [English](https://stickers.santi020k.com/en/packs/el-consejo/)               |
 | El Culto - Memes del parche |        9 | [Español](https://stickers.santi020k.com/packs/memes-del-parche/) · [English](https://stickers.santi020k.com/en/packs/memes-del-parche/)   |
 
-Zero brings the felt ferret from the Santi020k website to the chat, complete with headphones and the violet underscore. Más Zero adds six everyday replies, from a gift box to a dash for the toilet paper. Memes de Zero puts the ferret in six classic memes, including Two Buttons, Disaster Girl, Math Lady, Stonks, Side Eye Chloe and Roll Safe, and the Meme filter finds them. Con Zero covers six shared moments, from a whisper to a fist bump. Zero sin contexto has twelve reactions without captions, from vanishing into a cardboard box to watching the drama with popcorn. La quincena follows payday in ten stickers, from a shower of banknotes to an empty wallet and a piggy bank. Search for `Zero` to find all 53. La manada includes three solo reactions for each of Noah, Emma and Kloeh, plus four group stickers. Noah has his own pack with 13 more solo reactions. The Pets filter finds all eight packs. Search a dog's name to see every sticker featuring that dog.
+Zero brings the felt ferret from the Santi020k website to the chat, complete with headphones and the violet underscore. Más Zero adds six everyday replies, from a gift box to a dash for the toilet paper. Memes de Zero puts the ferret in six classic memes, including Two Buttons, Disaster Girl, Math Lady, Stonks, Side Eye Chloe and Roll Safe, and the Meme filter finds them. Con Zero covers six shared moments, from a whisper to a fist bump. Zero sin contexto has 15 reactions without captions, from vanishing into a cardboard box to watching the drama with popcorn and blasting off on a rocket. La quincena follows payday in 15 stickers, from a shower of banknotes to a pile of bills, an empty wallet and a piggy bank. Search for `Zero` to find all 61. La manada includes three solo reactions for each of Noah, Emma and Kloeh, plus four group stickers. Noah has his own pack with 13 more solo reactions. The Pets filter finds all eight packs. Search a dog's name to see every sticker featuring that dog.
 
 Modo apps brings together Lu from Lumen UI, the PostLens camera, the Between Contractions timer and the RoadScore car. Search for a project by name to find its reactions, five for Lu and four for each of the others, or [download all 17](public/downloads/modo-apps.wastickers).
 

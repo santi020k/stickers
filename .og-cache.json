@@ -4,307 +4,307 @@
     "share.png": {
       "baseDirectory": "public",
       "digest": "a0fb9ced068eaba19bb2cf066076ab5337ac4144238dd715149a33f71f4f740e",
-      "fingerprint": "6bbd39c72c6f3e197b6f8debc8c7bc27f5dfb5eb803f2fc103986dece9c7f2c4",
+      "fingerprint": "57b8a2eb2fad520477489345c14f1abdf35aaf24405567c0629f39ff7a53da8e",
       "output": "share.png"
     },
     "og/es/zero.jpg": {
       "baseDirectory": "public",
       "digest": "09b0d4605b97fab4e76334f857e6ede1872484032bf29b3fb704c5915033beae",
-      "fingerprint": "77af6fbd5d0e9dbf48df7f615bf8c8dfc9827f8597c01015228ed26f09c64c29",
+      "fingerprint": "f0071289b8bde347730c4c0c526573f54bbbaca0e552bf45aa5fc4939bf9049b",
       "output": "og/es/zero.jpg"
     },
     "og/en/zero.jpg": {
       "baseDirectory": "public",
       "digest": "4b7546ff4aef0edbfb36bf1573a2a7b15122fc4213de595d6b0c083aa34b0af7",
-      "fingerprint": "60ede91663921aaf54f6cf599f136bcc0534796f345f4243eb4b1546a0da693d",
+      "fingerprint": "32a07561c0d1828a176cf2150b825c9c3940fc89180b331e20d41c5169dec866",
       "output": "og/en/zero.jpg"
     },
     "og/es/zero-extra.jpg": {
       "baseDirectory": "public",
       "digest": "a9384ec44d9f045d2f7080e8ba6de50de86ee263061551d94ed88e66bd88ffad",
-      "fingerprint": "e5f29f165237fb2e32c22d48bac782d033676058364e178be615d788d3dabc5d",
+      "fingerprint": "64cf78310d2a44025b6e0e2094c62fef579e3885da0b8bcd8a35c528bb1c03f2",
       "output": "og/es/zero-extra.jpg"
     },
     "og/en/zero-extra.jpg": {
       "baseDirectory": "public",
       "digest": "eaf6f2ed60e693dbe600a7be0b1628ec69d1580e2d3b58d561e6d7273b983d71",
-      "fingerprint": "68ffd17879e11e1710346cbe8ad4925f6847999ade43e3c8f77668c002195678",
+      "fingerprint": "6142097f27cbe1c39122921e882ca7c4258905931d4250805f0d146e3e6ea9aa",
       "output": "og/en/zero-extra.jpg"
     },
     "og/es/zero-memes.jpg": {
       "baseDirectory": "public",
       "digest": "04d25a1b5d7591a775f5ec4c022d32d28baadd7b790b62a86de26586aa4b6484",
-      "fingerprint": "b5ac4868b21e5a5d1fd61b664461a940926e8fa880a59407af625b781fde44cd",
+      "fingerprint": "5784ab5b4cc6f9e9a4349cba47e367dbdd29a9dca447de1b77534744e6e2850c",
       "output": "og/es/zero-memes.jpg"
     },
     "og/en/zero-memes.jpg": {
       "baseDirectory": "public",
       "digest": "894f4bcce0adf294da900b23e1aed9ce5dc83bce8a40247699f653cdbd389267",
-      "fingerprint": "d39b519c54e08b959d596e4bc857d0e465d65b387411f0c8db8d1507923a8735",
+      "fingerprint": "0442175163231ce6dbf7e42a4d233ec0eed84f083555a8cb6f7dc604e93c47d5",
       "output": "og/en/zero-memes.jpg"
     },
     "og/es/con-zero.jpg": {
       "baseDirectory": "public",
       "digest": "cd4a310990c09f2e4b45accf9da198fd7b65b3e94afb5d67fafeb7e67556a5f8",
-      "fingerprint": "e8f61021767b8f941e215a72560e918c11070c600070dd97f5b5dda015a7a3f4",
+      "fingerprint": "e1474ec3247752525615ba21e6a0a2cb62b4059eb661dacd13cae77a54da1279",
       "output": "og/es/con-zero.jpg"
     },
     "og/en/con-zero.jpg": {
       "baseDirectory": "public",
       "digest": "24dd30fd854dd870a3341a2152aa2c188c3fb19678a738ac6e5ee09515dc9724",
-      "fingerprint": "c7c80e23f7733f604c89feab250173b7e29fcba1affb7a78f55d9d820e92d0b2",
+      "fingerprint": "501095034529443ef052762046dcc0cff62a7cdb5a846ea81fd8f1c589777bcc",
       "output": "og/en/con-zero.jpg"
     },
     "og/es/zero-sin-contexto.jpg": {
       "baseDirectory": "public",
-      "digest": "c7c27de0fe7d3af6204779f7fb270a93b53f184674a702a6e30a60b665588188",
-      "fingerprint": "42680b562acfa7d5772a520cc09a7fa5c70badd7a49f346f469c1fb9deb6e0f1",
+      "digest": "e3258c8890f8aa348fb3f2db8038b87c07b0eb48cfad996e6890c0b13506e489",
+      "fingerprint": "375ee67d46e9da49c99b205222b08673ba3ca3fdb925d3d6470f5bec75b499a4",
       "output": "og/es/zero-sin-contexto.jpg"
     },
     "og/en/zero-sin-contexto.jpg": {
       "baseDirectory": "public",
-      "digest": "a2f03340e87a6ba1007800bafb2fd97d0249596dd7757834c78d7229c5bbeee6",
-      "fingerprint": "cfeb2cbbaa199d4fcc5bccd9ce89a22ddbf133f890ce5bd081be03af45e49be7",
+      "digest": "25e9f89a28d2cbe263e0617d6cb9fc1a87ad9235eb0623f6bde2973a04fa2cb8",
+      "fingerprint": "55d0c60ae21f0e2de19ced4337115c6edd3860edfe98de0893b479df32707401",
       "output": "og/en/zero-sin-contexto.jpg"
     },
     "og/es/la-quincena.jpg": {
       "baseDirectory": "public",
-      "digest": "5fd0d06eb680cf5fcaf7466f1206981348e8a4f419d8f3fb8982eb5cd51db232",
-      "fingerprint": "22867a4582090f24674fb10055765dc720bf01e120960b209e27158ef31d25c4",
+      "digest": "a2fb089df9ca6c996eacffce944e41bba263cb8bb308ddebd94b12b15fd20212",
+      "fingerprint": "ab7194fd7d27963772c2fd65c9eefe9ccc89538366067a39403126952abc4318",
       "output": "og/es/la-quincena.jpg"
     },
     "og/en/la-quincena.jpg": {
       "baseDirectory": "public",
-      "digest": "ab9d6d9e851f744b9b69762ced14f879f30445143d2bb2ef3cf9ca664e4986ca",
-      "fingerprint": "b3bf8b04839fdf6912af4aa81b081145b16f340b9cfb9ce19e068ef2fdd46b15",
+      "digest": "2ff2b70bb8b22c11946c5c1c138fb0193062369c5eabb6e32d22c8c2b3945444",
+      "fingerprint": "5b92f5cc14f7cf1da4d035dc211f0292a2c2b610e29e2e91b1b4a88ad5d57786",
       "output": "og/en/la-quincena.jpg"
     },
     "og/es/modo-apps.jpg": {
       "baseDirectory": "public",
       "digest": "d0df488244118b740be7c9f17f505fb807c5d910cfa99ac0192e5740de1566d1",
-      "fingerprint": "46578ee1b58a6cd49827dcc506e229dd354ab2eb26e3b35747ac966a91029046",
+      "fingerprint": "47f8bcb5d934424c2054067bf9725508f326fa6c0d7b551334b3b26b843b8c99",
       "output": "og/es/modo-apps.jpg"
     },
     "og/en/modo-apps.jpg": {
       "baseDirectory": "public",
       "digest": "8d7d6e52047dbba933e2033af5f006387d8405b0a3c8e48d78f71721832b7c9c",
-      "fingerprint": "4e438a4766a94c79818270bc73d5789e8f224ce545f23a7588a57f86b0282f12",
+      "fingerprint": "8ea7bdd0bce1fc20688632820a432dca951a2018035d0e649900bacd3cb451e8",
       "output": "og/en/modo-apps.jpg"
     },
     "og/es/modo-ci.jpg": {
       "baseDirectory": "public",
       "digest": "07800fe93cdbb4b716624b108d39c18f349d9f401c004aea975776b9fae35f76",
-      "fingerprint": "e945de1e14bb6dacb444ade53ec80de5a8673491d7bcfe0c0ae3fe529841ba42",
+      "fingerprint": "0d07b030caaf094d74ce348a37cee64473bbb4880bc425a9921786497c9a6822",
       "output": "og/es/modo-ci.jpg"
     },
     "og/en/modo-ci.jpg": {
       "baseDirectory": "public",
       "digest": "524b8984ccbabd7f044557beb1b811ac83036aa43ae44b3eae4a84a3365069e9",
-      "fingerprint": "49ac7dd78a711d51b8e5b260a240198476f8dee80206d0bd71df048cc4637549",
+      "fingerprint": "04817fe11d44d6aab59d1a3607871785edf5c3c043a303813f52bba19eef5a80",
       "output": "og/en/modo-ci.jpg"
     },
     "og/es/la-manada.jpg": {
       "baseDirectory": "public",
       "digest": "5d653444c78969caec330ef509910527875d42f6d9117b1b08b9fec1a008b731",
-      "fingerprint": "8c8db7a4bfc1ad4a6e486776522e483b4b818d152657e0798f6f0e87be411b52",
+      "fingerprint": "1c6691b0e1feb0e4a5721a482ac10bddedd1136589805ecc7a7cb40700ab88b5",
       "output": "og/es/la-manada.jpg"
     },
     "og/en/la-manada.jpg": {
       "baseDirectory": "public",
       "digest": "a0094f061672f02ab26528dd809d884afe1e8081d53a093a49f8412208cbc9ef",
-      "fingerprint": "3940d7c5cadd61b758cf2660c0fb03f71738b829fb20582c4775e6b892bc7aee",
+      "fingerprint": "4c54c456fedfbe07ba53888597a0bb6614086fa325e4eb660622d78f4708650c",
       "output": "og/en/la-manada.jpg"
     },
     "og/es/noah.jpg": {
       "baseDirectory": "public",
       "digest": "4e7e32737abeed5e410f5a9a248df2ec92eb1f8aac4330a68c8ea953e5d46e39",
-      "fingerprint": "583ba6aa060a3355d1a314e2c6a0aa170df70035a820ba51f98ed4e61e227009",
+      "fingerprint": "580c5c7a50439a2471553d77036ee0311d83724c252e6a1c28bd6ef52f90e628",
       "output": "og/es/noah.jpg"
     },
     "og/en/noah.jpg": {
       "baseDirectory": "public",
       "digest": "f56154181626dd72fcc0dd02637a2fb7c0670e0701e2a05f5de50b77b5669ec5",
-      "fingerprint": "3cd0e956d545212bbfe154652a3c418778bcfd0e70dcf2a0bddde9003700c500",
+      "fingerprint": "8bfff7422d512911cfd47387c5907f034b8e13e2e5961e19cb313fd7ca6b2420",
       "output": "og/en/noah.jpg"
     },
     "og/es/modo-aleja.jpg": {
       "baseDirectory": "public",
       "digest": "ee7225db7605db63fdeef7526b4132b0e4c05c3aa4cd511101277f36f93294db",
-      "fingerprint": "f5907450be56b720702ea47668bca70ff2712d41151c4668c2106b5a948577df",
+      "fingerprint": "451116d8f90988723c50a15ad146660c724bcd0c1dc2392cc4de42555df6d2a4",
       "output": "og/es/modo-aleja.jpg"
     },
     "og/en/modo-aleja.jpg": {
       "baseDirectory": "public",
       "digest": "7eb517c82c7311f075b32927a1bce27bb56d50a078accce1fcec6b1c693cee5b",
-      "fingerprint": "a308e8a071ebd2906ec8f8a44fec700446342a4d09fb105434e3a33ed7e0a4fe",
+      "fingerprint": "ced7ae3f5d9e12c5f01b6973fb9c63c9fa27a5ad7349999c35653fa0a4e860c0",
       "output": "og/en/modo-aleja.jpg"
     },
     "og/es/con-aleja.jpg": {
       "baseDirectory": "public",
       "digest": "1f0fb2d9dabc079b387420d25c4b5d293b57f179b621339c74dc27d86ec2f6d4",
-      "fingerprint": "d4a2f3b6e3ea4782e7d43dc09c1d29e856005a67fcbcf658b62cbf85b26bb299",
+      "fingerprint": "31ac7f3598958507bac954cb6327c96b2d10827ce4d7e6ee16afa51aac114d7a",
       "output": "og/es/con-aleja.jpg"
     },
     "og/en/con-aleja.jpg": {
       "baseDirectory": "public",
       "digest": "0a3e5e5577750bdca40cf63d71b1373637bdb4c09aa5fd61e9aa65272029b64b",
-      "fingerprint": "c173716b55310544b9bb6b24b68b138278bae77595b9f2f99bb109396f1aa80b",
+      "fingerprint": "faf3db66b53ac33fe8da4842f1442181dd8fd24c796e0d2086f09ae1c16d7564",
       "output": "og/en/con-aleja.jpg"
     },
     "og/es/modo-papa.jpg": {
       "baseDirectory": "public",
       "digest": "3e7fa97408fc487d5ae7001a563bef0bc6100dfac41acfc0329ffbfc33a22988",
-      "fingerprint": "63f658479d6531862d41ac1329bb6911c15c79dfc7e7993fa9ebeba2d92100ae",
+      "fingerprint": "6cd0c54ed3a0ccc43223e0e600e0a2275183ad4470e5928e65d1836d30262d19",
       "output": "og/es/modo-papa.jpg"
     },
     "og/en/modo-papa.jpg": {
       "baseDirectory": "public",
       "digest": "a05c920b8355af67e29e76d324e3d60c4862552d2bf2865e1521b2789cd03829",
-      "fingerprint": "dbb2b546e072936bffb581cafa3ba0072036c62f85c33a6dce4ffc8951a3cc68",
+      "fingerprint": "65ba824ca21d38c0e9fc7696e9cc5116d76388f01ff4b4ee4d37da6cf8b2c12e",
       "output": "og/en/modo-papa.jpg"
     },
     "og/es/santi-al-dia.jpg": {
       "baseDirectory": "public",
       "digest": "b810812ace344b3eb2181c019882e6cbc13d1b8d1ba49248ae4c4723b81be1e1",
-      "fingerprint": "6f0afa82ee9e5e008426818804d9a58a0a40b969dcaab4622e934dff4993dd40",
+      "fingerprint": "e774f34b94fca3c9b389a398cdc0a0fe50a6b82ba6c4d22d1b0129a660092b6d",
       "output": "og/es/santi-al-dia.jpg"
     },
     "og/en/santi-al-dia.jpg": {
       "baseDirectory": "public",
       "digest": "c46cc647fe968710c99b388a1eec2c12e7d7f7af459aac80d4d6954c56a638a4",
-      "fingerprint": "9df1f59d1ef106d471f16f055ea33cf5bcc55c43d01bcf84d1e86e269bf05148",
+      "fingerprint": "075718b7bbc34f7a51a1dd869cf52ef7e6b356e42123c8d9416d29e6a776b307",
       "output": "og/en/santi-al-dia.jpg"
     },
     "og/es/modo-santi.jpg": {
       "baseDirectory": "public",
       "digest": "69545b78259f6e1701daca41400c34a9ddeb7a9f8ee395315b1e16f6356f0f42",
-      "fingerprint": "ce38260cba51d838085801713bc6380c378f26caa2d7fc2e959bdcc48b62ec81",
+      "fingerprint": "f87d1a87d71f504674d1b4e78ade93851e0d497357413f0252eacc827c2bccfd",
       "output": "og/es/modo-santi.jpg"
     },
     "og/en/modo-santi.jpg": {
       "baseDirectory": "public",
       "digest": "99cf8ac6c117c3d56b0dfd1f7d88d750c13ee4d8aa083bd55b559a4e533ab2bd",
-      "fingerprint": "7084e472569beb0a2d0ee0ac16d78a8460d6da7244f7ed82122c31858495be65",
+      "fingerprint": "f80f0853a1e0a180ba77289e65d5fda35e889602e605ec433691d7d487cd3126",
       "output": "og/en/modo-santi.jpg"
     },
     "og/es/modo-dev.jpg": {
       "baseDirectory": "public",
       "digest": "47d18b71c3c7fe9ff8c34b4d1027f58918a806e363e43754bbaca1001794b3fb",
-      "fingerprint": "ef5d96681bec25761d579da4d42ee4cd569907db970ff047a112b7393c3af308",
+      "fingerprint": "e9539f3afe27570ddcc0238193e6757f498b0de2b9fc7a0dbb5a3875024b17ff",
       "output": "og/es/modo-dev.jpg"
     },
     "og/en/modo-dev.jpg": {
       "baseDirectory": "public",
       "digest": "597bf24209325ae2b707c76df1fd81c582afe77d503ad1caa3856dc0a403fa2f",
-      "fingerprint": "ee73655c8aa80f5c9a63054f46f29f6736d1d975461670deaa6bae6aa3631bfd",
+      "fingerprint": "74ad407708ab0eba85975c4157dba3d529da987554ea8f568be954140d2338cc",
       "output": "og/en/modo-dev.jpg"
     },
     "og/es/el-duo.jpg": {
       "baseDirectory": "public",
       "digest": "dd0bedc1fc3f37acff2e36a2bb9bd00c373ca7bdcb1fda88f0fd128609ab8d09",
-      "fingerprint": "1284c8bed5d8bdd408992db6358edc663b99f873df39542b18cf720e7a99bf9b",
+      "fingerprint": "b23b393de5d364fe714f3bd16d6c739a96a1c8c3a94fa2dc1b075d801161b3ed",
       "output": "og/es/el-duo.jpg"
     },
     "og/en/el-duo.jpg": {
       "baseDirectory": "public",
       "digest": "4be6e9eaf3d3e005d54b9fd467ab900f9549a200dc96abb6c89386454363e043",
-      "fingerprint": "abe411d2f5d7c362c36c3c328918c44d9a303637899dd6a4523b3edcda186bcb",
+      "fingerprint": "d28d7b906a53f90e308dd760a49250d9c2987feb4871fa5d73357f9fdd5c9700",
       "output": "og/en/el-duo.jpg"
     },
     "og/es/el-consejo.jpg": {
       "baseDirectory": "public",
       "digest": "a4e97f9f22a8182f563f63bfea0e6780215852f11ce94fe3a019f1ac109606c3",
-      "fingerprint": "fd58afcfb3c4782ca7283bac968e004e4ca2a961f88dcb107238e14fdbeaeebf",
+      "fingerprint": "1a72e4907345db749fc11ceff9f2f66a2344730eb4b1bff955d09449d7a28d38",
       "output": "og/es/el-consejo.jpg"
     },
     "og/en/el-consejo.jpg": {
       "baseDirectory": "public",
       "digest": "af7684941c0920325ed606690b8ae7ac40b10cc670605af8278fd43016e2172e",
-      "fingerprint": "48590596ff776bf752f3f3d6da5a2055ce1096956e94b9df426c22fedd9da8b5",
+      "fingerprint": "5f02ded755c0f04b5a9e29bba99351508749c1477663ff46c4872c81247e9546",
       "output": "og/en/el-consejo.jpg"
     },
     "og/es/memes-del-parche.jpg": {
       "baseDirectory": "public",
       "digest": "c622374aac21b1a1ac3ec5b75a182194ebc981fa52e40d14a2aecd1a16784e2f",
-      "fingerprint": "737501b2033d175f93458cc9f2c7ef1f98843d23da941d8787dd6d477f978744",
+      "fingerprint": "0b07cc53a98fb1c7f870efc7d8ebedb2bb3602042626905f96a0d0406c3e17fe",
       "output": "og/es/memes-del-parche.jpg"
     },
     "og/en/memes-del-parche.jpg": {
       "baseDirectory": "public",
       "digest": "e028aa1b6c181d82daecbd7012bf5cbdf565bafa99701c5e6f9f2a67ca33f503",
-      "fingerprint": "a980c87864cfd22974409015a7e0ed5849e0d6e8419998c7632c5f9e6fd7406f",
+      "fingerprint": "0c1d7aba8812f2d1a1b85101f46572ac9d1afc2dd4ac9b0722bfb346e9a7ca26",
       "output": "og/en/memes-del-parche.jpg"
     },
     "og/es/character-zero.jpg": {
       "baseDirectory": "public",
-      "digest": "98a37c6dcea0858778df3aa122587730d8256f196495b02960090f37fd7cedef",
-      "fingerprint": "392d2d8bcacc3183f9e0f541cf9a00af23e0f2ada332bb9890a35c04accee0bf",
+      "digest": "3cd72dd2e1668b16463efc88a5d1b2997a7d45bc746b876d9cd92d44dfcdf3f0",
+      "fingerprint": "604133e111c0a229871e9dd8d1c188b46efb4bcdcb77b78135da39a8740d31fc",
       "output": "og/es/character-zero.jpg"
     },
     "og/en/character-zero.jpg": {
       "baseDirectory": "public",
-      "digest": "8c23ce1e673b8e26652d6815f0c980d89edf1d09118972c11f4dbfb6b3ccb981",
-      "fingerprint": "775bc0b607eae39dc2e351bec5fa83b2e6e17d0e1e5cb25d6a5fa946c7ed8cd1",
+      "digest": "0731fc388c820c888c62d555cbbaf528bc005cca303bb900ef5c835101f7feb7",
+      "fingerprint": "66f40cad11633568e5c7fd7c27c25913fbcf51fe28edd3d33bb1454395fe10c8",
       "output": "og/en/character-zero.jpg"
     },
     "og/es/character-aleja.jpg": {
       "baseDirectory": "public",
       "digest": "7d29c610b28a5558c04091d775e0e2fc5f830b5c78765a3fe54913ac85241aac",
-      "fingerprint": "846e4a3fce2457da7aaace4d7be696b20eaaa407a338ce0c0237c3260e5d9b74",
+      "fingerprint": "f8558a136951bbb9b1ef92831f7490bc39d779512e954ef3de5e3480b2a921a8",
       "output": "og/es/character-aleja.jpg"
     },
     "og/en/character-aleja.jpg": {
       "baseDirectory": "public",
       "digest": "5eb4dc72da7a2874ffe7a7f7b06fe99166fd333d8a354b57c5c078663b6098db",
-      "fingerprint": "4ebf683ff005a1333bebf504b2089224da600492bf7b609ec61ba40226db3c81",
+      "fingerprint": "0e030b495e5f4e51692810446c2e2ab58a82607099bda33dacdaf4dcc99f2cde",
       "output": "og/en/character-aleja.jpg"
     },
     "og/es/character-santi.jpg": {
       "baseDirectory": "public",
       "digest": "6a34b377fda78aa3b6053134d93dc8ef4990d13cba6417ad0ba41c96b82fb687",
-      "fingerprint": "0837e008803d636e471d3f55d5884d6931b99fe30a0b37e31fd3e4644b4c481b",
+      "fingerprint": "58c1e1462c51307aa8601eba31f39e1344ed12d4c7cda5bd7d69b8bad8c2a615",
       "output": "og/es/character-santi.jpg"
     },
     "og/en/character-santi.jpg": {
       "baseDirectory": "public",
       "digest": "2d94adf0357ab86e8ae36a59329c5b3d721fdc848b98be7785ca559893bc506b",
-      "fingerprint": "baa063e6c8f4efc9213c3dba7d90842b9da3207c458d76db42ad817cd5fb5e19",
+      "fingerprint": "6e16983a8b7d870ac59a344c35f8c78da0dce6eb1e03eb190714edf1ce4beced",
       "output": "og/en/character-santi.jpg"
     },
     "og/es/character-noah.jpg": {
       "baseDirectory": "public",
       "digest": "e127b2246cd7eb0140ef3b634c3fe11fa9fc8f816de5c8cbce12ad5f00b79501",
-      "fingerprint": "22479e3c4deb89996a2e9aa28c5b113d6ea738f1eb822d00af8fef1456cf7768",
+      "fingerprint": "604632c2e239f3d9b397304585735528ce5bb5c06d79f8e8113c4bab793e1f30",
       "output": "og/es/character-noah.jpg"
     },
     "og/en/character-noah.jpg": {
       "baseDirectory": "public",
       "digest": "5d0fc11f541b48a4dd520e0b304ff72c4c918351e7131c811c3574c598d0916b",
-      "fingerprint": "ca5a15d374784454bf2d4886dd32886ce9ea16bcc50ca5de92231a7faeed6cbf",
+      "fingerprint": "14cae2f0b1a2745ba4c2b30b7aa659ecf70bd20d7aa1e2d2a987cc955b037ac9",
       "output": "og/en/character-noah.jpg"
     },
     "og/es/character-emma.jpg": {
       "baseDirectory": "public",
       "digest": "83b5464e5724c612e69d6c18b84c21ed8382dc7c91f72dc075151b5deab1a675",
-      "fingerprint": "a28d644f2e64a4d8338728d99aafcb5f7ff57cb7ca3fa8a57ce15d03cb873e43",
+      "fingerprint": "e0c39c99c600e62d8354a2168f60d17ebba3904e288faa84c969cc89e289c14c",
       "output": "og/es/character-emma.jpg"
     },
     "og/en/character-emma.jpg": {
       "baseDirectory": "public",
       "digest": "3954c0ac8a23be134416ebfbd60cb8457070b4833bf8c6883090d0fe5f48889c",
-      "fingerprint": "95aa6cea0486559d47c83f98b963d38e82c44a842a1de072df1f6598d99277f1",
+      "fingerprint": "507099b57da878b232ff0d1f289674ce0d0d36f4f00deab09620ce4f6c02b05b",
       "output": "og/en/character-emma.jpg"
     },
     "og/es/character-kloeh.jpg": {
       "baseDirectory": "public",
       "digest": "fafbb5ef611deef8c57f35a75653548cb8089dc5562251092fb7897e52ff07ef",
-      "fingerprint": "d570e9e4c19df02037226c89662b32948b8564382b59e65d11710bb22d79fd15",
+      "fingerprint": "2c7451ffbcdc41d443c9047a5d20bb68bf8db708a40ce31181e7d3a18a6b88e8",
       "output": "og/es/character-kloeh.jpg"
     },
     "og/en/character-kloeh.jpg": {
       "baseDirectory": "public",
       "digest": "ef0c5b4b5c56eea4ff219b73c7f03e6409b513f87543d4917613c40052c493b5",
-      "fingerprint": "63474c688ea83c4e50d86920b3af1796d4ce957719dacbd466f09e3ea768a1f3",
+      "fingerprint": "cfb6b1e84b841942f4d41e2fe761e6a2f1d0c0a781898a4bae9618a444a37fa3",
       "output": "og/en/character-kloeh.jpg"
     }
   },
