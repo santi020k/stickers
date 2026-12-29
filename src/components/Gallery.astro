@@ -1,5 +1,6 @@
 ---
 import Button from '@santi020k/lumen-astro/components/Button'
+import Collapsible from '@santi020k/lumen-astro/components/Collapsible'
 import Icon from '@santi020k/lumen-astro/components/Icon'
 import Image from '@santi020k/lumen-astro/components/Image'
 import Input from '@santi020k/lumen-astro/components/Input'
@@ -77,16 +78,6 @@ const reactionPicks = picks
       </Button>
     </div>
   </div>
-  <fieldset class="emoji-shortcuts interactive" aria-label={t.emojiShortcuts}>
-    {t.emoji.map(([symbol = '', name = '']) => {
-      const label = t.emojiSearch.replace('{name}', name)
-      return (
-        <Button variant="ghost" size="icon" class="emoji" data-emoji={symbol} aria-pressed="false" aria-label={label} title={label}>
-          <span aria-hidden="true">{symbol}</span>
-        </Button>
-      )
-    })}
-  </fieldset>
   <output
     id="search-status"
     class="visually-hidden"
@@ -95,52 +86,72 @@ const reactionPicks = picks
     data-many={t.resultMany}
     data-empty={t.empty}
   ></output>
-  <fieldset class="filters interactive" aria-label={t.filter}>
+  <!-- The curated reactions come first; the other topics wait under “More filters”. A collection and one topic combine. -->
+  <fieldset class="filters picks interactive" aria-label={t.filter}>
     <Button class="filter" liquid data-filter="all" aria-pressed="true" variant="ghost">
       <Icon name="layout-grid" />
       {t.moods[0]}
     </Button>
-    {addedCount > 0 && addedCount < items.length && (
-      <Button class="filter" liquid data-filter="added" aria-pressed="false" variant="ghost">
-        <Icon name="sparkles" />
-        {t.added} ({addedCount})
+    {reactionPicks.map(({ pick, count }) => (
+      <Button
+        class="filter pick"
+        liquid
+        data-filter={pickFilter(pick)}
+        data-label={pick[lang]}
+        aria-pressed="false"
+        aria-label={`${pick[lang]} (${count})`}
+        variant="ghost"
+      >
+        <span aria-hidden="true">{pick.emoji}</span>
+        {pick[lang]}
       </Button>
-    )}
-    {filters.map(
-      ({ id, icon }, index) =>
-        (!sharedTopics.includes(id) && items.some(s => s.topics.includes(id))) && (
-          <Button
-            class="filter"
-            liquid
-            data-filter={id}
-            aria-pressed="false"
-            variant="ghost"
-          >
-            <Icon name={icon} />
-            {t.moods[index + 1]}
+    ))}
+  </fieldset>
+  <Collapsible class="more-filters interactive" icon="chevron" open={reactionPicks.length === 0 || undefined}>
+    <summary>{t.moreFilters}</summary>
+    <fieldset class="filters" aria-label={t.moreFilters}>
+      {addedCount > 0 && addedCount < items.length && (
+        <Button class="filter" liquid data-filter="added" data-label={t.added} aria-pressed="false" variant="ghost">
+          <Icon name="sparkles" />
+          <span>{t.added} (<span id="added-count">{addedCount}</span>)</span>
+        </Button>
+      )}
+      {filters.map(
+        ({ id, icon }, index) =>
+          (!sharedTopics.includes(id) && items.some(s => s.topics.includes(id))) && (
+            <Button
+              class="filter"
+              liquid
+              data-filter={id}
+              data-label={t.moods[index + 1]}
+              aria-pressed="false"
+              variant="ghost"
+            >
+              <Icon name={icon} />
+              {t.moods[index + 1]}
+            </Button>
+          )
+      )}
+    </fieldset>
+    <fieldset class="emoji-shortcuts interactive" aria-label={t.emojiShortcuts}>
+      {t.emoji.map(([symbol = '', name = '']) => {
+        const label = t.emojiSearch.replace('{name}', name)
+        return (
+          <Button variant="ghost" size="icon" class="emoji" data-emoji={symbol} aria-pressed="false" aria-label={label} title={label}>
+            <span aria-hidden="true">{symbol}</span>
           </Button>
         )
-    )}
-  </fieldset>
-  {reactionPicks.length > 0 && (
-    <fieldset class="filters picks interactive" aria-label={t.picks}>
-      <span class="picks-label" aria-hidden="true">{t.picks}</span>
-      {reactionPicks.map(({ pick, count }) => (
-        <Button
-          class="filter pick"
-          liquid
-          data-filter={pickFilter(pick)}
-          data-label={pick[lang]}
-          aria-pressed="false"
-          aria-label={`${pick[lang]} (${count})`}
-          variant="ghost"
-        >
-          <span aria-hidden="true">{pick.emoji}</span>
-          {pick[lang]}
-        </Button>
-      ))}
+      })}
     </fieldset>
-  )}
+  </Collapsible>
+  <fieldset class="active-filters interactive" aria-label={t.activeFilters} hidden>
+    {(['group', 'topic'] as const).map(kind => (
+      <Button class="filter active-filter" liquid variant="ghost" data-remove={kind} data-template={t.removeFilter} hidden>
+        <span class="active-filter-name"></span>
+        <Icon name="x" />
+      </Button>
+    ))}
+  </fieldset>
   <div class="discover">
     {!pack && <details>
       <summary>{t.characters}</summary>
@@ -149,8 +160,8 @@ const reactionPicks = picks
       </nav>
     </details>}
     {!pack && !character && <>
-      <Button variant="ghost" class="interactive" data-filter="new" aria-pressed="false">{t.newItems}</Button>
-      <Button variant="ghost" class="interactive" data-filter="recent" aria-pressed="false">{t.recent}</Button>
+      <Button variant="ghost" class="interactive" data-filter="new" data-label={t.newItems} aria-pressed="false">{t.newItems}</Button>
+      <Button variant="ghost" class="interactive" data-filter="recent" data-label={t.recent} aria-pressed="false">{t.recent}</Button>
       <Button variant="ghost" class="interactive" id="clear-recent" data-cleared={t.recentCleared} hidden>{t.clearRecent}</Button>
       <Button variant="ghost" class="interactive" id="daily">{t.daily}</Button>
     </>}

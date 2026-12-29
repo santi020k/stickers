@@ -68,9 +68,17 @@ let saved = readSaved()
 const syncOffline = setupOffline(saved)
 const params = new URLSearchParams(location.search)
 search.value = (params.get('q') ?? '').slice(0, search.maxLength)
-const knownFilters = new Set([...filters.map(button => button.dataset.filter), ...labels.keys()])
-const requested = params.get('filter') ?? ''
-let filter = knownFilters.has(requested) ? requested : 'all'
+// One collection and one topic combine, as in `?filter=group-zero&filter=pick-chisme`. A single value still works.
+const groupIds = new Set(groupPanels.map(panel => panel.dataset.group))
+const topicIds = new Set(filters.map(button => button.dataset.filter).filter(id => id !== 'all'))
+const requested = params.getAll('filter')
+let group = requested.find(id => groupIds.has(id)) ?? ''
+let filter = requested.find(id => topicIds.has(id)) ?? 'all'
+const activeFilters = get('.active-filters', HTMLElement)
+const removeButtons = [...activeFilters.querySelectorAll<HTMLButtonElement>('[data-remove]')]
+const moreFilters = document.querySelector<HTMLDetailsElement>('.more-filters')
+// A shared link to a secondary topic shows where it lives.
+if (moreFilters?.querySelector(`[data-filter="${CSS.escape(filter)}"]`)) moreFilters.open = true
 let matches = cards
 let selection: HTMLElement | undefined
 let isFavorites = false
@@ -105,37 +113,62 @@ function results() {
   const ranks = new Map<HTMLElement, number>()
   clear.hidden = !search.value
   get('kbd', HTMLElement).hidden = Boolean(search.value)
-  label.textContent = isFavorites ? (label.dataset.favorites ?? '') : (labels.get(filter) ?? defaultTitle)
+  // The heading names the view and every active filter, such as “Zero · Chisme”.
+  const names = [isFavorites ? label.dataset.favorites : '', labels.get(group), labels.get(filter)].filter(Boolean)
+  label.textContent = names.length ? names.join(' · ') : defaultTitle
   for (const panel of groupPanels) {
-    const open = panel.dataset.group === filter
+    const open = panel.dataset.group === group
     if (panel.open !== open) panel.open = open
   }
+  for (const button of removeButtons) {
+    const name = labels.get(button.dataset.remove === 'group' ? group : filter) ?? ''
+    button.hidden = !name
+    button.setAttribute('aria-label', (button.dataset.template ?? '{name}').replace('{name}', name))
+    const text = button.querySelector('.active-filter-name')
+    if (text) text.textContent = name
+  }
+  activeFilters.hidden = removeButtons.every(button => button.hidden)
   get('#exit-favorites', HTMLAnchorElement).hidden = !isFavorites
   if (isFavorites) savedLink.setAttribute('aria-current', 'location')
   else savedLink.removeAttribute('aria-current')
   get('#liked-total', HTMLElement).textContent = saved.size ? String(saved.size) : ''
-  for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.filter === filter))
+  for (const button of filters) {
+    const id = button.dataset.filter
+    button.setAttribute('aria-pressed', String(id === 'all' ? filter === 'all' && !group : id === filter))
+  }
   for (const button of emojiButtons)
     button.setAttribute('aria-pressed', String(search.value.trim() === button.dataset.emoji))
-  syncQuery(search.value, filter)
+  syncQuery(
+    search.value,
+    [group, filter].filter(id => id && id !== 'all')
+  )
   if (personal) personal.hidden = !isFavorites
   if (isFavorites) collections?.update(saved)
   const inRecent = filter === 'recent'
   if (clearRecentButton) clearRecentButton.hidden = !inRecent || !recent.length
   tip.textContent = inRecent && !recent.length ? (tip.dataset.recent ?? '') : defaultTip
+  // Count each choice within the current collection, search and favorites before applying the topic.
+  const counts = new Map<string, number>()
   matches = cards.filter((card, position) => {
     const active = saved.has(card.dataset.id ?? '')
     const entry = searchIndex[position]
-    const byTopic = inRecent
-      ? recent.includes(card.dataset.id ?? '')
-      : filter === 'all' || card.dataset.topics?.split(' ').includes(filter)
-    const inScope = (!isFavorites || active) && byTopic
+    const topics = card.dataset.topics?.split(' ') ?? []
+    const byTopic = inRecent ? recent.includes(card.dataset.id ?? '') : filter === 'all' || topics.includes(filter)
+    const inScope = (!isFavorites || active) && (!group || topics.includes(group))
     const score = inScope && entry ? rank(entry, query) : undefined
-    if (score !== undefined) ranks.set(card, score)
-    card.hidden = score === undefined
+    if (score !== undefined) {
+      for (const topic of topics) counts.set(topic, (counts.get(topic) ?? 0) + 1)
+      if (byTopic) ranks.set(card, score)
+    }
+    card.hidden = !byTopic || score === undefined
     card.querySelector('button')?.setAttribute('aria-pressed', String(active))
     return !card.hidden
   })
+  for (const button of filters) {
+    const count = counts.get(button.dataset.filter ?? '') ?? 0
+    if (button.classList.contains('pick')) button.setAttribute('aria-label', `${button.dataset.label} (${count})`)
+    if (button.dataset.filter === 'added') get('#added-count', HTMLElement).textContent = String(count)
+  }
   // Move the tiles instead of using CSS order, so Tab follows the visible order. Clearing restores the original.
   // Recent keeps its own order; a search lists exact captions first and keeps the gallery order within each rank.
   const ranked = !inRecent && query.groups.length > 0
@@ -213,6 +246,7 @@ function toggleSavedView(value: boolean, initial: boolean) {
   if (!initial) {
     search.value = ''
     filter = 'all'
+    group = ''
   }
   results()
   gallery.focus({ preventScroll: true })
@@ -248,17 +282,32 @@ for (const card of cards) {
 }
 for (const button of filters) {
   button.addEventListener('click', () => {
-    filter = button.dataset.filter ?? 'all'
+    const id = button.dataset.filter ?? 'all'
+    // “All” clears both filters. A topic keeps the open collection, and pressing it again removes it.
+    if (id === 'all') group = ''
+    filter = id === filter ? 'all' : id
     results()
     announce(undefined, 0)
   })
 }
+for (const button of removeButtons) {
+  button.addEventListener('click', () => {
+    if (button.dataset.remove === 'group') group = ''
+    else filter = 'all'
+    results()
+    announce(undefined, 0)
+    // Focus moves to the remaining filter, or to “All” once none is left.
+    const target =
+      removeButtons.find(other => !other.hidden) ?? document.querySelector<HTMLButtonElement>('[data-filter="all"]')
+    target?.focus()
+  })
+}
 for (const panel of groupPanels) {
   panel.addEventListener('toggle', () => {
-    const id = panel.dataset.group ?? 'all'
-    // Opening one group closes the previous one first; only the last closed group clears the filter.
-    if (panel.open ? filter === id : filter !== id || groupPanels.some(other => other.open)) return
-    filter = panel.open ? id : 'all'
+    const id = panel.dataset.group ?? ''
+    // Opening one group closes the previous one first; only the last closed group clears the collection.
+    if (panel.open ? group === id : group !== id || groupPanels.some(other => other.open)) return
+    group = panel.open ? id : ''
     results()
     announce(undefined, 0)
   })
@@ -272,7 +321,8 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-show]')
       toggleSavedView(false, false)
     }
     search.value = ''
-    filter = id
+    group = id
+    filter = 'all'
     results()
     announce(undefined, 0)
     gallery.focus({ preventScroll: true })
@@ -296,6 +346,7 @@ clearRecentButton?.addEventListener('click', () => {
 
 function reset() {
   filter = 'all'
+  group = ''
   search.value = ''
   results()
   search.focus()

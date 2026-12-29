@@ -28,6 +28,7 @@ test('the daily sticker follows the UTC day, matches in both languages and does 
 
 test('emoji shortcuts search, update the URL and toggle from the keyboard', async ({ page }) => {
   await page.goto('/')
+  await page.locator('.more-filters > summary').click()
   const total = await page.locator('.tile').count()
   const laugh = page.getByRole('button', { name: 'Buscar risa' })
   await laugh.click()
@@ -44,6 +45,7 @@ test('emoji shortcuts search, update the URL and toggle from the keyboard', asyn
   await expect(laugh).toHaveAttribute('aria-pressed', 'false')
   await expect(page.locator('.tile:visible')).toHaveCount(total)
   await page.goto('/en/')
+  await page.locator('.more-filters > summary').click()
   await expect(page.getByRole('button', { name: 'Search for laughter' })).toBeVisible()
 })
 

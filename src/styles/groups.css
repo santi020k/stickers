@@ -220,27 +220,104 @@
     border: 1px solid CanvasText;
   }
 }
-/* Curated reactions sit under the topic filters as a quieter row. */
-.picks {
-  margin-top: -10px;
-  gap: 7px;
-}
-.picks-label {
-  color: hsl(var(--ink-muted));
-  font-weight: 650;
-  font-size: 0.88rem;
-  margin-right: 4px;
-}
+/* The curated reactions lead the filters. The other topics wait under “More filters”. */
 .pick.ui-button {
-  --ui-button-padding: 6px 13px;
-  font-size: 0.87rem;
   gap: 6px;
 }
+.more-filters.ui-collapsible {
+  --ui-disclosure-inset: 0px;
+  --ui-disclosure-indicator-size: 1.25rem;
+  --ui-disclosure-indicator-background: transparent;
+  --ui-disclosure-indicator-background-open: transparent;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  margin: -12px 0 18px;
+}
+.more-filters.ui-collapsible > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  margin: 0;
+  padding: 7px 38px 7px 14px;
+  border: 1px solid #dfddd8;
+  border-radius: 100px;
+  background: white;
+  color: hsl(var(--ink-muted));
+  font: 650 0.88rem var(--ui-font);
+}
+.more-filters.ui-collapsible > summary:hover,
+.more-filters.ui-collapsible[open] > summary {
+  border-color: hsl(var(--ink));
+  background: white;
+  color: hsl(var(--ink));
+}
+.more-filters.ui-collapsible > summary:focus-visible {
+  border-radius: 100px;
+  outline: 3px solid var(--ui-focus-ring);
+  outline-offset: 3px;
+}
+.more-filters.ui-collapsible > summary::before {
+  top: 50%;
+  inset-inline-end: 12px;
+  translate: 0 -50%;
+}
+.more-filters.ui-collapsible > summary::after {
+  --ui-disclosure-icon-size: 0.42rem;
+  top: calc(50% - 0.32rem);
+  inset-inline-end: calc(12px + (1.25rem - 0.42rem) / 2);
+}
+.more-filters.ui-collapsible[open] {
+  padding: 0;
+}
+.more-filters.ui-collapsible[open] > summary {
+  margin-block-end: 0;
+}
+.more-filters .filters {
+  margin: 10px 0 0;
+  flex-wrap: wrap;
+  overflow: visible;
+  padding: 0;
+}
+/* A collection and a topic show as chips that remove one filter each. */
+.active-filters {
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: -6px 0 18px;
+}
+.active-filters[hidden] {
+  display: none;
+}
+.filter.active-filter.ui-button {
+  --ui-button-padding: 6px 10px 6px 14px;
+  gap: 6px;
+  background: #eee8ff;
+  border-color: #cfc3fb;
+  font-size: 0.87rem;
+}
+.filter.active-filter.ui-button:hover {
+  border-color: hsl(var(--ink));
+}
+.active-filter .ui-icon {
+  --ui-icon-size: 15px;
+}
 @media (max-width: 850px) {
-  .picks {
-    margin-top: -8px;
+  .more-filters.ui-collapsible {
+    margin: -6px 0 14px;
   }
-  .picks-label {
-    display: none;
+  .active-filters {
+    margin: -4px 0 14px;
+  }
+}
+@media (forced-colors: active) {
+  .more-filters.ui-collapsible > summary,
+  .active-filter.ui-button {
+    border: 1px solid ButtonText;
   }
 }

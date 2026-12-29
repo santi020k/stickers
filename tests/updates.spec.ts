@@ -8,6 +8,8 @@ for (const lang of ['es', 'en'] as const) {
   test(`${lang} latest additions respect pack order, search and retirement`, async ({ page }) => {
     await page.goto(home(lang))
     const added = page.locator('[data-filter="added"]')
+    const more = page.locator('.more-filters > summary')
+    await more.click()
     await added.click()
     await expect(added).toHaveAttribute('aria-pressed', 'true')
     const visible = page.locator('.tile:visible')
@@ -22,9 +24,13 @@ for (const lang of ['es', 'en'] as const) {
     await page.goto(route(lang, pack))
     await expect(page.locator('.pack-update')).toContainText(t.updated)
     await expect(page.locator('time')).toHaveAttribute('datetime', '2026-12-27')
+    // “More filters” opens from the keyboard and keeps the topic inside it reachable.
+    await more.focus()
+    await page.keyboard.press('Enter')
     await added.focus()
     await page.keyboard.press('Enter')
     await expect(visible).toHaveCount(20)
+    await expect(page.locator('#gallery-label')).toHaveText(t.added)
     await expect(visible.first()).toHaveAttribute('data-id', 'aleja-otra-monster')
     await expect(visible.last()).toHaveAttribute('data-id', 'aleja-estoy-ocupada')
     await visible.first().locator('a').click()

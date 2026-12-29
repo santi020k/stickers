@@ -43,18 +43,19 @@ export function trackRecent(link: HTMLAnchorElement, refresh: () => void) {
   })
 }
 
-export function syncQuery(query: string, topic: string) {
+/** Writes the search and active filters, such as `?filter=group-zero&filter=pick-chisme`. */
+export function syncQuery(query: string, active: readonly string[]) {
   const url = new URL(location.href)
   if (query) url.searchParams.set('q', query)
   else url.searchParams.delete('q')
-  if (topic === 'all') url.searchParams.delete('filter')
-  else url.searchParams.set('filter', topic)
+  url.searchParams.delete('filter')
+  for (const id of active) url.searchParams.append('filter', id)
   if (url.href !== location.href) history.replaceState(history.state, '', url)
-  // The other language opens with the same search and topic.
+  // The other language opens with the same search and filters.
   for (const link of document.querySelectorAll<HTMLAnchorElement>('.languages a[hreflang]')) {
     const target = new URL(link.pathname, url)
     if (query) target.searchParams.set('q', query)
-    if (topic !== 'all') target.searchParams.set('filter', topic)
+    for (const id of active) target.searchParams.append('filter', id)
     if (url.hash === '#favorites' || url.hash.startsWith('#collection=')) target.hash = url.hash
     link.setAttribute('href', target.pathname + target.search + target.hash)
   }
