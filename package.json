@@ -72,7 +72,7 @@
     "@santi020k/og": "2.0.1",
     "@santi020k/pawl": "1.2.0",
     "@santi020k/pawl-policy": "1.2.0",
-    "@santi020k/quality": "5.0.0",
+    "@santi020k/quality": "5.1.0",
     "@santi020k/tilde": "1.1.0",
     "@types/node": "^22.20.8",
     "chrome-launcher": "1.2.3",
