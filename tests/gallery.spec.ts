@@ -527,6 +527,8 @@ test('the gallery shows small copies and opens the original sticker', async ({ p
   await page.locator('#group-classic > summary').click()
   await lastCover.scrollIntoViewIfNeeded()
   await expect.poll(() => lastCover.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0)
+  await page.locator('#group-classic > summary').click()
+  await expect(image).toBeVisible()
   await page.locator('.sticker').first().click()
   await expect(page.locator('#picture img')).toHaveJSProperty('naturalWidth', 512)
 })
