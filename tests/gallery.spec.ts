@@ -69,7 +69,7 @@ for (const lang of ['es', 'en'] as const) {
       const errors: string[] = []
       page.on('pageerror', error => errors.push(error.message))
       await page.goto(home(lang))
-      await expect(page.getByRole('link', { name: `${t.open} · ${pack.name}` })).toHaveAttribute(
+      await expect(page.getByRole('link', { name: `${t.open} · ${pack.name}`, exact: true })).toHaveAttribute(
         'href',
         route(lang, pack)
       )
@@ -80,7 +80,7 @@ for (const lang of ['es', 'en'] as const) {
       await expect(install).toHaveAttribute('href', published[pack.id] ?? `${route(lang, pack)}#guide`)
       const [download] = await Promise.all([
         page.waitForEvent('download'),
-        page.getByRole('link', { name: `${t.download} · ${pack.name}` }).click()
+        page.getByRole('link', { name: `${t.download} · ${pack.name}`, exact: true }).click()
       ])
       const bytes = await readFile(await download.path())
       expect(bytes.equals(await readFile(`public${packUrl(pack)}`))).toBe(true)
