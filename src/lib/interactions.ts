@@ -1,5 +1,5 @@
 import { setupCollections } from './collections'
-import { recent, setupDiscovery, syncQuery, trackRecent } from './discovery'
+import { clearRecent, recent, setupDiscovery, syncQuery, trackRecent } from './discovery'
 import { setupOffline } from './offline'
 import { updatePreview } from './preview-tools'
 import { setupRelated } from './related'
@@ -100,6 +100,30 @@ let matches = cards
 let selection: HTMLElement | undefined
 let isFavorites = false
 const wall = get('.wall', HTMLElement)
+const emojiButtons = [...document.querySelectorAll<HTMLButtonElement>('.emoji-shortcuts [data-emoji]')]
+const clearRecentButton = document.querySelector<HTMLButtonElement>('#clear-recent')
+const status = get('#search-status', HTMLOutputElement)
+let announced = ''
+let announceTimer: ReturnType<typeof setTimeout> | undefined
+
+/** Reads the result count once typing pauses, and only when the message changes. */
+function announce(message?: string, delay = 600) {
+  clearTimeout(announceTimer)
+  announceTimer = setTimeout(() => {
+    const { one = '', many = '', empty = '' } = status.dataset
+    const count = matches.length === 1 ? one : many.replace('{count}', String(matches.length))
+    const text = message ?? (matches.length ? count : empty)
+    if (text === announced) return
+    announced = text
+    status.value = text
+  }, delay)
+}
+
+// Shortcuts that cannot find anything on this page stay hidden.
+for (const button of emojiButtons) {
+  const query = parseQuery(button.dataset.emoji ?? '', packNames)
+  button.hidden = !searchIndex.some(entry => rank(entry, query) !== undefined)
+}
 
 function results() {
   const query = parseQuery(search.value, packNames)
@@ -112,10 +136,13 @@ function results() {
   else savedLink.removeAttribute('aria-current')
   get('#liked-total', HTMLElement).textContent = saved.size ? String(saved.size) : ''
   for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.filter === filter))
+  for (const button of emojiButtons)
+    button.setAttribute('aria-pressed', String(search.value.trim() === button.dataset.emoji))
   syncQuery(search.value, filter)
   if (personal) personal.hidden = !isFavorites
   if (isFavorites) collections?.update(saved)
   const inRecent = filter === 'recent'
+  if (clearRecentButton) clearRecentButton.hidden = !inRecent || !recent.length
   tip.textContent = inRecent && !recent.length ? (tip.dataset.recent ?? '') : defaultTip
   matches = cards.filter((card, position) => {
     const active = saved.has(card.dataset.id ?? '')
@@ -164,6 +191,7 @@ function show(card: HTMLElement) {
   const picture = card.querySelector('img')
   if (!link || !picture) return
   selection = card
+  get('#add-to-chat', HTMLButtonElement).hidden = Boolean(card.dataset.retired)
   const { prompt, caption, pack, page, id } = card.dataset
   // A related reaction may sit outside the current results; arrows then return to the results.
   const at = matches.indexOf(card)
@@ -243,8 +271,23 @@ for (const button of filters) {
   button.addEventListener('click', () => {
     filter = button.dataset.filter ?? 'all'
     results()
+    announce(undefined, 0)
   })
 }
+for (const button of emojiButtons) {
+  button.addEventListener('click', () => {
+    const symbol = button.dataset.emoji ?? ''
+    search.value = search.value.trim() === symbol ? '' : symbol
+    results()
+    announce(undefined, 0)
+  })
+}
+clearRecentButton?.addEventListener('click', () => {
+  clearRecent()
+  results()
+  announce(clearRecentButton.dataset.cleared, 0)
+  document.querySelector<HTMLButtonElement>('[data-filter="recent"]')?.focus()
+})
 
 function reset() {
   filter = 'all'
@@ -257,10 +300,14 @@ get('#reset', HTMLButtonElement).addEventListener('click', reset)
 get('#browse', HTMLButtonElement).addEventListener('click', () => {
   location.hash = 'gallery'
 })
-search.addEventListener('input', results)
+search.addEventListener('input', () => {
+  results()
+  announce()
+})
 clear.addEventListener('click', () => {
   search.value = ''
   results()
+  announce(undefined, 0)
   search.focus()
 })
 if (onHome)
@@ -299,7 +346,7 @@ night.addEventListener('click', () => {
   night.setAttribute('aria-pressed', String(active))
 })
 function stickerUrl(card: HTMLElement) {
-  return `${location.origin + location.pathname}#sticker-${card.dataset.id}`
+  return `${location.origin}${document.documentElement.lang === 'en' ? '/en' : ''}/s/${card.dataset.id}/`
 }
 
 const shareButton = get('#share-link', HTMLButtonElement)

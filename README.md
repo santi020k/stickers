@@ -60,19 +60,21 @@ Modo papá features Santi’s glasses, blond streak and bow tie from his website
 
 Santi al día answers everyday chat with Santi in glasses, a blond streak, a short goatee and a black crewneck, from “Buen día” and “¿Qué más pues?” to “Dale” and “Buenas noches”. Modo Santi and Modo dev keep the retired mustache art: Modo Santi covers everyday chat, from a wave to a birthday cake, and Modo dev follows a developer through code reviews, merge conflicts, releases and production incidents. Search for `Santi020k` to see all sixteen personal packs or use the Dev filter to find Modo CI alongside team chat reactions from Santi, Zero and Lu.
 
-The El Culto - El Consejo page also offers **El Culto - La invocación**, a nine-sticker add-on for people who already have the original 20. The full pack includes these nine. Downloads and the installation guide work without JavaScript. Favorites, named collections and the last 24 stickers downloaded or shared from the preview stay in local browser storage.
+The El Culto - El Consejo page also offers **El Culto - La invocación**, a nine-sticker add-on for people who already have the original 20. The full pack includes these nine. Downloads and the installation guide work without JavaScript. Favorites, named collections and the last 24 stickers downloaded, copied as images or shared from the preview stay in local browser storage.
 
 ## Find a reply and make a pack
 
-Search in either language, including the conversation above a sticker. Exact captions come first. Try `Zero voice note` to combine a character and a message, or look up a reaction with 😂, ❤️ or 👍. [Try “voice note”](https://stickers.santi020k.com/en/?q=voice+note) or [browse Zero across packs](https://stickers.santi020k.com/en/characters/zero/). Switching languages keeps your search and topic. Each character page links directly to the packs that feature that character. **Surprise me** picks from the current results. The daily sticker changes at midnight UTC.
+Search in either language, including the conversation above a sticker. Exact captions come first. Try `Zero voice note` to combine a character and a message, or look up a reaction with 😂, ❤️ or 👍. [Try “voice note”](https://stickers.santi020k.com/en/?q=voice+note) or [browse Zero across packs](https://stickers.santi020k.com/en/characters/zero/). Switching languages keeps your search and topic. Each character page links directly to the packs that feature that character. **Surprise me** picks from the current results. Use the emoji shortcuts to search in one tap. The daily sticker rotates across active packs at midnight UTC. Clear recent activity without changing your favorites.
+
+**Build a chat** lets you arrange up to 16 messages and sticker replies. Pick a side, edit or move each entry, switch the background and download the result as a PNG. The conversation stays in memory until you clear it or leave the page.
 
 Type a message in the preview to compare replies. The message stays on the page and is left out of shared files and links. Swipe horizontally over the chat or use the arrow keys to move through results. Open a similar reaction below the preview to compare replies without losing your search. Browsers with file sharing can send the original WebP to another app. **Copy image** puts only the transparent sticker on the clipboard as a PNG where supported.
 
-Open **Favorites → Build your own pack** to name a selection and save it in this browser. Removing a favorite leaves saved collections intact. Confirm before replacing an existing collection, including a name that differs only in accents or capitalization. Select 3 to 30 stickers to download a custom `.wastickers` file. Move stickers into the order you want and choose a cover for the tray icon. Saved collections remember both. Retired stickers remain available in their original packs.
+Open **Favorites → Build your own pack** to name a selection and save it in this browser. Removing a favorite leaves saved collections intact. Confirm before replacing an existing collection, including a name that differs only in accents or capitalization. Select 3 to 30 stickers to download a custom `.wastickers` file. Move stickers into the order you want and choose a cover for the tray icon. The browser restores your unfinished selection, name, order and cover after a refresh or language switch. Retired stickers remain available in their original packs.
 
 Copy a collection link or scan its QR code on another device. The link contains the sticker IDs in order and the cover choice. Collection names and chat messages stay private. Opening the link lets you review the selection before saving or downloading it. Your favorites stay unchanged.
 
-In **Favorites**, turn on **Keep favorites offline** and wait for the ready message. Reopen the gallery in the same browser to use them without a connection. The production build caches the gallery in both languages and the original WebPs of your favorites. Turn the switch off to remove the offline copies and keep the hearts. Test this with a fresh build and `pnpm run preview` on localhost.
+Use your browser’s install or home screen option to open the gallery as an app in the current language. In **Favorites**, turn on **Keep favorites offline** and wait for the ready message. Reopen the gallery in the same browser to use them without a connection. The production build caches the gallery in both languages and the original WebPs of your favorites. Turn the switch off to remove the offline copies and keep the hearts. Test this with a fresh build and `pnpm run preview` on localhost.
 
 When adding a collection, update the latest pack IDs in `src/components/Gallery.astro` and character membership in `src/lib/characters.ts`. Regenerate social cards and check both languages.
 
@@ -142,7 +144,7 @@ The **New** filter shows additions from the latest catalog date across active pa
 
 When appending stickers, update [updates.json](src/data/updates.json) with the date of the catalog change in YYYY-MM-DD format, the number added at the end of that archive and its new total. For a new pack both counts match. Keep the original order. Dates describe the gallery files, independent of Sticker Maker approval.
 
-Open a preview to copy a link or share it through the browser’s native share menu when available. A recipient opens the same reaction in the same language. If sharing fails, the link remains available to copy.
+Open a preview to copy a link or share it through the browser’s native share menu when available. Each link has a localized page at `/s/<id>/` or `/en/s/<id>/` with its own social image. The page opens the gallery preview automatically when scripts are available and offers a direct download otherwise. If sharing fails, the link remains available to copy.
 
 ## Reviewing stickers
 

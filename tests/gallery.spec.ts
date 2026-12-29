@@ -144,7 +144,7 @@ for (const lang of ['es', 'en'] as const) {
     await expect(dialog.locator('#question')).not.toBeEmpty()
     await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }))
     await dialog.getByRole('button', { name: t.copyLink }).click()
-    await expect(dialog.locator('#feedback')).toHaveText(page.url())
+    await expect(dialog.locator('#feedback')).toHaveText(new URL('s/tengo-otra-idea/', page.url()).href)
     await dialog.getByRole('button', { name: t.close }).click()
     await expect(page).toHaveURL(home(lang))
   })

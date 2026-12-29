@@ -5,7 +5,7 @@ export const copy = {
     recent: 'Recientes',
     daily: 'Sticker del día',
     random: 'Al azar',
-    noRecent: 'Acá vas a ver los stickers que descargues o compartas desde este navegador.',
+    noRecent: 'Acá vas a ver los stickers que descargues, copies como imagen o compartas desde este navegador.',
     retiredPack: 'Este pack ya no recibe actualizaciones.',
     skip: 'Ir al contenido',
     language: 'Idioma',
@@ -73,7 +73,7 @@ export const copy = {
     trustTitle: 'Uso y privacidad',
     trustUse: 'Los stickers son para compartir en tus chats personales.',
     trustFavorites:
-      'Tus favoritos, colecciones y stickers recientes se guardan en este navegador. Podés guardar copias sin conexión. Los enlaces de colecciones incluyen los stickers y la portada. Los de búsquedas incluyen lo que escribiste.',
+      'Tus favoritos, colecciones, borradores de packs y stickers recientes se guardan en este navegador. Podés guardar copias sin conexión. Los enlaces de colecciones incluyen los stickers y la portada. Los de búsquedas incluyen lo que escribiste.',
     trustAnalytics: 'Contamos visitas de forma agregada con Cloudflare Web Analytics.',
     trustNoAnalytics: 'Este sitio no usa analítica.',
     trustRemoval: 'Para pedir que retiremos un sticker, usá el correo de santi020k.com e incluí el enlace al sticker.',
@@ -86,7 +86,24 @@ export const copy = {
       'Probá las reacciones de Modo CI, Modo apps, Zero, la manada, Noah, Aleja, Santi y El Culto en un chat. Descargá stickers y packs para WhatsApp.',
     site: 'Una colección de',
     clear: 'Borrar búsqueda',
-    backToTop: 'Volver arriba'
+    backToTop: 'Volver arriba',
+    emojiShortcuts: 'Búsqueda rápida por emoji',
+    emojiSearch: 'Buscar {name}',
+    emoji: [
+      ['😂', 'risa'],
+      ['❤️', 'amor'],
+      ['👍', 'sí'],
+      ['😢', 'triste'],
+      ['🎉', 'fiesta'],
+      ['😴', 'dormir'],
+      ['🙏', 'gracias'],
+      ['👋', 'saludo'],
+      ['🍕', 'comida']
+    ],
+    clearRecent: 'Borrar recientes',
+    recentCleared: 'Borraste los stickers recientes.',
+    resultOne: '1 sticker',
+    resultMany: '{count} stickers'
   },
   en: {
     characters: 'Characters',
@@ -94,7 +111,7 @@ export const copy = {
     recent: 'Recent',
     daily: 'Sticker of the day',
     random: 'Surprise me',
-    noRecent: 'Stickers you download or share from this browser will appear here.',
+    noRecent: 'Stickers you download, copy as images or share from this browser will appear here.',
     retiredPack: 'This pack no longer receives updates.',
     skip: 'Skip to content',
     language: 'Language',
@@ -163,7 +180,7 @@ export const copy = {
     trustTitle: 'Usage and privacy',
     trustUse: 'The stickers are for sharing in your personal chats.',
     trustFavorites:
-      'This browser stores your favorites, collections, recent stickers and any offline copies you choose to keep. Collection links include the stickers and cover. Search links include your search terms.',
+      'This browser stores your favorites, collections, pack drafts, recent stickers and any offline copies you choose to keep. Collection links include the stickers and cover. Search links include your search terms.',
     trustAnalytics: 'We count visits in aggregate with Cloudflare Web Analytics.',
     trustNoAnalytics: 'This site doesn’t use analytics.',
     trustRemoval:
@@ -177,6 +194,23 @@ export const copy = {
       'Preview reactions from Modo CI, Modo apps, Zero, La manada, Noah, Aleja, Santi and El Culto in a chat and download WhatsApp stickers and packs.',
     site: 'A collection by',
     clear: 'Clear search',
-    backToTop: 'Back to top'
+    backToTop: 'Back to top',
+    emojiShortcuts: 'Quick emoji search',
+    emojiSearch: 'Search for {name}',
+    emoji: [
+      ['😂', 'laughter'],
+      ['❤️', 'love'],
+      ['👍', 'yes'],
+      ['😢', 'sad'],
+      ['🎉', 'party'],
+      ['😴', 'sleep'],
+      ['🙏', 'thanks'],
+      ['👋', 'greetings'],
+      ['🍕', 'food']
+    ],
+    clearRecent: 'Clear recent',
+    recentCleared: 'Recent stickers cleared.',
+    resultOne: '1 sticker',
+    resultMany: '{count} stickers'
   }
 }

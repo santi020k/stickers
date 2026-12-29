@@ -10,18 +10,6 @@ function enabled() {
   }
 }
 
-async function removeCopies() {
-  const registration = await navigator.serviceWorker.getRegistration('/')
-  const url = new URL(worker, location.origin).href
-  if (
-    registration &&
-    [registration.active, registration.waiting, registration.installing].some(item => item?.scriptURL === url)
-  ) {
-    await registration.unregister()
-  }
-  await caches.delete(cacheName)
-}
-
 // Use the resources the gallery actually loads. Lumen also builds hundreds of
 // optional modules that never appear here. Include the lazy custom pack exporter.
 async function galleryAssets() {
@@ -41,7 +29,6 @@ async function galleryAssets() {
 }
 
 async function saveCopies(ids: Set<string>, home: boolean) {
-  if (!(await navigator.serviceWorker.getRegistration('/'))) await navigator.serviceWorker.register(worker)
   await navigator.serviceWorker.ready
   const cache = await caches.open(cacheName)
   const paths = (await cache.keys()).map(request => new URL(request.url).pathname)
@@ -73,6 +60,7 @@ export function setupOffline(saved: Set<string>) {
   // Keep resources for the lazy exporter and QR encoder discoverable even
   // after scrolling through the entire gallery of thumbnails.
   if (panel) performance.setResourceTimingBufferSize?.(1000)
+  const registration = navigator.serviceWorker.register(worker).catch(() => undefined)
   let ids = saved
   let pending = Promise.resolve()
   function update(next: Set<string>, remove = false) {
@@ -82,8 +70,10 @@ export function setupOffline(saved: Set<string>) {
     pending = pending.then(async () => {
       try {
         const keep = enabled()
-        if (keep) await saveCopies(ids, Boolean(panel))
-        else await removeCopies()
+        if (keep) {
+          if (!(await registration)) throw new Error('Offline storage unavailable')
+          await saveCopies(ids, Boolean(panel))
+        } else await caches.delete(cacheName)
         if (status) status.value = (keep ? status.dataset.ready : status.dataset.removed) ?? ''
       } catch {
         if (status) status.value = status.dataset.failed ?? ''

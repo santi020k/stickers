@@ -1,0 +1,69 @@
+---
+import ButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
+import Image from '@santi020k/lumen-astro/components/Image'
+import MetadataHead from '@santi020k/og/astro/head'
+import { serializeJsonLd, webPageSchema } from '@santi020k/og/schema'
+import { home, imageUrl, type Locale, type Pack, packs, route, type Sticker } from '../../../lib/catalog'
+import { copy } from '../../../lib/copy'
+import '../../../styles'
+
+export function getStaticPaths() {
+  return (['es', 'en'] as const).flatMap(language => packs.flatMap(set => set.stickers.map(item => ({
+    params: { locale: language === 'es' ? undefined : language, id: item.id },
+    props: { lang: language, pack: set, sticker: item }
+  }))))
+}
+
+interface Props {
+  lang: Locale
+  pack: Pack
+  sticker: Sticker
+}
+const { lang, pack, sticker } = Astro.props
+const { id } = sticker
+const site = { siteName: 'Stickers by Santi020k', siteUrl: Astro.site ?? Astro.url.origin }
+const path = (locale: Locale) => `${home(locale)}s/${id}/`
+const page = {
+  title: `${sticker[lang]} · ${pack.name} · ${copy[lang].title}`,
+  description: `${sticker[lang]} · ${pack[lang]}`,
+  pathname: path(lang),
+  locale: lang === 'es' ? 'es_CO' : 'en_US',
+  alternateLocales: [lang === 'es' ? 'en_US' : 'es_CO'],
+  alternates: [
+    { language: 'es', href: path('es') },
+    { language: 'en', href: path('en') },
+    { language: 'x-default', href: path('es') }
+  ],
+  image: { alt: sticker[lang], url: `/social/${id}.jpg`, width: 1200, height: 630 }
+}
+const schema = webPageSchema({
+  type: 'WebPage',
+  name: page.title,
+  description: page.description,
+  inLanguage: lang,
+  url: new URL(page.pathname, site.siteUrl),
+  image: new URL(page.image.url, site.siteUrl)
+})
+const preview = `${home(lang)}#sticker-${id}`
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <MetadataHead {page} {site} />
+    <meta name="theme-color" content="#faf9f6" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.svg" />
+    <script is:inline type="application/ld+json" set:html={serializeJsonLd(schema)} />
+    <script define:vars={{ preview }}>location.replace(preview)</script>
+  </head>
+  <body>
+    <main class="shell error">
+      <Image radius="none" src={imageUrl(id)} width={230} height={230} alt="" />
+      <h1>{sticker[lang]}</h1>
+      <ButtonLink href={imageUrl(id)} download={`santi020k-${id}.webp`}>{copy[lang].save}</ButtonLink>
+      <p><a href={route(lang,pack)}>{pack.name}</a> · <a href={preview}>{copy[lang].allPacks}</a></p>
+    </main>
+  </body>
+</html>

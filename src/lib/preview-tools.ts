@@ -106,11 +106,13 @@ function setupImageCopy(feedback: HTMLOutputElement) {
   button.addEventListener('click', async () => {
     const image = find('#picture img', HTMLImageElement)
     if (!image || button.disabled) return
+    const id = current?.dataset.id
     button.disabled = true
     feedback.value = ''
     try {
       // Start the write inside the tap, even if decoding takes longer.
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': stickerPng(image) })])
+      document.dispatchEvent(new CustomEvent('sticker-copied', { detail: id }))
       if (image.isConnected) feedback.value = button.dataset.copied ?? ''
     } catch {
       if (image.isConnected) feedback.value = button.dataset.failed ?? ''

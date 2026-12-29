@@ -12,7 +12,22 @@ const routes = Object.fromEntries(
   ['es', 'en'].flatMap(lang => [
     [home(lang), { ...manifest.routes['/'], pathname: home(lang) }],
     ...packs.map(pack => [route(lang, pack), manifest.routes[route(lang, pack)]]),
-    ...characters.map(person => [characterPath(lang, person), manifest.routes[characterPath(lang, person)]])
+    ...characters.map(person => [characterPath(lang, person), manifest.routes[characterPath(lang, person)]]),
+    ...packs.flatMap(pack =>
+      pack.stickers.map(sticker => {
+        const pathname = `${home(lang)}s/${sticker.id}/`
+        const output = `social/${sticker.id}.jpg`
+        return [
+          pathname,
+          {
+            pathname,
+            alt: sticker[lang],
+            schemaTypes: ['WebPage'],
+            images: [{ format: 'jpg', height: 630, width: 1200, output, primary: true, url: `/${output}` }]
+          }
+        ]
+      })
+    )
   ])
 )
 

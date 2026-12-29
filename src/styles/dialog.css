@@ -312,3 +312,10 @@ footer .shell:has(.trust) {
     transform: scale(1.06);
   }
 }
+#add-to-chat {
+  width: 100%;
+  margin-top: 6px;
+}
+#add-to-chat[hidden] {
+  display: none;
+}

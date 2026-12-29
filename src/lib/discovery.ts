@@ -10,6 +10,15 @@ function loadRecent(): string[] {
   return []
 }
 export let recent = loadRecent()
+/** Forgets the stickers used from this browser. */
+export function clearRecent() {
+  recent = []
+  try {
+    localStorage.removeItem(recentKey)
+  } catch {
+    // Nothing stored.
+  }
+}
 export function trackRecent(link: HTMLAnchorElement, refresh: () => void) {
   function record(id: unknown) {
     if (typeof id !== 'string' || !id) return
@@ -22,9 +31,10 @@ export function trackRecent(link: HTMLAnchorElement, refresh: () => void) {
     refresh()
   }
   link.addEventListener('click', () => record(link.download.replace(/^santi020k-|\.webp$/gu, '')))
-  document.addEventListener('sticker-shared', event => {
-    if (event instanceof CustomEvent) record(event.detail)
-  })
+  for (const type of ['sticker-shared', 'sticker-copied'])
+    document.addEventListener(type, event => {
+      if (event instanceof CustomEvent) record(event.detail)
+    })
   window.addEventListener('storage', event => {
     if (!event.key || event.key === recentKey) {
       recent = loadRecent()
@@ -50,12 +60,46 @@ export function syncQuery(query: string, topic: string) {
   }
 }
 
+/** Spread each group over the entire cycle so the largest pack never takes over the final weeks. */
+function interleave<T>(lists: T[][]) {
+  return lists
+    .flatMap(list => list.map((item, index) => ({ item, slot: (index + 0.5) / list.length })))
+    .sort((a, b) => a.slot - b.slot)
+    .map(entry => entry.item)
+}
+
+function groupBy<T>(items: T[], key: (item: T) => string) {
+  const groups = new Map<string, T[]>()
+  for (const item of items) {
+    const name = key(item)
+    groups.set(name, [...(groups.get(name) ?? []), item])
+  }
+  return [...groups.values()]
+}
+
+/**
+ * The daily cycle: active stickers alternate between characters, and each character's packs take turns.
+ * It depends only on the gallery order, which is the same in both languages, so every sticker
+ * appears once per cycle.
+ */
+function dailyRotation(cards: HTMLElement[]) {
+  const active = cards.filter(card => !card.dataset.retired)
+  const byCharacter = groupBy(active, card => card.dataset.cast?.split(' ')[0] || `pack:${card.dataset.pack ?? ''}`)
+  return interleave(byCharacter.map(group => interleave(groupBy(group, card => card.dataset.pack ?? ''))))
+}
+
+/** The sticker for the current UTC day. */
+function dailyPick(rotation: HTMLElement[]) {
+  if (!rotation.length) return
+  const day = Math.floor(Date.now() / 86_400_000)
+  return rotation[((day % rotation.length) + rotation.length) % rotation.length]
+}
+
 export function setupDiscovery(cards: HTMLElement[], show: (card: HTMLElement) => void) {
   const daily = document.querySelector<HTMLButtonElement>('#daily')
-  const active = cards.filter(card => !card.dataset.retired)
+  const rotation = dailyRotation(cards)
   daily?.addEventListener('click', () => {
-    const day = Math.floor(Date.now() / 86400000)
-    const pick = active[day % active.length]
+    const pick = dailyPick(rotation)
     if (pick) show(pick)
   })
   const menu = document.querySelector<HTMLDetailsElement>('.discover details')
