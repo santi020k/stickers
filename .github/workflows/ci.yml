@@ -26,7 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -69,7 +70,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -95,7 +97,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -128,7 +131,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -143,7 +147,8 @@ jobs:
         # `--message=` keeps a title that starts with "-" from being read as an option.
         run: quality commit check --message="$PR_TITLE"
 
-      - id: select
+      - name: Select checks and verify earlier results
+        id: select
         uses: santi020k/quality/actions/incremental-ci@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
       - name: Record impact plan
         env:
@@ -163,13 +168,15 @@ jobs:
           if [[ "$RUN_WEB" == true ]] && ! jq -e 'any(.selected[]; .id == "browser")' "$RUNNER_TEMP/quality-impact-plan.json" > /dev/null; then
             quality impact plan --full --format json > "$RUNNER_TEMP/quality-impact-plan.json"
           fi
-      - id: impact
+      - name: Select affected jobs
+        id: impact
         uses: santi020k/quality/actions/impact-jobs@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
         with:
           command: select
           plan: ${{ runner.temp }}/quality-impact-plan.json
           jobs: ${{ steps.select.outputs.jobs }}
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: quality-impact-${{ github.run_attempt }}
           path: ${{ runner.temp }}/quality-impact-plan.json
@@ -182,7 +189,8 @@ jobs:
     needs: [plan, checks, verify, web]
     runs-on: ubuntu-latest
     steps:
-      - uses: santi020k/quality/actions/incremental-ci@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+      - name: Verify all required checks
+        uses: santi020k/quality/actions/incremental-ci@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
         with:
           command: gate
           needs: ${{ toJSON(needs) }}

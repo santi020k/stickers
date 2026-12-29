@@ -47,14 +47,16 @@ jobs:
       PUBLIC_SITE_URL: https://stickers.santi020k.com
       PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID: ${{ vars.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Check website inputs against main
         run: bash scripts/website-inputs.sh
         env:
           GH_TOKEN: ${{ github.token }}
-      - uses: santi020k/quality/actions/setup-pnpm@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+      - name: Set up the pnpm workspace
+        uses: santi020k/quality/actions/setup-pnpm@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
         env:
           PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/ms-playwright
         with:
@@ -102,13 +104,15 @@ jobs:
       contents: read
       deployments: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # Quality records the deployment against this revision and its history.
           fetch-depth: 0
           filter: blob:none
           persist-credentials: false
-      - uses: santi020k/quality/actions/setup-pnpm@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+      - name: Set up the pnpm workspace
+        uses: santi020k/quality/actions/setup-pnpm@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
         with:
           install-filter: "@santi020k/stickers>wrangler"
           install-ignore-scripts: "true"
