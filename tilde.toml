@@ -129,6 +129,11 @@ words = [
     "minutico",
     "parcero",
     "parrillada",
+    "nequi",
+    "carísimo",
+    "hacés",
+    "invitás",
+    "abrís",
 ]
 
 [files]
@@ -149,6 +154,7 @@ files = [
     "src/lib/characters.ts",
     "tests/gallery-tools.spec.ts",
     "scripts/review-stickers.mjs",
+    "scripts/packs.test.mjs",
     "scripts/sticker-similarity.test.mjs",
     "tests/gallery.spec.ts",
 ]
@@ -159,7 +165,9 @@ words = [
     "cerre",
     "comio",
     "conta",
+    "corazon",
     "desperto",
+    "espia",
     "despues",
     "diseno",
     "durmio",
@@ -167,6 +175,7 @@ words = [
     "estres",
     "extrano",
     "hagamosle",
+    "lagrimas",
     "mocion",
     "objecion",
     "oposicion",
@@ -180,6 +189,8 @@ words = [
     "sesion",
     "sonrei",
     "sonrio",
+    "tranqui",
+    "vacio",
     "vamonos",
 ]
 

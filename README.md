@@ -4,7 +4,7 @@
   </a>
 </h1>
 
-<p align="center">Browse 271 stickers in 17 packs, preview a reaction in a light or dark chat and download a WebP or a whole WhatsApp pack.</p>
+<p align="center">Browse 293 stickers in 19 packs, preview a reaction in a light or dark chat and download a WebP or a whole WhatsApp pack.</p>
 
 <p align="center">
   <a href="https://github.com/santi020k/stickers/actions/workflows/ci.yml"><img src="https://github.com/santi020k/stickers/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
@@ -26,27 +26,29 @@
 
 ## Sticker packs
 
-| Pack                        | Stickers | Gallery page                                                                                                                             |
-| --------------------------- | -------: | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Zero                        |       13 | [Español](https://stickers.santi020k.com/packs/zero/) · [English](https://stickers.santi020k.com/en/packs/zero/)                         |
-| Más Zero                    |        6 | [Español](https://stickers.santi020k.com/packs/zero-extra/) · [English](https://stickers.santi020k.com/en/packs/zero-extra/)             |
-| Memes de Zero               |        6 | [Español](https://stickers.santi020k.com/packs/zero-memes/) · [English](https://stickers.santi020k.com/en/packs/zero-memes/)             |
-| Con Zero                    |        6 | [Español](https://stickers.santi020k.com/packs/con-zero/) · [English](https://stickers.santi020k.com/en/packs/con-zero/)                 |
-| Modo apps                   |       17 | [Español](https://stickers.santi020k.com/packs/modo-apps/) · [English](https://stickers.santi020k.com/en/packs/modo-apps/)               |
-| Modo CI                     |       13 | [Español](https://stickers.santi020k.com/packs/modo-ci/) · [English](https://stickers.santi020k.com/en/packs/modo-ci/)                   |
-| La manada                   |       13 | [Español](https://stickers.santi020k.com/packs/la-manada/) · [English](https://stickers.santi020k.com/en/packs/la-manada/)               |
-| Noah                        |       13 | [Español](https://stickers.santi020k.com/packs/noah/) · [English](https://stickers.santi020k.com/en/packs/noah/)                         |
-| Modo Aleja                  |       28 | [Español](https://stickers.santi020k.com/packs/modo-aleja/) · [English](https://stickers.santi020k.com/en/packs/modo-aleja/)             |
-| Con Aleja                   |       26 | [Español](https://stickers.santi020k.com/packs/con-aleja/) · [English](https://stickers.santi020k.com/en/packs/con-aleja/)               |
-| Modo papá                   |       26 | [Español](https://stickers.santi020k.com/packs/modo-papa/) · [English](https://stickers.santi020k.com/en/packs/modo-papa/)               |
-| Santi al día                |       15 | [Español](https://stickers.santi020k.com/packs/santi-al-dia/) · [English](https://stickers.santi020k.com/en/packs/santi-al-dia/)         |
-| Modo Santi                  |       21 | [Español](https://stickers.santi020k.com/packs/modo-santi/) · [English](https://stickers.santi020k.com/en/packs/modo-santi/)             |
-| Modo dev                    |       21 | [Español](https://stickers.santi020k.com/packs/modo-dev/) · [English](https://stickers.santi020k.com/en/packs/modo-dev/)                 |
-| El Culto - El Dúo           |        9 | [Español](https://stickers.santi020k.com/packs/el-duo/) · [English](https://stickers.santi020k.com/en/packs/el-duo/)                     |
-| El Culto - El Consejo       |       29 | [Español](https://stickers.santi020k.com/packs/el-consejo/) · [English](https://stickers.santi020k.com/en/packs/el-consejo/)             |
-| El Culto - Memes del parche |        9 | [Español](https://stickers.santi020k.com/packs/memes-del-parche/) · [English](https://stickers.santi020k.com/en/packs/memes-del-parche/) |
+| Pack                        | Stickers | Gallery page                                                                                                                               |
+| --------------------------- | -------: | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Zero                        |       13 | [Español](https://stickers.santi020k.com/packs/zero/) · [English](https://stickers.santi020k.com/en/packs/zero/)                           |
+| Más Zero                    |        6 | [Español](https://stickers.santi020k.com/packs/zero-extra/) · [English](https://stickers.santi020k.com/en/packs/zero-extra/)               |
+| Memes de Zero               |        6 | [Español](https://stickers.santi020k.com/packs/zero-memes/) · [English](https://stickers.santi020k.com/en/packs/zero-memes/)               |
+| Con Zero                    |        6 | [Español](https://stickers.santi020k.com/packs/con-zero/) · [English](https://stickers.santi020k.com/en/packs/con-zero/)                   |
+| Zero sin contexto           |       12 | [Español](https://stickers.santi020k.com/packs/zero-sin-contexto/) · [English](https://stickers.santi020k.com/en/packs/zero-sin-contexto/) |
+| La quincena                 |       10 | [Español](https://stickers.santi020k.com/packs/la-quincena/) · [English](https://stickers.santi020k.com/en/packs/la-quincena/)             |
+| Modo apps                   |       17 | [Español](https://stickers.santi020k.com/packs/modo-apps/) · [English](https://stickers.santi020k.com/en/packs/modo-apps/)                 |
+| Modo CI                     |       13 | [Español](https://stickers.santi020k.com/packs/modo-ci/) · [English](https://stickers.santi020k.com/en/packs/modo-ci/)                     |
+| La manada                   |       13 | [Español](https://stickers.santi020k.com/packs/la-manada/) · [English](https://stickers.santi020k.com/en/packs/la-manada/)                 |
+| Noah                        |       13 | [Español](https://stickers.santi020k.com/packs/noah/) · [English](https://stickers.santi020k.com/en/packs/noah/)                           |
+| Modo Aleja                  |       28 | [Español](https://stickers.santi020k.com/packs/modo-aleja/) · [English](https://stickers.santi020k.com/en/packs/modo-aleja/)               |
+| Con Aleja                   |       26 | [Español](https://stickers.santi020k.com/packs/con-aleja/) · [English](https://stickers.santi020k.com/en/packs/con-aleja/)                 |
+| Modo papá                   |       26 | [Español](https://stickers.santi020k.com/packs/modo-papa/) · [English](https://stickers.santi020k.com/en/packs/modo-papa/)                 |
+| Santi al día                |       15 | [Español](https://stickers.santi020k.com/packs/santi-al-dia/) · [English](https://stickers.santi020k.com/en/packs/santi-al-dia/)           |
+| Modo Santi                  |       21 | [Español](https://stickers.santi020k.com/packs/modo-santi/) · [English](https://stickers.santi020k.com/en/packs/modo-santi/)               |
+| Modo dev                    |       21 | [Español](https://stickers.santi020k.com/packs/modo-dev/) · [English](https://stickers.santi020k.com/en/packs/modo-dev/)                   |
+| El Culto - El Dúo           |        9 | [Español](https://stickers.santi020k.com/packs/el-duo/) · [English](https://stickers.santi020k.com/en/packs/el-duo/)                       |
+| El Culto - El Consejo       |       29 | [Español](https://stickers.santi020k.com/packs/el-consejo/) · [English](https://stickers.santi020k.com/en/packs/el-consejo/)               |
+| El Culto - Memes del parche |        9 | [Español](https://stickers.santi020k.com/packs/memes-del-parche/) · [English](https://stickers.santi020k.com/en/packs/memes-del-parche/)   |
 
-Zero brings the felt ferret from the Santi020k website to the chat, complete with headphones and the violet underscore. Más Zero adds six everyday replies, from a gift box to a dash for the toilet paper. Memes de Zero puts the ferret in six classic memes, including Two Buttons, Disaster Girl, Math Lady, Stonks, Side Eye Chloe and Roll Safe, and the Meme filter finds them. Con Zero covers six shared moments, from a whisper to a fist bump. Search for `Zero` to find all 31. La manada includes three solo reactions for each of Noah, Emma and Kloeh, plus four group stickers. Noah has his own pack with 13 more solo reactions. The Pets filter finds all six packs. Search a dog's name to see every sticker featuring that dog.
+Zero brings the felt ferret from the Santi020k website to the chat, complete with headphones and the violet underscore. Más Zero adds six everyday replies, from a gift box to a dash for the toilet paper. Memes de Zero puts the ferret in six classic memes, including Two Buttons, Disaster Girl, Math Lady, Stonks, Side Eye Chloe and Roll Safe, and the Meme filter finds them. Con Zero covers six shared moments, from a whisper to a fist bump. Zero sin contexto has twelve reactions without captions, from vanishing into a cardboard box to watching the drama with popcorn. La quincena follows payday in ten stickers, from a shower of banknotes to an empty wallet and a piggy bank. Search for `Zero` to find all 53. La manada includes three solo reactions for each of Noah, Emma and Kloeh, plus four group stickers. Noah has his own pack with 13 more solo reactions. The Pets filter finds all eight packs. Search a dog's name to see every sticker featuring that dog.
 
 Modo apps brings together Lu from Lumen UI, the PostLens camera, the Between Contractions timer and the RoadScore car. Search for a project by name to find its reactions, five for Lu and four for each of the others, or [download all 17](public/downloads/modo-apps.wastickers).
 
@@ -56,7 +58,7 @@ Modo Aleja features 28 solo reactions, from a wink and a blush to a pizza cravin
 
 Modo papá features Santi’s glasses, blond streak and bow tie from his website portraits. Sixteen stickers show him with his baby and ten show him on his own. Search for `bebé` or `baby` to find all 19 baby stickers across Modo papá, Con Aleja and Modo apps.
 
-Santi al día answers everyday chat with Santi in glasses, a blond streak, a short goatee and a black crewneck, from “Buen día” and “¿Qué más pues?” to “Dale” and “Buenas noches”. Modo Santi and Modo dev keep the retired mustache art: Modo Santi covers everyday chat, from a wave to a birthday cake, and Modo dev follows a developer through code reviews, merge conflicts, releases and production incidents. Search for `Santi020k` to see all fourteen personal packs or use the Dev filter to find Modo CI alongside team chat reactions from Santi, Zero and Lu.
+Santi al día answers everyday chat with Santi in glasses, a blond streak, a short goatee and a black crewneck, from “Buen día” and “¿Qué más pues?” to “Dale” and “Buenas noches”. Modo Santi and Modo dev keep the retired mustache art: Modo Santi covers everyday chat, from a wave to a birthday cake, and Modo dev follows a developer through code reviews, merge conflicts, releases and production incidents. Search for `Santi020k` to see all sixteen personal packs or use the Dev filter to find Modo CI alongside team chat reactions from Santi, Zero and Lu.
 
 The El Culto - El Consejo page also offers **El Culto - La invocación**, a nine-sticker add-on for people who already have the original 20. The full pack includes these nine. Downloads and the installation guide work without JavaScript. Favorites, named collections and the last 24 stickers downloaded or shared from the preview stay in local browser storage.
 

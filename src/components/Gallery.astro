@@ -27,7 +27,7 @@ const items = gallery(pack).map(item => {
   const mood = ['no', 'yes', 'social'].includes(item.mood) ? 'reactions' : item.mood
   const topics = [mood, ...parent.topics]
   if (additions.has(item)) topics.push('added')
-  if (['zero-extra', 'zero-memes', 'con-zero'].includes(parent.id)) topics.push('new')
+  if (['zero-sin-contexto', 'la-quincena'].includes(parent.id)) topics.push('new')
   return { item, parent, topics }
 }).filter(({ item, parent }) => !character || appearsIn(character, parent.id, item.id))
 const addedCount = items.filter(({ item }) => additions.has(item)).length

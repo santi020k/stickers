@@ -11,7 +11,11 @@ export interface Character {
 }
 
 export const characters: Character[] = [
-  { id: 'zero', name: 'Zero', packs: ['zero', 'zero-extra', 'zero-memes', 'con-zero'] },
+  {
+    id: 'zero',
+    name: 'Zero',
+    packs: ['zero', 'zero-extra', 'zero-memes', 'con-zero', 'zero-sin-contexto', 'la-quincena']
+  },
   { id: 'aleja', name: 'Aleja', packs: ['modo-aleja', 'con-aleja'] },
   {
     id: 'santi',

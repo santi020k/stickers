@@ -393,6 +393,274 @@
     ]
   },
   {
+    "id": "zero-sin-contexto",
+    "name": "Zero sin contexto",
+    "project": "Santi020k",
+    "color": "peach",
+    "cover": ["zero-caja", "zero-palomitas"],
+    "es": "Zero no dice nada y no le hace falta. Se mete en una caja, se derrite, sale flotando y mira el chisme con crispetas.",
+    "en": "Zero says nothing and doesn’t need to. Zero hides in a box, melts into a puddle, floats away and watches the drama with popcorn.",
+    "extra": null,
+    "topics": ["pets"],
+    "stickers": [
+      {
+        "id": "zero-caja",
+        "es": "Me desaparezco",
+        "en": "Vanishing act",
+        "mood": "social",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet sin contexto caja cartón esconderse desaparecer huir no context cardboard box hide disappear escape",
+        "prompt": {
+          "es": "Mañana te toca presentar el informe en la reunión.",
+          "en": "You’re presenting the report at tomorrow’s meeting."
+        }
+      },
+      {
+        "id": "zero-cuchillo",
+        "es": "Con todo respeto",
+        "en": "With all due respect",
+        "mood": "meme",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet sin contexto cuchillo amenaza serio mirada fija no context knife threat deadpan stare",
+        "prompt": {
+          "es": "Tu comida quedó un poquito simple, ¿no?",
+          "en": "Your cooking is a little bland, no offense."
+        }
+      },
+      {
+        "id": "zero-derretido",
+        "es": "Me derrito",
+        "en": "Melting",
+        "mood": "social",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet sin contexto derretido charco calor ternura no context melting puddle heat aww",
+        "prompt": {
+          "es": "Hoy está haciendo un calor horrible.",
+          "en": "It’s scorching out today."
+        }
+      },
+      {
+        "id": "zero-espia",
+        "es": "Yo solo miro",
+        "en": "Just looking",
+        "mood": "social",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet sin contexto espiar asomarse esquina curioso no context peeking spying corner curious",
+        "prompt": {
+          "es": "¿Alguien vio quién se comió el último pedazo de torta?",
+          "en": "Did anyone see who ate the last piece of cake?"
+        }
+      },
+      {
+        "id": "zero-rendido",
+        "es": "Me rindo",
+        "en": "I give up",
+        "mood": "no",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet sin contexto rendido cansado boca abajo agotado no context face down exhausted tired defeated",
+        "prompt": {
+          "es": "Todavía faltan tres pendientes para hoy.",
+          "en": "There are still three tasks due today."
+        }
+      },
+      {
+        "id": "zero-corazon",
+        "es": "Con todo el corazón",
+        "en": "With all my heart",
+        "mood": "social",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet sin contexto corazón gigante amor cariño abrazo no context huge heart love hug",
+        "prompt": {
+          "es": "Te traje un postre de sorpresa.",
+          "en": "I brought you a surprise dessert."
+        }
+      },
+      {
+        "id": "zero-incendio",
+        "es": "Tranqui, no pasa nada",
+        "en": "Nothing to worry about",
+        "mood": "meme",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet sin contexto llamas fuego calma negación tranquilo no context flames fire calm denial",
+        "prompt": {
+          "es": "La entrega es el viernes. ¿Cómo vamos?",
+          "en": "The deadline is Friday. How are we doing?"
+        }
+      },
+      {
+        "id": "zero-globo",
+        "es": "Me fui volando",
+        "en": "Drifting off",
+        "mood": "social",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet sin contexto globo flotar volar escapar no context balloon floating flying escape",
+        "prompt": {
+          "es": "¿Vas a la reunión de las siete de la mañana?",
+          "en": "Are you coming to the seven o’clock meeting?"
+        }
+      },
+      {
+        "id": "zero-palomitas",
+        "es": "Esto se puso bueno",
+        "en": "Now it’s getting good",
+        "mood": "meme",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet sin contexto crispetas palomitas mirar chisme espectáculo no context popcorn watching drama show",
+        "prompt": {
+          "es": "Mis tíos empezaron a discutir en el almuerzo.",
+          "en": "My aunt and uncle started arguing at lunch."
+        }
+      },
+      {
+        "id": "zero-aplauso",
+        "es": "¡Bravo!",
+        "en": "Bravo!",
+        "mood": "celebrate",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet sin contexto aplauso aplaudir felicitar orgullo no context clapping applause congrats proud",
+        "prompt": {
+          "es": "¡Por fin terminé la mudanza!",
+          "en": "I finally finished moving!"
+        }
+      },
+      {
+        "id": "zero-lagrimas",
+        "es": "Lloro a mares",
+        "en": "Crying a river",
+        "mood": "no",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet sin contexto lágrimas llorar cascada tristeza drama no context tears crying waterfall sad",
+        "prompt": {
+          "es": "Cancelaron el concierto del fin de semana.",
+          "en": "The weekend concert got canceled."
+        }
+      },
+      {
+        "id": "zero-escondido",
+        "es": "No hay nadie",
+        "en": "Nobody’s home",
+        "mood": "no",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet sin contexto cobija esconderse debajo fantasma evitar no context blanket hiding under avoid",
+        "prompt": {
+          "es": "Están tocando la puerta. ¿Abrís vos?",
+          "en": "Someone’s knocking. Can you get the door?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "la-quincena",
+    "name": "La quincena",
+    "project": "Santi020k",
+    "color": "lime",
+    "cover": ["quincena-pagaron", "quincena-merezco"],
+    "es": "Zero vive la quincena completa: llega el pago, se va en compras y quedan una calculadora y una alcancía.",
+    "en": "Zero lives the whole pay cycle: the money lands, goes on shopping and leaves a calculator and a piggy bank behind.",
+    "extra": null,
+    "topics": ["pets"],
+    "stickers": [
+      {
+        "id": "quincena-pagaron",
+        "es": "¡Pagaron!",
+        "en": "Payday!",
+        "mood": "celebrate",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet quincena plata dinero billetes sueldo pago lluvia salary money cash banknotes paycheck",
+        "prompt": {
+          "es": "¿Ya te llegó el pago?",
+          "en": "Has your paycheck come in yet?"
+        }
+      },
+      {
+        "id": "quincena-vacio",
+        "es": "Ya no hay",
+        "en": "All gone",
+        "mood": "no",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet quincena plata billetera vacía quebrado sin plata money empty wallet broke",
+        "prompt": {
+          "es": "¿Te queda algo para fin de mes?",
+          "en": "Anything left for the end of the month?"
+        }
+      },
+      {
+        "id": "quincena-nequi",
+        "es": "¿Me hacés un Nequi?",
+        "en": "Send me a Nequi?",
+        "mood": "social",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet quincena plata celular transferencia Nequi pagar money phone transfer send pay",
+        "prompt": {
+          "es": "Se me quedó la billetera en la casa.",
+          "en": "I left my wallet at home."
+        }
+      },
+      {
+        "id": "quincena-casa",
+        "es": "Yo pongo la casa",
+        "en": "My place it is",
+        "mood": "plans",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet quincena llaves casa anfitrión reunión plan barato house keys host gathering cheap plan",
+        "prompt": {
+          "es": "¿Dónde nos vemos el sábado?",
+          "en": "Where are we meeting on Saturday?"
+        }
+      },
+      {
+        "id": "quincena-deuda",
+        "es": "¿Cuánto te debo?",
+        "en": "What do I owe you?",
+        "mood": "social",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet quincena plata calculadora cuentas deuda dividir money calculator debt split bill",
+        "prompt": {
+          "es": "Yo pagué el taxi y las entradas.",
+          "en": "I covered the taxi and the tickets."
+        }
+      },
+      {
+        "id": "quincena-caro",
+        "es": "¡Carísimo!",
+        "en": "So pricey!",
+        "mood": "no",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet quincena plata precio etiqueta caro susto money price tag expensive shock",
+        "prompt": {
+          "es": "Mirá, este café cuesta veinte mil pesos.",
+          "en": "Look, this coffee costs twenty thousand pesos."
+        }
+      },
+      {
+        "id": "quincena-merezco",
+        "es": "Me lo merezco",
+        "en": "I deserve it",
+        "mood": "yes",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet quincena plata bolsas compras darse gusto antojo money shopping bags treat yourself",
+        "prompt": {
+          "es": "¿Otra vez de compras?",
+          "en": "Shopping again?"
+        }
+      },
+      {
+        "id": "quincena-compras",
+        "es": "Financieramente irresponsable",
+        "en": "Financially irresponsible",
+        "mood": "social",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet quincena plata tarjeta crédito cajas pedidos domicilios gastar money credit card boxes orders spending",
+        "prompt": {
+          "es": "¿No que ibas a ahorrar este mes?",
+          "en": "Weren’t you saving this month?"
+        }
+      },
+      {
+        "id": "quincena-invitas",
+        "es": "¿Invitás?",
+        "en": "Your treat?",
+        "mood": "plans",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet quincena plata plato vacío almuerzo pagar cuenta money empty plate lunch pay bill",
+        "prompt": {
+          "es": "Tengo hambre. ¿Vamos a almorzar?",
+          "en": "I’m hungry. Lunch?"
+        }
+      },
+      {
+        "id": "quincena-ahorro",
+        "es": "A ahorrar",
+        "en": "Time to save",
+        "mood": "plans",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet quincena plata alcancía marrano ahorro monedas money piggy bank savings coins",
+        "prompt": {
+          "es": "Ya casi es diciembre.",
+          "en": "December is almost here."
+        }
+      }
+    ]
+  },
+  {
     "id": "modo-apps",
     "name": "Modo apps",
     "project": "Santi020k",

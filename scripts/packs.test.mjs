@@ -43,8 +43,8 @@ test('El Culto contains 47 individually addressable stickers across three packs'
   )
   const additions = collection.flatMap(pack => (pack.extra ? [pack.stickers.length - pack.extra.start] : []))
   assert.deepEqual(additions, [9])
-  assert.equal(packs.length, 17)
-  assert.equal(packs.flatMap(pack => pack.stickers).length, 271)
+  assert.equal(packs.length, 19)
+  assert.equal(packs.flatMap(pack => pack.stickers).length, 293)
   const ids = packs.flatMap(pack => pack.stickers.map(sticker => sticker.id))
   assert.equal(ids.length, new Set(ids).size)
 })
@@ -58,6 +58,8 @@ test('Santi020k packs have distinct tray icons and the expected sticker counts',
       ['zero-extra', 6],
       ['zero-memes', 6],
       ['con-zero', 6],
+      ['zero-sin-contexto', 12],
+      ['la-quincena', 10],
       ['modo-apps', 17],
       ['modo-ci', 13],
       ['la-manada', 13],
@@ -80,7 +82,9 @@ test('Santi020k packs have distinct tray icons and the expected sticker counts',
 })
 
 test('new Zero reactions have distinct captions across the catalog', () => {
-  const additions = packs.filter(pack => ['zero-extra', 'zero-memes', 'con-zero'].includes(pack.id))
+  const additions = packs.filter(pack =>
+    ['zero-extra', 'zero-memes', 'con-zero', 'zero-sin-contexto', 'la-quincena'].includes(pack.id)
+  )
   const existing = packs.filter(pack => !additions.includes(pack))
   for (const lang of ['es', 'en']) {
     const caption = sticker =>
@@ -94,6 +98,33 @@ test('new Zero reactions have distinct captions across the catalog', () => {
       seen.add(caption(sticker))
     }
   }
+})
+
+test('Zero sin contexto and La quincena keep their archive order', () => {
+  const order = id => packs.find(pack => pack.id === id)?.stickers.map(sticker => sticker.id)
+  assert.deepEqual(
+    order('zero-sin-contexto'),
+    [
+      'caja',
+      'cuchillo',
+      'derretido',
+      'espia',
+      'rendido',
+      'corazon',
+      'incendio',
+      'globo',
+      'palomitas',
+      'aplauso',
+      'lagrimas',
+      'escondido'
+    ].map(id => `zero-${id}`)
+  )
+  assert.deepEqual(
+    order('la-quincena'),
+    ['pagaron', 'vacio', 'nequi', 'casa', 'deuda', 'caro', 'merezco', 'compras', 'invitas', 'ahorro'].map(
+      id => `quincena-${id}`
+    )
+  )
 })
 
 test('only the two mustache packs are retired from future updates', () => {

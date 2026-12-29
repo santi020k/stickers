@@ -163,11 +163,15 @@ for (const lang of ['es', 'en'] as const) {
     await expect(page.locator('[data-pack="El Culto - Memes del parche"]:visible')).toHaveCount(9)
     await expect(page.locator('[data-pack="Memes de Zero"]:visible')).toHaveCount(6)
     await expect(page.locator('[data-pack="Más Zero"]:visible, [data-pack="Con Zero"]:visible')).toHaveCount(0)
+    await expect(page.locator('[data-pack="Zero sin contexto"]:visible')).toHaveCount(3)
+    await expect(page.locator('[data-pack="La quincena"]:visible')).toHaveCount(0)
     await page.locator('[data-filter="all"]').click()
     await input.fill('idea')
     await expect(page.locator('[data-id="tengo-otra-idea"]')).toBeVisible()
     await input.fill('popcorn')
-    await expect(matches).toHaveAttribute('data-id', 'yo-viendo-el-chisme')
+    await expect(matches).toHaveCount(2)
+    await expect(page.locator('[data-id="yo-viendo-el-chisme"]')).toBeVisible()
+    await expect(page.locator('[data-id="zero-palomitas"]')).toBeVisible()
     await page.locator('#clear').click()
     await expect(matches).toHaveCount(all.length)
   })
@@ -180,7 +184,7 @@ for (const lang of ['es', 'en'] as const) {
     await search.fill(lang === 'es' ? 'parce' : 'dude')
     await expect(page.locator('[data-id="santi-parce"]')).toBeVisible()
     await search.fill('Santi020k')
-    await expect(results).toHaveCount(224)
+    await expect(results).toHaveCount(246)
     await page.getByRole('button', { name: 'Dev', exact: true }).click()
     await expect(results).toHaveCount(39)
     await expect(page.locator('[data-pack="Zero"]:visible')).toHaveCount(3)
@@ -284,15 +288,17 @@ for (const lang of ['es', 'en'] as const) {
     const search = page.getByRole('searchbox')
     const results = page.locator('.tile:visible')
     await page.locator('[data-filter="pets"]').click()
-    await expect(results).toHaveCount(57)
+    await expect(results).toHaveCount(79)
     await search.fill('Zero')
-    await expect(results).toHaveCount(31)
+    await expect(results).toHaveCount(53)
     await Array.fromAsync(
       [
         ['Zero', 13],
         ['Más Zero', 6],
         ['Memes de Zero', 6],
-        ['Con Zero', 6]
+        ['Con Zero', 6],
+        ['Zero sin contexto', 12],
+        ['La quincena', 10]
       ] as const,
       async ([name, count]) => {
         await expect(page.locator(`[data-pack="${name}"]:visible`)).toHaveCount(count)
@@ -309,7 +315,10 @@ for (const lang of ['es', 'en'] as const) {
         ['Chloe', 'zero-te-juzgo'],
         ['Roll Safe', 'zero-roll-safe'],
         [lang === 'es' ? 'arepa' : 'umbrella', lang === 'es' ? 'zero-que-rico' : 'zero-que-aguacero'],
-        [lang === 'es' ? 'susurro' : 'whisper', 'zero-entre-nos']
+        [lang === 'es' ? 'susurro' : 'whisper', 'zero-entre-nos'],
+        [lang === 'es' ? 'cartón' : 'cardboard', 'zero-caja'],
+        ['Nequi', 'quincena-nequi'],
+        [lang === 'es' ? 'alcancía' : 'piggy bank', 'quincena-ahorro']
       ] as const,
       async ([term, id]) => {
         await search.fill(term)
