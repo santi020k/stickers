@@ -1,5 +1,5 @@
 name: CI
-run-name: ${{ github.event_name == 'pull_request' && format('CI · PR {0} · base {1}', github.event.pull_request.number, github.event.pull_request.base.sha) || 'CI' }}
+run-name: ${{ github.event_name == 'pull_request' && format('Check Stickers · PR {0} · base {1}', github.event.pull_request.number, github.event.pull_request.base.sha) || 'Check Stickers' }}
 
 on:
   pull_request:
