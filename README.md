@@ -62,11 +62,15 @@ The El Culto - El Consejo page also offers **El Culto - La invocación**, a nine
 
 ## Find a reply and make a pack
 
-Search in either language, including the conversation above a sticker. [Try “voice note”](https://stickers.santi020k.com/en/?q=voice+note) or [browse Zero across packs](https://stickers.santi020k.com/en/characters/zero/). Switching languages keeps your search and topic. Each character page links directly to the packs that feature that character. **Surprise me** picks from the current results. The daily sticker changes at midnight UTC.
+Search in either language, including the conversation above a sticker. Exact captions come first. Try `Zero voice note` to combine a character and a message, or look up a reaction with 😂, ❤️ or 👍. [Try “voice note”](https://stickers.santi020k.com/en/?q=voice+note) or [browse Zero across packs](https://stickers.santi020k.com/en/characters/zero/). Switching languages keeps your search and topic. Each character page links directly to the packs that feature that character. **Surprise me** picks from the current results. The daily sticker changes at midnight UTC.
 
-Type a message in the preview to compare replies. The message stays on the page and is left out of shared files and links. Browsers with file sharing can send the original WebP to another app.
+Type a message in the preview to compare replies. The message stays on the page and is left out of shared files and links. Swipe horizontally over the chat or use the arrow keys to move through results. Open a similar reaction below the preview to compare replies without losing your search. Browsers with file sharing can send the original WebP to another app. **Copy image** puts only the transparent sticker on the clipboard as a PNG where supported.
 
-Open **Favorites → Build your own pack** to name a selection and save it in this browser. Removing a favorite leaves saved collections intact. Confirm before replacing an existing collection, including a name that differs only in accents or capitalization. Select 3 to 30 stickers to download a custom `.wastickers` file. The first selected sticker in gallery order supplies the tray icon. Retired stickers remain available in their original packs.
+Open **Favorites → Build your own pack** to name a selection and save it in this browser. Removing a favorite leaves saved collections intact. Confirm before replacing an existing collection, including a name that differs only in accents or capitalization. Select 3 to 30 stickers to download a custom `.wastickers` file. Move stickers into the order you want and choose a cover for the tray icon. Saved collections remember both. Retired stickers remain available in their original packs.
+
+Copy a collection link or scan its QR code on another device. The link contains the sticker IDs in order and the cover choice. Collection names and chat messages stay private. Opening the link lets you review the selection before saving or downloading it. Your favorites stay unchanged.
+
+In **Favorites**, turn on **Keep favorites offline** and wait for the ready message. Reopen the gallery in the same browser to use them without a connection. The production build caches the gallery in both languages and the original WebPs of your favorites. Turn the switch off to remove the offline copies and keep the hearts. Test this with a fresh build and `pnpm run preview` on localhost.
 
 When adding a collection, update the latest pack IDs in `src/components/Gallery.astro` and character membership in `src/lib/characters.ts`. Regenerate social cards and check both languages.
 

@@ -4,10 +4,11 @@ import Icon from '@santi020k/lumen-astro/components/Icon'
 import Image from '@santi020k/lumen-astro/components/Image'
 import Input from '@santi020k/lumen-astro/components/Input'
 import { gallery, imageUrl, type Locale, type Pack, packs, route, thumbnails } from '../lib/catalog'
-import { appearsIn, type Character, characterPath, characters } from '../lib/characters'
+import { appearsIn, type Character, castOf, characterPath, characters } from '../lib/characters'
 import { copy } from '../lib/copy'
 import { packUpdate } from '../lib/updates'
 import Collections from './Collections.astro'
+import Offline from './Offline.astro'
 
 interface Props {
   lang: Locale
@@ -111,7 +112,7 @@ const filters = [
     </>}
     <Button variant="ghost" class="interactive" id="random">{t.random}</Button>
   </div>
-  {!pack && !character && <div hidden id="personal"><Collections lang={lang} /></div>}
+  {!pack && !character && <div hidden id="personal"><Offline lang={lang} /><Collections lang={lang} /></div>}
   <div class="wall">
     {items.map(({ item, parent, topics }, index) => (
       <article
@@ -121,9 +122,13 @@ const filters = [
         data-conversation={[item.prompt.es, item.prompt.en].join(" ")}
         data-topics={topics.join(' ')}
         data-pack={parent.name}
-        data-text={[item.es, item.en, parent.name, parent.project, item.keywords].join(' ')}
+        data-project={parent.project}
         data-prompt={item.prompt[lang]}
         data-caption={item[lang]}
+        data-alt={item[lang === 'es' ? 'en' : 'es']}
+        data-mood={item.mood}
+        data-keywords={item.keywords}
+        data-cast={castOf(parent.id, item.id).join(' ')}
         data-page={route(lang, parent)}
       >
         <a

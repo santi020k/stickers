@@ -215,6 +215,9 @@ importers:
       '@santi020k/lumen-astro':
         specifier: 7.1.0
         version: 7.1.0(astro@7.5.3(@types/node@22.20.8)(@typescript-eslint/types@8.77.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@santi020k/lumen-core':
+        specifier: 7.1.0
+        version: 7.1.0
       astro:
         specifier: 7.5.3
         version: 7.5.3(@types/node@22.20.8)(@typescript-eslint/types@8.77.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)

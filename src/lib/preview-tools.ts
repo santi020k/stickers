@@ -84,6 +84,42 @@ async function shareSticker() {
   }
 }
 
+// Only the 512px sticker goes to the clipboard, including its transparent edges.
+async function stickerPng(image: HTMLImageElement) {
+  await image.decode()
+  const canvas = document.createElement('canvas')
+  canvas.width = image.naturalWidth
+  canvas.height = image.naturalHeight
+  const context = canvas.getContext('2d')
+  if (!context) throw new Error('Canvas unavailable')
+  context.drawImage(image, 0, 0)
+  return new Promise<Blob>((resolve, reject) => {
+    canvas.toBlob(blob => (blob ? resolve(blob) : reject(new Error('PNG encoding failed'))), 'image/png')
+  })
+}
+
+function setupImageCopy(feedback: HTMLOutputElement) {
+  const button = find('#copy-image', HTMLButtonElement)
+  if (!button || !navigator.clipboard?.write || typeof ClipboardItem === 'undefined') return
+  if (ClipboardItem.supports && !ClipboardItem.supports('image/png')) return
+  button.hidden = false
+  button.addEventListener('click', async () => {
+    const image = find('#picture img', HTMLImageElement)
+    if (!image || button.disabled) return
+    button.disabled = true
+    feedback.value = ''
+    try {
+      // Start the write inside the tap, even if decoding takes longer.
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': stickerPng(image) })])
+      if (image.isConnected) feedback.value = button.dataset.copied ?? ''
+    } catch {
+      if (image.isConnected) feedback.value = button.dataset.failed ?? ''
+    } finally {
+      button.disabled = false
+    }
+  })
+}
+
 function setup(): Tools | undefined {
   const input = find('#message', HTMLInputElement)
   const restore = find('#restore', HTMLButtonElement)
@@ -97,6 +133,7 @@ function setup(): Tools | undefined {
     applyMessage()
     input.focus()
   })
+  setupImageCopy(feedback)
   share.hidden = !supported
   share.addEventListener('click', () => {
     void shareSticker()

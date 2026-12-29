@@ -1,6 +1,10 @@
 import { setupCollections } from './collections'
 import { recent, setupDiscovery, syncQuery, trackRecent } from './discovery'
+import { setupOffline } from './offline'
 import { updatePreview } from './preview-tools'
+import { setupRelated } from './related'
+import { entryOf, parseQuery, rank } from './search'
+import { setupSwipe } from './swipe'
 
 function get<E extends HTMLElement>(selector: string, kind: { new (): E }) {
   const el = document.querySelector(selector)
@@ -12,20 +16,14 @@ const storageKey = 'santi020k.stickers.favorites.v1'
 function readSaved(): Set<string> {
   try {
     const ids: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '[]')
-    if (Array.isArray(ids)) return new Set(ids.filter((id): id is string => typeof id === 'string'))
+    if (Array.isArray(ids)) {
+      const known = onHome ? new Set(cards.map(card => card.dataset.id)) : undefined
+      return new Set(ids.filter((id): id is string => typeof id === 'string' && (!known || known.has(id))))
+    }
   } catch {
     // A blocked or corrupt store still allows session-only favorites.
   }
   return new Set()
-}
-
-function normalize(text: string) {
-  return text
-    .normalize('NFD')
-    .replace(/\p{M}+/gu, '')
-    .toLowerCase()
-    .replace(/[^\p{L}\d]+/gu, ' ')
-    .trim()
 }
 
 const cards = [...document.querySelectorAll<HTMLElement>('article.tile')]
@@ -90,9 +88,11 @@ const collections = onHome ? setupCollections() : undefined
 const random = get('#random', HTMLButtonElement)
 const tip = get('#empty-tip', HTMLElement)
 const defaultTip = tip.textContent
-// Match a whole query within a field. A prompt containing “con” must not turn a solo sticker into “Con Aleja”.
-const indexText = cards.map(card => [card.dataset.text, card.dataset.conversation].map(text => normalize(text ?? '')))
+// Rules in search.ts: a prompt containing “con” must not turn a solo sticker into “Con Aleja”.
+const searchIndex = cards.map(entryOf)
+const packNames = [...new Set(cards.map(card => card.dataset.pack ?? ''))]
 let saved = readSaved()
+const syncOffline = setupOffline(saved)
 const params = new URLSearchParams(location.search)
 search.value = (params.get('q') ?? '').slice(0, search.maxLength)
 let filter = filters.find(button => button.dataset.filter === params.get('filter'))?.dataset.filter ?? 'all'
@@ -102,7 +102,8 @@ let isFavorites = false
 const wall = get('.wall', HTMLElement)
 
 function results() {
-  const terms = normalize(search.value).split(' ')
+  const query = parseQuery(search.value, packNames)
+  const ranks = new Map<HTMLElement, number>()
   clear.hidden = !search.value
   get('kbd', HTMLElement).hidden = Boolean(search.value)
   label.textContent = isFavorites ? (label.dataset.favorites ?? '') : defaultTitle
@@ -113,23 +114,28 @@ function results() {
   for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.filter === filter))
   syncQuery(search.value, filter)
   if (personal) personal.hidden = !isFavorites
-  if (isFavorites) collections?.(saved)
+  if (isFavorites) collections?.update(saved)
   const inRecent = filter === 'recent'
   tip.textContent = inRecent && !recent.length ? (tip.dataset.recent ?? '') : defaultTip
-  matches = cards.filter((card, index) => {
+  matches = cards.filter((card, position) => {
     const active = saved.has(card.dataset.id ?? '')
-    const fields = indexText[index] ?? []
+    const entry = searchIndex[position]
     const byTopic = inRecent
       ? recent.includes(card.dataset.id ?? '')
       : filter === 'all' || card.dataset.topics?.split(' ').includes(filter)
     const inScope = (!isFavorites || active) && byTopic
-    card.hidden = !(inScope && fields.some(text => terms.every(term => text.includes(term))))
+    const score = inScope && entry ? rank(entry, query) : undefined
+    if (score !== undefined) ranks.set(card, score)
+    card.hidden = score === undefined
     card.querySelector('button')?.setAttribute('aria-pressed', String(active))
     return !card.hidden
   })
-  // Move the tiles instead of using CSS order, so Tab follows the visible order. Leaving Recent restores the original.
+  // Move the tiles instead of using CSS order, so Tab follows the visible order. Clearing restores the original.
+  // Recent keeps its own order; a search lists exact captions first and keeps the gallery order within each rank.
+  const ranked = !inRecent && query.groups.length > 0
   if (inRecent) matches.sort((a, b) => recent.indexOf(a.dataset.id ?? '') - recent.indexOf(b.dataset.id ?? ''))
-  const ordered = inRecent ? matches : cards
+  else if (ranked) matches.sort((a, b) => (ranks.get(a) ?? 4) - (ranks.get(b) ?? 4))
+  const ordered = inRecent || ranked ? matches : cards
   if (ordered.some((card, index) => wall.children[index] !== card)) wall.prepend(...ordered)
   random.disabled = !matches.some(card => !card.dataset.retired)
   const emptyList = isFavorites && !cards.some(card => saved.has(card.dataset.id ?? ''))
@@ -148,6 +154,7 @@ function favorite(card: HTMLElement) {
   } catch {
     // Favorites remain available on this page if private browsing blocks writes.
   }
+  syncOffline?.(saved)
   results()
   if (card.hidden && !preview.open) gallery.focus({ preventScroll: true })
 }
@@ -158,7 +165,9 @@ function show(card: HTMLElement) {
   if (!link || !picture) return
   selection = card
   const { prompt, caption, pack, page, id } = card.dataset
-  get('#position', HTMLElement).textContent = `${matches.indexOf(card) + 1} / ${matches.length}`
+  // A related reaction may sit outside the current results; arrows then return to the results.
+  const at = matches.indexOf(card)
+  get('#position', HTMLElement).textContent = at < 0 ? '' : `${at + 1} / ${matches.length}`
   get('#question', HTMLElement).textContent = prompt ?? ''
   get('#caption', HTMLElement).textContent = caption ?? ''
   const source = get('#source', HTMLAnchorElement)
@@ -171,19 +180,26 @@ function show(card: HTMLElement) {
   download.href = link.href
   download.download = link.download
   like.setAttribute('aria-pressed', String(saved.has(id ?? '')))
-  prev.disabled = matches.length <= 1
-  next.disabled = matches.length <= 1
+  prev.disabled = matches.length <= (at < 0 ? 0 : 1)
+  next.disabled = prev.disabled
   copyIcon.dataset.uiLivingState = 'idle'
   feedback.value = ''
   updatePreview(card)
+  related?.(card)
   if (!preview.open) preview.showModal()
 }
 
 function move(step: number) {
   if (!selection || !matches.length) return
-  const target = matches[(matches.indexOf(selection) + step + matches.length) % matches.length]
+  const at = matches.indexOf(selection)
+  const target = at < 0 ? matches.at(step > 0 ? 0 : -1) : matches[(at + step + matches.length) % matches.length]
   if (target) show(target)
 }
+const related = setupRelated(cards, card => {
+  show(card)
+  get('#caption', HTMLElement).focus()
+})
+setupSwipe(get('.chat', HTMLElement), move)
 
 function toggleSavedView(value: boolean, initial: boolean) {
   isFavorites = value
@@ -198,8 +214,11 @@ function toggleSavedView(value: boolean, initial: boolean) {
 
 function followLink(initial = false) {
   if (location.hash === '#guide') guide.showModal()
-  if (onHome && (location.hash === '#favorites' || isFavorites))
-    toggleSavedView(location.hash === '#favorites', initial)
+  // A shared collection opens in the pack builder without changing this browser's favorites.
+  const shared = onHome && collections && location.hash.startsWith('#collection=') ? location.hash.slice(1) : ''
+  const toSaved = location.hash === '#favorites' || Boolean(shared)
+  if (onHome && (toSaved || isFavorites)) toggleSavedView(toSaved, initial)
+  if (shared) collections?.openShared(shared)
   const target = cards.find(card => location.hash === `#sticker-${card.dataset.id}`)
   if (target) {
     if (target.hidden) reset()
@@ -254,6 +273,7 @@ window.addEventListener('hashchange', () => followLink())
 window.addEventListener('storage', event => {
   if (event.key === storageKey || event.key === null) {
     saved = readSaved()
+    syncOffline?.(saved)
     results()
     if (preview.open && selection) {
       if (matches.includes(selection)) show(selection)
@@ -266,7 +286,7 @@ like.addEventListener('click', () => {
   const index = matches.indexOf(selection)
   favorite(selection)
   if (!matches.length) preview.close()
-  else if (selection.hidden) {
+  else if (selection.hidden && index >= 0) {
     const replacement = matches[index % matches.length]
     if (replacement) show(replacement)
   } else show(selection)

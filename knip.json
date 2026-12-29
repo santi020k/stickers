@@ -3,6 +3,7 @@
   "entry": [
     "src/pages/**/*.astro",
     "src/components/**/*.astro",
+    "public/offline.js",
     "pawl.config.mjs",
     "og.audit.config.mjs",
     "scripts/generate-og-images.mjs",

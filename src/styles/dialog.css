@@ -120,7 +120,7 @@ footer .shell:has(.trust) {
   gap: 6px;
 }
 .modal-bar .ui-icon,
-.actions :where(#copy, #share) .ui-icon,
+.actions :where(#copy-image, #share) .ui-icon,
 .prompt-field .ui-icon,
 .chat .ui-icon {
   --ui-icon-size: 20px;
@@ -131,6 +131,8 @@ footer .shell:has(.trust) {
   background-size: 14px 14px;
   border-radius: 18px;
   padding: 18px 12px 14px;
+  /* Horizontal swipes change the sticker; vertical ones still scroll the dialog. */
+  touch-action: pan-y;
 }
 .chat.dark {
   background-color: #172724;
@@ -245,7 +247,6 @@ footer .shell:has(.trust) {
 #save {
   flex: 1;
 }
-#copy,
 #share {
   width: 48px;
   height: 48px;
@@ -258,4 +259,56 @@ footer .shell:has(.trust) {
   text-align: center;
   font-size: 0.92rem;
   overflow-wrap: anywhere;
+}
+#caption:focus {
+  outline: none;
+}
+#caption:focus-visible {
+  outline: 3px solid var(--ui-focus-ring);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.related {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: var(--border);
+}
+.related[hidden] {
+  display: none;
+}
+#related-title {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: hsl(var(--ink-muted));
+}
+.related-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.related-item.ui-button {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 6px;
+  border-radius: 14px;
+  background: hsl(var(--surface));
+  border: var(--border);
+}
+#related .related-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #related .related-item img {
+    transition: transform 0.15s ease;
+  }
+  #related .related-item:hover img {
+    transform: scale(1.06);
+  }
 }

@@ -59,6 +59,8 @@ words = [
     "tenés",
     "hacelo",
     "tocá",
+    "mové",
+    "usá",
     "querés",
     "instalá",
     "buscá",
@@ -144,6 +146,8 @@ hidden = true
 files = [
     "src/data/packs.json",
     "src/lib/catalog.ts",
+    "src/lib/characters.ts",
+    "tests/gallery-tools.spec.ts",
     "scripts/review-stickers.mjs",
     "scripts/sticker-similarity.test.mjs",
     "tests/gallery.spec.ts",

@@ -2,6 +2,8 @@
 import Button from '@santi020k/lumen-astro/components/Button'
 import Icon from '@santi020k/lumen-astro/components/Icon'
 import Input from '@santi020k/lumen-astro/components/Input'
+import QRCode from '@santi020k/lumen-astro/components/QRCode'
+import ReorderableList from '@santi020k/lumen-astro/components/ReorderableList'
 import type { Locale } from '../lib/catalog'
 
 interface Props {
@@ -21,6 +23,20 @@ const copy = {
     export: 'Descargar .wastickers',
     savedLabel: 'Colecciones guardadas',
     open: 'Abrir',
+    order: 'Orden y portada',
+    orderHint: 'Mové los stickers y elegí la portada con la estrella. La vas a ver en la bandeja de WhatsApp.',
+    share: 'Copiar enlace y ver QR',
+    scan: 'Usá la cámara de otro dispositivo para abrir este pack.',
+    reorder: {
+      handle: 'Mover {item}',
+      instructions: 'Usá la tecla Espacio para tomar o soltar el sticker y las flechas para moverlo.',
+      moveUp: 'Subir {item}',
+      moveDown: 'Bajar {item}',
+      grabbed: 'Tomaste {item}. Posición {position} de {count}.',
+      moved: '{item}: posición {position} de {count}.',
+      dropped: 'Soltaste {item} en la posición {position} de {count}.',
+      canceled: 'Cancelado. {item} volvió a la posición {position}.'
+    },
     messages: {
       count: '{count} elegidos · de {min} a {max}',
       tooFew: 'Elegí al menos {min} stickers.',
@@ -44,7 +60,14 @@ const copy = {
       storage: 'No pudimos guardar los cambios en este navegador.',
       failed: 'No pudimos crear el pack. Probá de nuevo.',
       defaultName: 'Mis favoritos',
-      retired: 'retirado'
+      retired: 'retirado',
+      cover: 'Usar «{name}» como portada',
+      isCover: 'Portada',
+      coverSet: '«{name}» es la portada.',
+      linkCopied: 'Copiaste el enlace. Solo lleva los stickers, su orden y la portada.',
+      linkReady: 'Podés compartir el pack con este enlace. {url}',
+      sharedOpened: 'Abriste un pack compartido con {count} stickers. Tus favoritos no cambiaron.',
+      sharedInvalid: 'Este enlace no tiene un pack válido.'
     }
   },
   en: {
@@ -58,6 +81,20 @@ const copy = {
     export: 'Download .wastickers',
     savedLabel: 'Saved collections',
     open: 'Open',
+    order: 'Order and cover',
+    orderHint: 'Move stickers into order and use the star to pick the icon for your WhatsApp tray.',
+    share: 'Copy link and show QR',
+    scan: 'Scan to open this pack on another device.',
+    reorder: {
+      handle: 'Move {item}',
+      instructions: 'Press Space to pick up a sticker, the arrow keys to move it and Space to drop it.',
+      moveUp: 'Move {item} up',
+      moveDown: 'Move {item} down',
+      grabbed: 'Picked up {item}. Position {position} of {count}.',
+      moved: '{item}: position {position} of {count}.',
+      dropped: 'Dropped {item} at position {position} of {count}.',
+      canceled: 'Canceled. {item} is back at position {position}.'
+    },
     messages: {
       count: '{count} selected · {min} to {max}',
       tooFew: 'Choose at least {min} stickers.',
@@ -81,7 +118,14 @@ const copy = {
       storage: 'This browser could not save the changes.',
       failed: 'We couldn’t create the pack. Please try again.',
       defaultName: 'My favorites',
-      retired: 'retired'
+      retired: 'retired',
+      cover: 'Use “{name}” as the cover',
+      isCover: 'Cover',
+      coverSet: '“{name}” is the cover.',
+      linkCopied: 'Link copied. It carries only the stickers, their order and the cover.',
+      linkReady: 'Copy this link to share the pack. {url}',
+      sharedOpened: 'Opened a shared pack with {count} stickers. Your favorites are unchanged.',
+      sharedInvalid: 'This link doesn’t contain a valid pack.'
     }
   }
 }
@@ -113,6 +157,30 @@ const t = copy[lang]
       <legend class="collections-legend">{t.picker}</legend>
       <div id="collections-picker" class="collections-picker"></div>
     </fieldset>
+    <div id="collections-order-wrap" class="collections-order-wrap" hidden>
+      <h3 class="collections-legend">{t.order}</h3>
+      <p id="collections-order-hint" class="collections-hint">{t.orderHint}</p>
+      <ReorderableList
+        id="collections-order"
+        class="collections-order"
+        label={t.order}
+        labels={t.reorder}
+        moveButtons
+        aria-describedby="collections-order-hint"
+      />
+      <template id="collections-order-item">
+        <li class="ui-reorderable-list__item" data-slot="reorderable-list-item">
+          <div class="ui-reorderable-list__content collections-order-content" data-slot="reorderable-list-content">
+            <img alt="" width="40" height="40" decoding="async" />
+            <span class="collections-caption"></span>
+            <span class="collections-cover-badge" aria-hidden="true"></span>
+          </div>
+          <Button type="button" variant="ghost" size="icon" class="collections-cover" data-cover="" aria-pressed="false">
+            <Icon name="star" />
+          </Button>
+        </li>
+      </template>
+    </div>
     <div class="collections-row">
       <label for="collections-name" class="collections-field">
         <span>{t.name}</span>
@@ -132,7 +200,14 @@ const t = copy[lang]
         <Icon name="download" />
         {t.export}
       </Button>
+      <Button id="collections-share" type="button" variant="outline">
+        <Icon name="link" />
+        {t.share}
+      </Button>
     </div>
+    <QRCode id="collections-qr" hidden size={248} caption={t.scan}>
+      <img width="248" height="248" alt={t.scan} class="ui-qr-code__image" />
+    </QRCode>
     <div class="collections-row">
       <label class="collections-field">
         <span>{t.savedLabel}</span>

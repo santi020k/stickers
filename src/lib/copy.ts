@@ -73,7 +73,7 @@ export const copy = {
     trustTitle: 'Uso y privacidad',
     trustUse: 'Los stickers son para compartir en tus chats personales.',
     trustFavorites:
-      'Tus favoritos, packs personales y stickers recientes se guardan en este navegador. Si compartís la dirección de una búsqueda, incluye lo que escribiste.',
+      'Tus favoritos, colecciones y stickers recientes se guardan en este navegador. Podés guardar copias sin conexión. Los enlaces de colecciones incluyen los stickers y la portada. Los de búsquedas incluyen lo que escribiste.',
     trustAnalytics: 'Contamos visitas de forma agregada con Cloudflare Web Analytics.',
     trustNoAnalytics: 'Este sitio no usa analítica.',
     trustRemoval: 'Para pedir que retiremos un sticker, usá el correo de santi020k.com e incluí el enlace al sticker.',
@@ -163,7 +163,7 @@ export const copy = {
     trustTitle: 'Usage and privacy',
     trustUse: 'The stickers are for sharing in your personal chats.',
     trustFavorites:
-      'Favorites, custom packs and recent stickers stay in this browser. Sharing a search address includes your search terms.',
+      'This browser stores your favorites, collections, recent stickers and any offline copies you choose to keep. Collection links include the stickers and cover. Search links include your search terms.',
     trustAnalytics: 'We count visits in aggregate with Cloudflare Web Analytics.',
     trustNoAnalytics: 'This site doesn’t use analytics.',
     trustRemoval:

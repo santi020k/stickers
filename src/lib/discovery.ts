@@ -45,7 +45,7 @@ export function syncQuery(query: string, topic: string) {
     const target = new URL(link.pathname, url)
     if (query) target.searchParams.set('q', query)
     if (topic !== 'all') target.searchParams.set('filter', topic)
-    if (url.hash === '#favorites') target.hash = url.hash
+    if (url.hash === '#favorites' || url.hash.startsWith('#collection=')) target.hash = url.hash
     link.setAttribute('href', target.pathname + target.search + target.hash)
   }
 }

@@ -1,3 +1,5 @@
+import { parseShared, sharedFragment, showCode } from './shared-collection'
+
 const minStickers = 3
 const maxStickers = 30
 const storageKey = 'santi020k.stickers.collections.v1'
@@ -6,7 +8,10 @@ const author = 'Santi020k'
 
 interface Collection {
   name: string
+  /** Sticker IDs in pack order. */
   ids: string[]
+  /** The sticker drawn as the tray icon. Older entries have none and use the first sticker. */
+  cover?: string
 }
 
 type Copy = Record<
@@ -32,9 +37,23 @@ type Copy = Record<
   | 'storage'
   | 'failed'
   | 'defaultName'
-  | 'retired',
+  | 'retired'
+  | 'cover'
+  | 'isCover'
+  | 'coverSet'
+  | 'linkCopied'
+  | 'linkReady'
+  | 'sharedOpened'
+  | 'sharedInvalid',
   string
 >
+
+export interface Collections {
+  /** Call with the favorites whenever they change. */
+  update: (saved: Set<string>) => void
+  /** Opens a shared link fragment such as `collection=a,b,c&cover=b` without changing favorites. */
+  openShared: (fragment: string) => void
+}
 
 /** Trims and collapses whitespace, removes control characters and limits the length. */
 function cleanName(name: string) {
@@ -63,11 +82,12 @@ function readCollections(): Collection[] {
     if (!Array.isArray(data)) return []
     return data.flatMap(item => {
       if (typeof item !== 'object' || item === null) return []
-      const { name, ids } = item as Record<string, unknown>
+      const { name, ids, cover } = item as Record<string, unknown>
       if (typeof name !== 'string' || !Array.isArray(ids)) return []
       const clean = cleanName(name)
-      const list = [...new Set(ids.filter((id): id is string => typeof id === 'string'))]
-      return clean && list.length ? [{ name: clean, ids: list.slice(0, maxStickers) }] : []
+      const list = [...new Set(ids.filter((id): id is string => typeof id === 'string'))].slice(0, maxStickers)
+      if (!clean || !list.length) return []
+      return [{ name: clean, ids: list, ...(typeof cover === 'string' && list.includes(cover) ? { cover } : {}) }]
     })
   } catch {
     return []
@@ -91,7 +111,7 @@ function upsertCollection(list: Collection[], entry: Collection) {
   return [entry, ...list.filter(item => !same(item.name, entry.name))]
 }
 
-/** Builds a 96 × 96 PNG tray icon from the first sticker, as in the repository archives. */
+/** Builds a 96 × 96 PNG tray icon from the cover sticker, as in the repository archives. */
 async function trayIcon(bytes: Uint8Array) {
   const bitmap = await createImageBitmap(new Blob([new Uint8Array(bytes)], { type: 'image/webp' }))
   const canvas = document.createElement('canvas')
@@ -109,9 +129,10 @@ async function trayIcon(bytes: Uint8Array) {
 
 /**
  * Creates a `.wastickers` archive with the same layout as `public/downloads/`:
- * `title.txt`, `author.txt`, a 96 × 96 `cover.png` and `001.webp`… with the original bytes, stored uncompressed.
+ * `title.txt`, `author.txt`, a 96 × 96 `cover.png` and `001.webp`… in the chosen order,
+ * with the original bytes, stored uncompressed.
  */
-async function buildArchive(title: string, ids: string[]) {
+async function buildArchive(title: string, ids: string[], cover: string) {
   if (ids.length < minStickers || ids.length > maxStickers) throw new Error('Invalid sticker count')
   const images = await Promise.all(
     ids.map(async id => {
@@ -120,13 +141,13 @@ async function buildArchive(title: string, ids: string[]) {
       return new Uint8Array(await response.arrayBuffer())
     })
   )
-  const first = images[0]
-  if (!first) throw new Error('No stickers')
+  const icon = images[Math.max(0, ids.indexOf(cover))]
+  if (!icon) throw new Error('No stickers')
   const { strToU8, zipSync } = await import('fflate')
   const files: Record<string, Uint8Array> = {
     'title.txt': strToU8(`${author} · ${title}`),
     'author.txt': strToU8(author),
-    'cover.png': await trayIcon(first)
+    'cover.png': await trayIcon(icon)
   }
   for (const [index, bytes] of images.entries()) files[`${String(index + 1).padStart(3, '0')}.webp`] = bytes
   return new Blob([new Uint8Array(zipSync(files, { level: 0 }))], { type: 'application/octet-stream' })
@@ -142,10 +163,13 @@ function element<E extends HTMLElement>(root: ParentNode, selector: string, kind
   return el
 }
 
-/** Wires the collections panel. Call once; pass the returned function the favorites whenever they change. */
-export function setupCollections(): (saved: Set<string>) => void {
-  const root = document.querySelector('#collections')
-  if (!(root instanceof HTMLDetailsElement)) return () => undefined
+const inert: Collections = { update: () => undefined, openShared: () => undefined }
+
+/** Wires the collections panel. Call once. */
+export function setupCollections(): Collections {
+  const panel = document.querySelector('#collections')
+  if (!(panel instanceof HTMLDetailsElement)) return inert
+  const root = panel
   const copy = JSON.parse(root.dataset.copy ?? '{}') as Copy
   const picker = element(root, '#collections-picker', HTMLElement)
   const summary = element(root, '#collections-summary', HTMLElement)
@@ -154,18 +178,26 @@ export function setupCollections(): (saved: Set<string>) => void {
   const list = element(root, '#collections-saved', HTMLSelectElement)
   const saveButton = element(root, '#collections-save', HTMLButtonElement)
   const exportButton = element(root, '#collections-export', HTMLButtonElement)
+  const shareButton = element(root, '#collections-share', HTMLButtonElement)
   const openButton = element(root, '#collections-open', HTMLButtonElement)
   const deleteButton = element(root, '#collections-delete', HTMLButtonElement)
   const deleteLabel = element(root, '#collections-delete-label', HTMLElement)
   const saveLabel = element(root, '#collections-save-label', HTMLElement)
+  const code = element(root, '#collections-qr', HTMLElement)
+  const orderSection = element(root, '#collections-order-wrap', HTMLElement)
+  const orderList = element(orderSection, '[data-slot="reorderable-list-items"]', HTMLElement)
+  const orderTemplate = element(root, '#collections-order-item', HTMLTemplateElement)
   const tiles = [...document.querySelectorAll<HTMLElement>('article.tile[data-id]')]
+  const byId = new Map(tiles.map(tile => [tile.dataset.id ?? '', tile]))
   const isRetired = (tile: HTMLElement) => tile.dataset.retired === 'true'
 
   let favorites = new Set<string>()
   // Opening a collection keeps its stickers available without adding them back to favorites.
   let opened = new Set<string>()
   const known = new Set<string>()
-  const chosen = new Set<string>()
+  // Chosen stickers in pack order. New choices join the end.
+  let chosen: string[] = []
+  let cover = ''
   let pendingDelete = ''
   let pendingReplace = ''
   let busy = false
@@ -173,10 +205,21 @@ export function setupCollections(): (saved: Set<string>) => void {
   const announce = (message: string) => {
     status.value = message
   }
-  const listed = (tile: HTMLElement) => favorites.has(tile.dataset.id ?? '') || opened.has(tile.dataset.id ?? '')
-  const eligible = () => tiles.filter(tile => listed(tile) && !isRetired(tile))
-  /** Selected IDs in gallery order, so the archive keeps a predictable sequence. */
-  const selected = () => eligible().flatMap(tile => (chosen.has(tile.dataset.id ?? '') ? [tile.dataset.id ?? ''] : []))
+  const listed = (id: string) => favorites.has(id) || opened.has(id)
+  const usable = (id: string) => {
+    const tile = byId.get(id)
+    return tile !== undefined && listed(id) && !isRetired(tile)
+  }
+  /** Chosen IDs that can go in the archive, in pack order. */
+  const selected = () => chosen.filter(usable)
+  const choose = (id: string) => {
+    if (!chosen.includes(id)) chosen.push(id)
+  }
+  const deselect = (id: string) => {
+    chosen = chosen.filter(item => item !== id)
+  }
+  /** The cover stays where the person put it; it falls back to the first sticker. */
+  const coverOf = (ids: string[]) => (ids.includes(cover) ? cover : (ids[0] ?? ''))
 
   function resetDelete() {
     pendingDelete = ''
@@ -188,19 +231,67 @@ export function setupCollections(): (saved: Set<string>) => void {
     saveLabel.textContent = copy.save
   }
 
+  function clearCode() {
+    code.hidden = true
+    delete code.dataset.link
+  }
+
+  function syncCover() {
+    for (const button of orderList.querySelectorAll<HTMLButtonElement>('[data-cover]')) {
+      const active = button.dataset.cover === cover
+      button.setAttribute('aria-pressed', String(active))
+      button.closest('li')?.toggleAttribute('data-cover-active', active)
+    }
+  }
+
+  function renderOrder(ids: string[]) {
+    const current = [...orderList.children].map(item => (item as HTMLElement).dataset.value)
+    if (current.length !== ids.length || current.some((id, index) => id !== ids[index])) {
+      orderList.replaceChildren(
+        ...ids.flatMap(id => {
+          const item = orderTemplate.content.firstElementChild?.cloneNode(true)
+          if (!(item instanceof HTMLElement)) return []
+          const caption = byId.get(id)?.dataset.caption ?? id
+          item.dataset.value = id
+          item.dataset.label = caption
+          const img = item.querySelector('img')
+          if (img) img.src = `/thumbs/192/${encodeURIComponent(id)}.webp`
+          const text = item.querySelector('.collections-caption')
+          if (text) text.textContent = caption
+          const button = item.querySelector<HTMLButtonElement>('[data-cover]')
+          if (button) {
+            button.dataset.cover = id
+            button.setAttribute('aria-label', format(copy.cover, { name: caption }))
+            button.title = button.getAttribute('aria-label') ?? ''
+          }
+          const badge = item.querySelector('.collections-cover-badge')
+          if (badge) badge.textContent = copy.isCover
+          return [item]
+        })
+      )
+    }
+    orderSection.hidden = ids.length < 2
+    syncCover()
+  }
+
   function sync() {
     if (pendingReplace) resetReplace()
-    const count = selected().length
+    const ids = selected()
+    const count = ids.length
     const valid = count >= minStickers && count <= maxStickers
+    cover = coverOf(ids)
+    if (code.dataset.link && !code.dataset.link.endsWith(`#${sharedFragment(ids, cover)}`)) clearCode()
     summary.textContent = format(copy.count, { count, min: minStickers, max: maxStickers })
     exportButton.disabled = busy || !valid
+    shareButton.disabled = busy || !valid
     saveButton.disabled = busy || !count
     exportButton.setAttribute('aria-busy', String(busy))
     for (const input of picker.querySelectorAll<HTMLInputElement>('input[name="collection-sticker"]')) {
-      input.checked = chosen.has(input.value)
+      input.checked = chosen.includes(input.value)
       // Retired stickers stay unavailable; others stop at the limit instead of silently dropping choices.
       input.disabled = input.closest('[data-retired]') !== null || (!input.checked && count >= maxStickers)
     }
+    renderOrder(ids)
   }
 
   function renderSaved(keep?: string) {
@@ -224,7 +315,7 @@ export function setupCollections(): (saved: Set<string>) => void {
   }
 
   function renderPicker() {
-    const items = tiles.filter(listed)
+    const items = tiles.filter(tile => listed(tile.dataset.id ?? ''))
     picker.replaceChildren(
       ...items.map(tile => {
         const id = tile.dataset.id ?? ''
@@ -258,35 +349,76 @@ export function setupCollections(): (saved: Set<string>) => void {
 
   function update(saved: Set<string>) {
     favorites = new Set(saved)
-    for (const id of chosen) if (!favorites.has(id) && !opened.has(id)) chosen.delete(id)
+    chosen = chosen.filter(listed)
     // New favorites join the selection while there is room, so exporting all favorites is one step.
     for (const tile of tiles) {
       const id = tile.dataset.id ?? ''
       if (!favorites.has(id) || isRetired(tile) || known.has(id)) continue
       known.add(id)
-      if (chosen.size < maxStickers) chosen.add(id)
+      if (chosen.length < maxStickers) choose(id)
     }
     for (const id of known) if (!favorites.has(id)) known.delete(id)
     renderPicker()
     sync()
   }
 
+  /** Shows a list of IDs, such as a saved or shared collection, without touching favorites. */
+  function load(ids: string[], coverId: string | undefined) {
+    const available = ids.filter(id => {
+      const tile = byId.get(id)
+      return tile && !isRetired(tile)
+    })
+    chosen = available.slice(0, maxStickers)
+    opened = new Set(chosen)
+    cover = coverId && chosen.includes(coverId) ? coverId : (chosen[0] ?? '')
+    resetReplace()
+    renderPicker()
+    sync()
+    return ids.length - chosen.length
+  }
+
   picker.addEventListener('change', event => {
     const input = event.target
     if (!(input instanceof HTMLInputElement) || input.name !== 'collection-sticker') return
-    if (input.checked && selected().length < maxStickers) chosen.add(input.value)
-    else chosen.delete(input.value)
+    if (input.checked && selected().length < maxStickers) choose(input.value)
+    else deselect(input.value)
     sync()
   })
   element(root, '#collections-all', HTMLButtonElement).addEventListener('click', () => {
-    chosen.clear()
-    for (const tile of eligible().slice(0, maxStickers)) chosen.add(tile.dataset.id ?? '')
+    // Keeps the current order and adds the rest in gallery order.
+    chosen = selected()
+    for (const tile of tiles) {
+      const id = tile.dataset.id ?? ''
+      if (usable(id) && chosen.length < maxStickers) choose(id)
+    }
     sync()
-    if (eligible().length > maxStickers) announce(format(copy.tooMany, { max: maxStickers }))
+    if (tiles.filter(tile => usable(tile.dataset.id ?? '')).length > maxStickers)
+      announce(format(copy.tooMany, { max: maxStickers }))
   })
   element(root, '#collections-none', HTMLButtonElement).addEventListener('click', () => {
-    chosen.clear()
+    chosen = []
     sync()
+  })
+
+  orderSection.addEventListener('ui:reorder', event => {
+    if (!(event instanceof CustomEvent)) return
+    const order: unknown = (event.detail as { order?: unknown } | null)?.order
+    if (!Array.isArray(order)) return
+    const ids = order.filter((id): id is string => typeof id === 'string')
+    if (new Set(ids).size !== chosen.length || ids.length !== chosen.length || !ids.every(id => chosen.includes(id)))
+      return
+    chosen = ids
+    clearCode()
+    if (pendingReplace) resetReplace()
+  })
+  orderList.addEventListener('click', event => {
+    const button = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('[data-cover]') : null
+    if (!button?.dataset.cover) return
+    cover = button.dataset.cover
+    clearCode()
+    resetReplace()
+    syncCover()
+    announce(format(copy.coverSet, { name: byId.get(cover)?.dataset.caption ?? cover }))
   })
 
   saveButton.addEventListener('click', () => {
@@ -308,7 +440,8 @@ export function setupCollections(): (saved: Set<string>) => void {
       return
     }
     resetReplace()
-    if (!writeCollections(upsertCollection(collections, { name: title, ids }))) return announce(copy.storage)
+    if (!writeCollections(upsertCollection(collections, { name: title, ids, cover: coverOf(ids) })))
+      return announce(copy.storage)
     renderSaved(title)
     announce(format(existing ? copy.updated : copy.saved, { name: title, count: ids.length }))
   })
@@ -331,17 +464,10 @@ export function setupCollections(): (saved: Set<string>) => void {
       renderSaved()
       return
     }
-    const available = new Set(tiles.flatMap(tile => (isRetired(tile) ? [] : [tile.dataset.id ?? ''])))
-    chosen.clear()
-    for (const id of entry.ids) if (available.has(id) && chosen.size < maxStickers) chosen.add(id)
-    opened = new Set(chosen)
+    const missing = load(entry.ids, entry.cover)
     name.value = entry.name
-    resetReplace()
-    renderPicker()
-    sync()
-    const missing = entry.ids.length - chosen.size
     announce(
-      format(copy.opened, { name: entry.name, count: chosen.size }) +
+      format(copy.opened, { name: entry.name, count: chosen.length }) +
         (missing ? ` ${format(copy.missing, { count: missing })}` : '')
     )
   })
@@ -376,7 +502,7 @@ export function setupCollections(): (saved: Set<string>) => void {
     sync()
     announce(copy.exporting)
     try {
-      const blob = await buildArchive(title, ids)
+      const blob = await buildArchive(title, ids, coverOf(ids))
       const url = URL.createObjectURL(blob)
       const link = document.createElement('a')
       link.href = url
@@ -399,11 +525,49 @@ export function setupCollections(): (saved: Set<string>) => void {
     void exportPack()
   })
 
+  // The link carries only sticker IDs, their order and the cover. Names and preview messages stay here.
+  async function shareLink() {
+    const ids = selected()
+    if (ids.length < minStickers || ids.length > maxStickers) return
+    const url = `${location.origin}${location.pathname}#${sharedFragment(ids, coverOf(ids))}`
+    void showCode(code, url)
+    try {
+      await navigator.clipboard.writeText(url)
+      announce(copy.linkCopied)
+    } catch {
+      announce(format(copy.linkReady, { url }))
+    }
+  }
+  shareButton.addEventListener('click', () => {
+    void shareLink()
+  })
+
+  function openShared(fragment: string) {
+    const shared = parseShared(fragment, maxStickers)
+    root.open = true
+    const available = shared?.ids.filter(id => {
+      const tile = byId.get(id)
+      return tile && !isRetired(tile)
+    })
+    if (!shared || !available || available.length < minStickers) {
+      announce(copy.sharedInvalid)
+      return
+    }
+    const missing = load(shared.ids, shared.cover)
+    name.value = ''
+    renderSaved('')
+    resetDelete()
+    announce(
+      format(copy.sharedOpened, { count: chosen.length }) +
+        (missing ? ` ${format(copy.missing, { count: missing })}` : '')
+    )
+  }
+
   window.addEventListener('storage', event => {
     if (event.key === storageKey || event.key === null) renderSaved()
   })
 
   renderSaved('')
   root.hidden = false
-  return update
+  return { update, openShared }
 }
