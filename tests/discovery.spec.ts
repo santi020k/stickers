@@ -27,10 +27,10 @@ test('conversation search, filters and personal preview text survive navigation 
   await page.keyboard.press('Escape')
   await page.locator('#clear').click()
   await page.locator('[data-filter="new"]').click()
-  await expect(page.locator('.tile:visible')).toHaveCount(22)
+  await expect(page.locator('.tile:visible')).toHaveCount(30)
   await page.locator('.discover summary').click()
   await page.locator('.discover a').filter({ hasText: 'Zero' }).click()
-  await expect(page.locator('.tile')).toHaveCount(53)
+  await expect(page.locator('.tile')).toHaveCount(61)
   await page.locator('[hreflang="en"]:visible').click()
   await expect(page).toHaveURL('/en/characters/zero/')
 })
@@ -58,6 +58,21 @@ test('character pages link the pack downloads, including La manada for the dogs'
   await page.goto('/en/characters/emma/')
   await expect(downloads).toHaveCount(1)
   await expect(page.locator('.detail a[download="la-manada.wastickers"]')).toHaveText(/Download pack · La manada/u)
+})
+
+test('the six Zero packs stay grouped on the home row and the character page', async ({ page }) => {
+  const zero = ['zero', 'zero-extra', 'zero-memes', 'con-zero', 'zero-sin-contexto', 'la-quincena'].map(
+    id => `${id}.wastickers`
+  )
+  const files = (selector: string) =>
+    page.locator(selector).evaluateAll(links => links.map(link => link.getAttribute('download')))
+  await page.goto('/')
+  expect((await files('#packs .pack a[download$=".wastickers"]')).slice(0, 6)).toEqual(zero)
+  await Array.fromAsync(['/characters/zero/', '/en/characters/zero/'], async path => {
+    await page.goto(path)
+    expect(await files('.detail a[download$=".wastickers"]')).toEqual(zero)
+    await expect(page.locator('.tile')).toHaveCount(61)
+  })
 })
 
 test('recent stickers follow the same visual and keyboard order and restore the gallery order', async ({

@@ -534,6 +534,39 @@
           "es": "Están tocando la puerta. ¿Abrís vos?",
           "en": "Someone’s knocking. Can you get the door?"
         }
+      },
+      {
+        "id": "zero-lupa",
+        "es": "Investigando",
+        "en": "On the case",
+        "mood": "social",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet sin contexto lupa detective investigar pista sospechar no context magnifying glass investigate clue suspicious",
+        "prompt": {
+          "es": "Alguien se tomó mi jugo de la nevera.",
+          "en": "Someone drank my juice from the fridge."
+        }
+      },
+      {
+        "id": "zero-bandera",
+        "es": "Bandera blanca",
+        "en": "White flag",
+        "mood": "no",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet sin contexto bandera blanca rendirse paz tregua apenado no context white flag surrender truce sheepish",
+        "prompt": {
+          "es": "Ya van tres partidas seguidas que te gano.",
+          "en": "That’s three games in a row I’ve beaten you."
+        }
+      },
+      {
+        "id": "zero-cohete",
+        "es": "¡Despegue!",
+        "en": "Liftoff!",
+        "mood": "celebrate",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet sin contexto cohete despegar volar rápido emoción no context rocket launch blast off fast excited",
+        "prompt": {
+          "es": "¡Ya empezaron las vacaciones!",
+          "en": "Vacation just started!"
+        }
       }
     ]
   },
@@ -656,6 +689,61 @@
         "prompt": {
           "es": "Ya casi es diciembre.",
           "en": "December is almost here."
+        }
+      },
+      {
+        "id": "quincena-facturas",
+        "es": "Otra factura",
+        "en": "Another bill",
+        "mood": "no",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet quincena plata facturas recibos cuentas montón enterrado servicios money bills receipts pile buried utilities",
+        "prompt": {
+          "es": "Llegó el recibo de la luz.",
+          "en": "The electric bill just came."
+        }
+      },
+      {
+        "id": "quincena-descuento",
+        "es": "¡En oferta!",
+        "en": "On sale!",
+        "mood": "celebrate",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet quincena plata descuento oferta rebaja ganga etiqueta money discount sale bargain deal tag",
+        "prompt": {
+          "es": "Los tenis que querías bajaron a mitad de precio.",
+          "en": "The sneakers you wanted are half price."
+        }
+      },
+      {
+        "id": "quincena-transferencia",
+        "es": "Ya te pasé",
+        "en": "Sent it",
+        "mood": "yes",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet quincena plata celular transferencia enviado confirmado chulo verde money phone transfer sent confirmed green check",
+        "prompt": {
+          "es": "¿Me mandás lo de la pizza?",
+          "en": "Can you send me your share of the pizza?"
+        }
+      },
+      {
+        "id": "quincena-prestamo",
+        "es": "¿Me prestás?",
+        "en": "Spot me?",
+        "mood": "social",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet quincena plata préstamo pedir rogar patitas vacías súplica money loan borrow begging empty paws please",
+        "prompt": {
+          "es": "Me acaba de llegar el sueldo.",
+          "en": "My paycheck just came in."
+        }
+      },
+      {
+        "id": "quincena-pago",
+        "es": "¿Y el pago?",
+        "en": "Where’s my pay?",
+        "mood": "social",
+        "keywords": "hurón fieltro mascota ferret felt mascot pet quincena plata pago reloj esperar impaciente tarde money pay watch waiting impatient late",
+        "prompt": {
+          "es": "La empresa dice que paga mañana.",
+          "en": "The company says payday is tomorrow."
         }
       }
     ]
