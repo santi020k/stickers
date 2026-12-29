@@ -8,12 +8,14 @@ interface Props {
   /** Rendered width of each cover sticker. */
   sizes: string
   loading?: 'eager' | 'lazy'
+  /** Use `span` inside phrasing content such as a `summary`. */
+  tag?: 'div' | 'span'
 }
-const { pack, sizes, loading = 'eager' } = Astro.props
+const { pack, sizes, loading = 'eager', tag: Tag = 'div' } = Astro.props
 const doodle = doodles[pack.color]
 ---
 
-<div class="art" aria-hidden="true">
+<Tag class="art" aria-hidden="true">
   <svg
     class="doodles"
     aria-hidden="true"
@@ -44,4 +46,4 @@ const doodle = doodles[pack.color]
       alt=""
     />
   ))}
-</div>
+</Tag>

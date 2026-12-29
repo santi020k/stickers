@@ -6,6 +6,7 @@ import Input from '@santi020k/lumen-astro/components/Input'
 import { gallery, imageUrl, type Locale, type Pack, packs, route, thumbnails } from '../lib/catalog'
 import { appearsIn, type Character, castOf, characterPath, characters } from '../lib/characters'
 import { copy } from '../lib/copy'
+import { groupTopics, pickFilter, picks } from '../lib/groups'
 import { packUpdate } from '../lib/updates'
 import Collections from './Collections.astro'
 import Conversation from './Conversation.astro'
@@ -26,7 +27,7 @@ const items = gallery(pack).map(item => {
   const parent = packs.find(set => set.stickers.includes(item))
   if (!parent) throw new Error(`Missing pack for ${item.id}`)
   const mood = ['no', 'yes', 'social'].includes(item.mood) ? 'reactions' : item.mood
-  const topics = [mood, ...parent.topics]
+  const topics = [mood, ...parent.topics, ...groupTopics(parent, item.id)]
   if (additions.has(item)) topics.push('added')
   if (['zero-sin-contexto', 'la-quincena'].includes(parent.id)) topics.push('new')
   return { item, parent, topics }
@@ -41,6 +42,10 @@ const filters = [
   { id: 'celebrate', icon: 'party-popper' },
   { id: 'council', icon: 'gavel' }
 ] as const
+// Curated reactions appear wherever at least three of them are on the page.
+const reactionPicks = picks
+  .map(pick => ({ pick, count: items.filter(({ topics }) => topics.includes(pickFilter(pick))).length }))
+  .filter(({ count }) => count >= 3)
 ---
 
 <section id="gallery" class="gallery" aria-labelledby="gallery-title" tabindex="-1">
@@ -117,6 +122,25 @@ const filters = [
         )
     )}
   </fieldset>
+  {reactionPicks.length > 0 && (
+    <fieldset class="filters picks interactive" aria-label={t.picks}>
+      <span class="picks-label" aria-hidden="true">{t.picks}</span>
+      {reactionPicks.map(({ pick, count }) => (
+        <Button
+          class="filter pick"
+          liquid
+          data-filter={pickFilter(pick)}
+          data-label={pick[lang]}
+          aria-pressed="false"
+          aria-label={`${pick[lang]} (${count})`}
+          variant="ghost"
+        >
+          <span aria-hidden="true">{pick.emoji}</span>
+          {pick[lang]}
+        </Button>
+      ))}
+    </fieldset>
+  )}
   <div class="discover">
     {!pack && <details>
       <summary>{t.characters}</summary>

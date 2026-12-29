@@ -4,8 +4,16 @@ import { unzipSync } from 'fflate'
 import stickerMaker from '../src/data/sticker-maker.json' with { type: 'json' }
 import { all, home, imageUrl, packs, packUrl, route, thumbnailSizes } from '../src/lib/catalog'
 import { copy } from '../src/lib/copy'
+import { groupOf } from '../src/lib/groups'
 
 const published: Readonly<Record<string, string | undefined>> = stickerMaker
+
+/** Pack cards live inside their home page group, which opens with or without scripts. */
+async function openGroup(page: Page, pack: (typeof packs)[number]) {
+  const group = groupOf(pack)
+  if (!group) throw new Error(`Missing group for ${pack.id}`)
+  await page.locator(`#group-${group.id} > summary`).click()
+}
 
 async function expectExternalTabs(page: Page) {
   const external = 'a[href^="https://"]'
@@ -69,6 +77,7 @@ for (const lang of ['es', 'en'] as const) {
       const errors: string[] = []
       page.on('pageerror', error => errors.push(error.message))
       await page.goto(home(lang))
+      await openGroup(page, pack)
       await expect(page.getByRole('link', { name: `${t.open} · ${pack.name}`, exact: true })).toHaveAttribute(
         'href',
         route(lang, pack)
@@ -96,6 +105,7 @@ for (const lang of ['es', 'en'] as const) {
   }
   test(`${lang} opening Sticker Maker leaves the gallery in the original tab`, async ({ context, page }) => {
     await page.goto(home(lang))
+    await page.locator('#group-zero > summary').click()
     const install = page.locator('.install-pack[href^="https://"]').first()
     const destination = await install.getAttribute('href')
     if (!destination) throw new Error('Missing published pack URL')
@@ -108,7 +118,7 @@ for (const lang of ['es', 'en'] as const) {
     await expect(tab.locator('body')).toHaveText('Sticker Maker')
     expect(await tab.evaluate(() => window.opener === null)).toBe(true)
     await tab.close()
-    await expect(page).toHaveURL(home(lang))
+    await expect(page).toHaveURL(`${home(lang)}?filter=group-zero`)
   })
   test(`${lang} previews a conversation and saves the selected sticker`, async ({ page }) => {
     await page.goto(home(lang))
@@ -349,21 +359,6 @@ for (const lang of ['es', 'en'] as const) {
     await expect(page.locator('.tile')).toHaveCount(13)
     await expect(page.locator('.tile[data-pack="Noah"][data-id^="noah-"]')).toHaveCount(13)
   })
-  test(`${lang} pack controls reveal more collections and return to Zero`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.goto(home(lang))
-    const prev = page.getByRole('button', { name: t.previousPacks })
-    const next = page.getByRole('button', { name: t.nextPacks })
-    const first = page.locator('.pack').first()
-    await expect(prev).toBeDisabled()
-    await expect(first).toBeInViewport({ ratio: 0.95 })
-    await next.click()
-    await expect(prev).toBeEnabled()
-    await expect(first).not.toBeInViewport({ ratio: 0.5 })
-    await prev.click()
-    await expect(prev).toBeDisabled()
-    await expect(first).toBeInViewport({ ratio: 0.95 })
-  })
   test(`${lang} back to top returns to the content without covering hearts`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto(home(lang))
@@ -437,6 +432,7 @@ for (const lang of ['es', 'en'] as const) {
     const pack = packs.find(item => !published[item.id])
     if (!pack) return
     await page.goto(home(lang))
+    await openGroup(page, pack)
     await page
       .getByRole('link', { name: `${published[pack.id] ? t.install : t.help} · ${pack.name}`, exact: true })
       .click()
@@ -524,11 +520,12 @@ test('the gallery shows small copies and opens the original sticker', async ({ p
   expect(await image.evaluate((el: HTMLImageElement) => el.currentSrc)).toMatch(
     /\/thumbs\/(?:192|384)\/santi-que-mas-pues\.webp$/u
   )
-  // Only the covers on screen and the next few load at first. The rest load before they scroll into view.
+  // Pack covers wait inside their closed group and load once it opens.
   const lastCover = page.locator('.pack').last().locator('img').first()
   await expect(lastCover).toHaveAttribute('loading', 'lazy')
+  await expect(lastCover).toBeHidden()
+  await page.locator('#group-classic > summary').click()
   await lastCover.scrollIntoViewIfNeeded()
-  await expect(lastCover).toHaveAttribute('loading', 'eager')
   await expect.poll(() => lastCover.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0)
   await page.locator('.sticker').first().click()
   await expect(page.locator('#picture img')).toHaveJSProperty('naturalWidth', 512)
@@ -569,7 +566,9 @@ test('pack downloads, individual links and instructions work without scripts', a
   await expect(page.getByText(copy.es.trustFavorites)).toBeVisible()
   await expect(page.locator('.interactive:visible')).toHaveCount(0)
   const pack = packs.find(item => !published[item.id])
+  await expect(page.locator('.groups > details')).toHaveCount(7)
   if (pack) {
+    await openGroup(page, pack)
     await page.getByRole('link', { name: `${copy.es.help} · ${pack.name}`, exact: true }).click()
     await expect(page).toHaveURL(`${route('es', pack)}#guide`)
     await expect(page.locator(`#guide a[download="${pack.id}.wastickers"]`)).toHaveAttribute('href', packUrl(pack))

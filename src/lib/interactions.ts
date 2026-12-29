@@ -46,42 +46,15 @@ const night = get('#night', HTMLButtonElement)
 const guide = get('#install', HTMLDialogElement)
 const onHome = Boolean(document.querySelector('.featured'))
 
-function setupPacks() {
-  const row = get('#packs', HTMLElement)
-  const previous = get('#packs-prev', HTMLButtonElement)
-  const forward = get('#packs-next', HTMLButtonElement)
-  const sync = () => {
-    previous.disabled = row.scrollLeft <= 1
-    forward.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1
-  }
-  const scroll = (direction: number) => {
-    const first = get('.pack', HTMLElement)
-    const second = first.nextElementSibling
-    if (!(second instanceof HTMLElement)) return
-    const step = second.offsetLeft - first.offsetLeft
-    const visible = Math.max(1, Math.floor(row.clientWidth / step))
-    row.scrollBy({ left: direction * visible * step })
-  }
-  previous.addEventListener('click', () => scroll(-1))
-  forward.addEventListener('click', () => scroll(1))
-  row.addEventListener('scroll', sync)
-  new ResizeObserver(sync).observe(row)
-  sync()
-  // Fetch the covers one screen ahead, so swiping never shows an empty card.
-  const nearby = new IntersectionObserver(
-    entries => {
-      for (const { isIntersecting, target } of entries) {
-        if (!isIntersecting) continue
-        for (const cover of target.querySelectorAll('img')) cover.loading = 'eager'
-        nearby.unobserve(target)
-      }
-    },
-    { root: row, rootMargin: '0px 100%' }
-  )
-  for (const pack of row.children) nearby.observe(pack)
-}
-
-if (onHome) setupPacks()
+// Home page groups. An open group is the active gallery filter, so the two never disagree.
+const groupPanels = [...document.querySelectorAll<HTMLDetailsElement>('details[data-group]')]
+const labels = new Map(
+  [...filters, ...groupPanels].flatMap(element => {
+    const id = element.dataset.filter ?? element.dataset.group
+    const name = element.dataset.label
+    return id && name ? [[id, name] as const] : []
+  })
+)
 
 const personal = document.querySelector<HTMLElement>('#personal')
 const collections = onHome ? setupCollections() : undefined
@@ -95,7 +68,9 @@ let saved = readSaved()
 const syncOffline = setupOffline(saved)
 const params = new URLSearchParams(location.search)
 search.value = (params.get('q') ?? '').slice(0, search.maxLength)
-let filter = filters.find(button => button.dataset.filter === params.get('filter'))?.dataset.filter ?? 'all'
+const knownFilters = new Set([...filters.map(button => button.dataset.filter), ...labels.keys()])
+const requested = params.get('filter') ?? ''
+let filter = knownFilters.has(requested) ? requested : 'all'
 let matches = cards
 let selection: HTMLElement | undefined
 let isFavorites = false
@@ -130,7 +105,11 @@ function results() {
   const ranks = new Map<HTMLElement, number>()
   clear.hidden = !search.value
   get('kbd', HTMLElement).hidden = Boolean(search.value)
-  label.textContent = isFavorites ? (label.dataset.favorites ?? '') : defaultTitle
+  label.textContent = isFavorites ? (label.dataset.favorites ?? '') : (labels.get(filter) ?? defaultTitle)
+  for (const panel of groupPanels) {
+    const open = panel.dataset.group === filter
+    if (panel.open !== open) panel.open = open
+  }
   get('#exit-favorites', HTMLAnchorElement).hidden = !isFavorites
   if (isFavorites) savedLink.setAttribute('aria-current', 'location')
   else savedLink.removeAttribute('aria-current')
@@ -272,6 +251,32 @@ for (const button of filters) {
     filter = button.dataset.filter ?? 'all'
     results()
     announce(undefined, 0)
+  })
+}
+for (const panel of groupPanels) {
+  panel.addEventListener('toggle', () => {
+    const id = panel.dataset.group ?? 'all'
+    // Opening one group closes the previous one first; only the last closed group clears the filter.
+    if (panel.open ? filter === id : filter !== id || groupPanels.some(other => other.open)) return
+    filter = panel.open ? id : 'all'
+    results()
+    announce(undefined, 0)
+  })
+}
+for (const button of document.querySelectorAll<HTMLButtonElement>('[data-show]')) {
+  button.addEventListener('click', () => {
+    const id = button.dataset.show ?? 'all'
+    // The button lists the whole group, so it leaves the favorites view.
+    if (isFavorites) {
+      history.replaceState(null, '', location.pathname + location.search)
+      toggleSavedView(false, false)
+    }
+    search.value = ''
+    filter = id
+    results()
+    announce(undefined, 0)
+    gallery.focus({ preventScroll: true })
+    gallery.scrollIntoView({ block: 'start' })
   })
 }
 for (const button of emojiButtons) {

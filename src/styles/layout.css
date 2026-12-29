@@ -140,46 +140,13 @@ h1,
 .note svg {
   transform: translateY(6px);
 }
-.pack-controls {
-  display: flex;
-  gap: 8px;
-  margin-left: 24px;
-}
-.pack-controls .ui-button {
-  background: white;
-  border: var(--border);
-  box-shadow: none;
-  width: 40px;
-  height: 40px;
-}
-.pack-controls .ui-button:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-.pack-controls .ui-button:enabled:hover {
-  border-color: currentColor;
-}
 .featured .note {
   margin-left: auto;
-}
-.packs {
-  display: flex;
-  gap: 16px;
-  margin: 18px -7px 0;
-  padding: 7px;
-  overflow-x: auto;
-  scroll-padding: 7px;
-  scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-}
-.ready .packs {
-  scrollbar-width: none;
 }
 .pack {
   display: flex;
   flex-direction: column;
   flex: none;
-  width: calc((100% - 64px) / 5);
   scroll-snap-align: start;
 }
 @media (prefers-reduced-motion: no-preference) {

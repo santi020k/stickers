@@ -64,6 +64,10 @@ The El Culto - El Consejo page also offers **El Culto - La invocación**, a nine
 
 ## Find a reply and make a pack
 
+The home page opens with seven collections: Zero, La manada, Aleja, Santi, Apps y código, El Culto and Clásicos. Opening one shows its original pack cards with their install and download links and filters the gallery to its stickers. The link keeps the choice, such as `?filter=group-zero`. Clásicos holds the two retired packs and stays closed until you open it. The collections open without JavaScript, so every pack page, install link and download remains reachable.
+
+Below the topic filters, six hand-picked reactions gather replies from active packs: Chisme, Sin pilas, Cariño, Sarcasmo, Día a día and Celebración. Each one combines with a search. The lists live in `src/lib/groups.ts`.
+
 Search in either language, including the conversation above a sticker. Exact captions come first. Try `Zero voice note` to combine a character and a message, or look up a reaction with 😂, ❤️ or 👍. [Try “voice note”](https://stickers.santi020k.com/en/?q=voice+note) or [browse Zero across packs](https://stickers.santi020k.com/en/characters/zero/). Switching languages keeps your search and topic. Each character page links directly to the packs that feature that character. **Surprise me** picks from the current results. Use the emoji shortcuts to search in one tap. The daily sticker rotates across active packs at midnight UTC. Clear recent activity without changing your favorites.
 
 **Build a chat** lets you arrange up to 16 messages and sticker replies. Pick a side, edit or move each entry, switch the background and download the result as a PNG. The conversation stays in memory until you clear it or leave the page.
@@ -132,7 +136,7 @@ The Spanish gallery lives at `/`. Prefix a page with `/en/` for English. Press `
 1. Place the original `<pack-id>.wastickers` archive in `public/downloads/`. The gallery reads the archive locally at build time. It needs no account, API key or access to another repository.
 2. Add a pack entry in `src/data/packs.json`. Provide the project, name, descriptions in both languages, color, shared filter topics, two cover sticker IDs and the ordered sticker list. Use `null` for `extra` when there is no separate add-on.
    Packs marked `"deprecated": true` (Modo Santi and Modo dev, with the retired curled mustache) stay online unchanged and receive no new stickers. Add new reactions to another pack.
-3. Keep each sticker ID stable and unique across projects. Include both captions, chat prompts, searchable keywords and a mood. The order matches `001.webp`, `002.webp` and the remaining files in the archive. Use `src/lib/catalog.ts` to adjust the featured order independently.
+3. Keep each sticker ID stable and unique across projects. Include both captions, chat prompts, searchable keywords and a mood. The order matches `001.webp`, `002.webp` and the remaining files in the archive. Use `src/lib/catalog.ts` to adjust the featured order independently. Add the pack to a collection in `src/lib/groups.ts`. The build stops when a pack has no collection or a hand-picked reaction comes from a retired pack.
 4. Run `pnpm run test:assets` to validate archive metadata, cover art and images. Each pack contains 3 to 30 transparent 512 × 512 WebP files of at most 100,000 bytes each, a 96 × 96 PNG icon named `cover.png`, `title.txt` and `author.txt`.
 5. Give a new color its `--paper` and `--pencil` in `src/styles/layout.css` and its drawings in `src/lib/doodles.ts`. The website and the social card share both.
 6. Run `pnpm run generate:og` to draw the pack's social card in both languages. Commit `public/og/` and `.og-cache.json` with the pack.

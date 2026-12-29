@@ -155,6 +155,7 @@ files = [
     "src/data/packs.json",
     "src/lib/catalog.ts",
     "src/lib/characters.ts",
+    "src/lib/groups.ts",
     "tests/gallery-tools.spec.ts",
     "scripts/review-stickers.mjs",
     "scripts/packs.test.mjs",

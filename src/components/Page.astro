@@ -17,6 +17,7 @@ import rawManifest from '../../public/og/manifest.json'
 import { home, type Locale, type Pack, packs, packUrl, route } from '../lib/catalog'
 import { appearsIn, type Character, characterPath } from '../lib/characters'
 import { copy } from '../lib/copy'
+import { groupFilter, groups, stickerCount } from '../lib/groups'
 import { packUpdate } from '../lib/updates'
 import { Artwork, Gallery, Guide, InstallLink, Preview } from './index'
 import '../styles'
@@ -213,46 +214,77 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
               </svg>
               {t.featured}
             </span>
-            <div class="pack-controls interactive">
-              <Button id="packs-prev" aria-controls="packs" aria-label={t.previousPacks} variant="outline" size="icon">
-                <Icon name="chevron-left" />
-              </Button>
-              <Button id="packs-next" aria-controls="packs" aria-label={t.nextPacks} variant="outline" size="icon">
-                <Icon name="chevron-right" />
-              </Button>
-            </div>
           </div>
-          <div class="packs" id="packs">
-            {packs.map((set, index) => (
-              <article class:list={['pack', set.color]}>
-                <a class="pack-link" aria-label={`${t.open} · ${set.name}`} href={route(lang, set)}>
-                  <Artwork
-                    pack={set}
-                    sizes="(max-width: 720px) 136px, (max-width: 950px) 14vw, (max-width: 1180px) 11vw, 96px"
-                    loading={index < 5 ? 'eager' : 'lazy'}
-                  />
-                  <div class="summary">
-                    <h2>{set.name}</h2>
-                    <p>
-                      {set.project} <span>·</span> {set.stickers.length} stickers
-                    </p>
+          <!-- Each group opens without scripts and keeps the original pack cards, links and downloads. -->
+          <div class="groups" id="packs">
+            {groups.map(group => {
+              const [lead] = group.packs
+              const total = stickerCount(group)
+              return (
+                <details
+                  id={groupFilter(group)}
+                  class:list={['group', lead?.color, { retired: group.retired }]}
+                  name="pack-groups"
+                  data-group={groupFilter(group)}
+                  data-label={group[lang]}
+                >
+                  <summary>
+                    {lead && !group.retired && (
+                      <Artwork
+                        pack={lead}
+                        tag="span"
+                        sizes="(max-width: 720px) 20vw, (max-width: 1180px) 14vw, 80px"
+                      />
+                    )}
+                    <span class="group-summary">
+                      <span class="group-name">{group[lang]}</span>
+                      <span class="group-meta">
+                        {t.groupPacks.replace('{count}', String(group.packs.length))} <span>·</span> {total} stickers
+                      </span>
+                    </span>
+                  </summary>
+                  <div class="group-body">
+                    {group.retired && <p class="group-note">{t.groupRetired}</p>}
+                    <Button class="show-group interactive" variant="outline" data-show={groupFilter(group)} aria-controls="gallery">
+                      <Icon name="layout-grid" />
+                      {t.groupShow.replace('{count}', String(total))}
+                    </Button>
+                    <div class="packs">
+                      {group.packs.map(set => (
+                        <article class:list={['pack', set.color]}>
+                          <a class="pack-link" aria-label={`${t.open} · ${set.name}`} href={route(lang, set)}>
+                            <Artwork
+                              pack={set}
+                              sizes="(max-width: 720px) 136px, (max-width: 1180px) 12vw, 96px"
+                              loading="lazy"
+                            />
+                            <div class="summary">
+                              <h2>{set.name}</h2>
+                              <p>
+                                {set.project} <span>·</span> {set.stickers.length} stickers
+                              </p>
+                            </div>
+                          </a>
+                          <div class="pack-actions">
+                            <InstallLink lang={lang} pack={set} card />
+                            <ButtonLink
+                              class="round"
+                              variant="unstyled"
+                              ariaLabel={`${t.download} · ${set.name}`}
+                              title={`${t.download} · ${set.name}`}
+                              href={packUrl(set)}
+                              download={`${set.id}.wastickers`}
+                            >
+                              <Icon name="download" size="lg" />
+                            </ButtonLink>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
                   </div>
-                </a>
-                <div class="pack-actions">
-                  <InstallLink lang={lang} pack={set} card />
-                  <ButtonLink
-                    class="round"
-                    variant="unstyled"
-                    ariaLabel={`${t.download} · ${set.name}`}
-                    title={`${t.download} · ${set.name}`}
-                    href={packUrl(set)}
-                    download={`${set.id}.wastickers`}
-                  >
-                    <Icon name="download" size="lg" />
-                  </ButtonLink>
-                </div>
-              </article>
-            ))}
+                </details>
+              )
+            })}
           </div>
         </section>
       )}

@@ -30,16 +30,6 @@
     font-size: 1.22rem;
   }
 }
-@media (max-width: 1180px) {
-  .packs {
-    margin-inline: calc(-1 * var(--pad));
-    padding: 6px var(--pad);
-    scroll-padding: var(--pad);
-  }
-  .pack {
-    width: 26vw;
-  }
-}
 @media (max-width: 1130px) {
   .addition {
     justify-content: start;
@@ -49,11 +39,6 @@
   }
   .wall {
     grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-}
-@media (max-width: 950px) {
-  .pack {
-    width: 34vw;
   }
 }
 @media (min-width: 721px) and (max-width: 990px) {
@@ -165,17 +150,7 @@
   .saved {
     padding: 8px;
   }
-  .pack-controls {
-    margin-left: 6px;
-    gap: 4px;
-  }
-  .packs {
-    gap: 14px;
-    margin-top: 12px;
-    scroll-snap-type: x mandatory;
-  }
   .pack {
-    width: clamp(260px, 76vw, 330px);
     border-radius: 23px;
   }
   .summary {
@@ -349,12 +324,6 @@
   .featured h1 {
     font-size: 1.35rem;
     gap: 5px;
-  }
-  .pack-controls .ui-button {
-    width: 34px;
-    height: 34px;
-    min-width: 34px;
-    min-height: 34px;
   }
   :root {
     --pad: 13px;
