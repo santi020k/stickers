@@ -82,6 +82,7 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
     <MetadataHead {page} {site} />
     <meta name="theme-color" content="#faf9f6" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href={`${home(lang)}manifest.webmanifest`} />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline type="application/ld+json" set:html={serializeJsonLd(composeJsonLd(schema, breadcrumbs))} />
   </head>
@@ -274,6 +275,14 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
         <Link href="https://cult.santi020k.com/#stickers" newTab variant="inherit" aria-description={t.newTab}>
           El Culto <Icon name="arrow-up-right" />
         </Link>
+      </div>
+      <div class="shell">
+        <Collapsible id="install-app" class="trust" icon="plus">
+          <summary>{lang === 'es' ? 'Agregar la galería a la pantalla de inicio' : 'Add the gallery to your home screen'}</summary>
+          <p>{lang === 'es'
+            ? 'En el menú del navegador, elegí «Instalar aplicación» o «Agregar a la pantalla de inicio». En Safari, abrí primero el menú Compartir.'
+            : 'Open the browser menu and choose “Install app” or “Add to Home Screen”. In Safari, open the Share menu first.'}</p>
+        </Collapsible>
       </div>
       <div class="shell">
         <Collapsible id="trust" class="trust" icon="plus">

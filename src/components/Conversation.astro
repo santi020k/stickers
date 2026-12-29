@@ -1,0 +1,201 @@
+---
+import Button from '@santi020k/lumen-astro/components/Button'
+import Dialog from '@santi020k/lumen-astro/components/Dialog'
+import DialogClose from '@santi020k/lumen-astro/components/DialogClose'
+import Icon from '@santi020k/lumen-astro/components/Icon'
+import Input from '@santi020k/lumen-astro/components/Input'
+import Label from '@santi020k/lumen-astro/components/Label'
+import Segmented from '@santi020k/lumen-astro/components/Segmented'
+import Textarea from '@santi020k/lumen-astro/components/Textarea'
+import { gallery, type Locale, packs } from '../lib/catalog'
+import '../styles/conversation.css'
+
+interface Props {
+  lang: Locale
+}
+const { lang } = Astro.props
+// Strings for the dialog and for messages set by src/lib/conversation.ts. Placeholders use {name}.
+const copy = {
+  es: {
+    title: 'Armá una conversación',
+    hint: 'Todo queda en esta pestaña. No se guarda ni se comparte.',
+    close: 'Cerrar',
+    dark: 'Tema oscuro',
+    thread: 'Vista previa de la conversación',
+    empty: 'Agregá mensajes y stickers para ver la conversación.',
+    side: 'Lado',
+    left: 'Recibido',
+    right: 'Enviado',
+    message: 'Mensaje',
+    placeholder: 'Escribí un mensaje…',
+    sticker: 'Agregar sticker',
+    search: 'Buscar stickers',
+    picker: 'Stickers disponibles',
+    download: 'Descargar imagen',
+    clear: 'Vaciar',
+    messages: {
+      add: 'Agregar mensaje',
+      save: 'Guardar cambio',
+      cancel: 'Cancelar edición',
+      replace: 'Cambiar sticker',
+      count: '{count} de {max}',
+      full: 'Llegaste al máximo de {max}.',
+      noText: 'Escribí un mensaje primero.',
+      added: 'Agregaste «{name}».',
+      updated: 'Cambiaste «{name}».',
+      removed: 'Borraste «{name}».',
+      moved: '«{name}»: posición {position} de {count}.',
+      flipped: '«{name}» pasó a {side}.',
+      editing: 'Editando «{name}».',
+      retired: 'Ese sticker es de un pack retirado.',
+      confirmClear: 'Tocá de nuevo para vaciar la conversación.',
+      cleared: 'Vaciaste la conversación.',
+      noResults: 'No hay stickers con esa búsqueda.',
+      exporting: 'Preparando la imagen…',
+      exported: 'Listo: conversation.png',
+      failed: 'No pudimos crear la imagen. Probá de nuevo.',
+      edit: 'Editar',
+      flip: 'Cambiar de lado',
+      up: 'Subir',
+      down: 'Bajar',
+      delete: 'Borrar',
+      left: 'recibido',
+      right: 'enviado'
+    }
+  },
+  en: {
+    title: 'Build a conversation',
+    hint: 'Everything stays in this tab. Nothing is saved or shared.',
+    close: 'Close',
+    dark: 'Dark theme',
+    thread: 'Conversation preview',
+    empty: 'Add messages and stickers to see the conversation.',
+    side: 'Side',
+    left: 'Received',
+    right: 'Sent',
+    message: 'Message',
+    placeholder: 'Type a message…',
+    sticker: 'Add sticker',
+    search: 'Search stickers',
+    picker: 'Available stickers',
+    download: 'Download image',
+    clear: 'Clear',
+    messages: {
+      add: 'Add message',
+      save: 'Save change',
+      cancel: 'Cancel editing',
+      replace: 'Change sticker',
+      count: '{count} of {max}',
+      full: 'You reached the limit of {max}.',
+      noText: 'Type a message first.',
+      added: 'Added “{name}”.',
+      updated: 'Changed “{name}”.',
+      removed: 'Deleted “{name}”.',
+      moved: '“{name}”: position {position} of {count}.',
+      flipped: '“{name}” is now {side}.',
+      editing: 'Editing “{name}”.',
+      retired: 'That sticker belongs to a retired pack.',
+      confirmClear: 'Press again to clear the conversation.',
+      cleared: 'Conversation cleared.',
+      noResults: 'No stickers match that search.',
+      exporting: 'Preparing the image…',
+      exported: 'Done: conversation.png',
+      failed: 'We couldn’t create the image. Please try again.',
+      edit: 'Edit',
+      flip: 'Switch side',
+      up: 'Move up',
+      down: 'Move down',
+      delete: 'Delete',
+      left: 'received',
+      right: 'sent'
+    }
+  }
+}
+const t = copy[lang]
+const other = lang === 'es' ? 'en' : 'es'
+const retired = new Set(packs.flatMap(pack => (pack.deprecated ? pack.stickers.map(item => item.id) : [])))
+const active = gallery().filter(item => !retired.has(item.id))
+---
+
+<Dialog id="chat-maker" aria-labelledby="chat-title" aria-describedby="chat-hint" closedby="any" data-copy={JSON.stringify(t.messages)}>
+  <div class="modal-bar chat-bar">
+    <h2 id="chat-title">{t.title}</h2>
+    <Button id="chat-dark" size="icon" variant="ghost" aria-label={t.dark} title={t.dark} aria-pressed="false">
+      <Icon living={['moon', 'sun']} />
+    </Button>
+    <form method="dialog">
+      <DialogClose type="submit" variant="ghost" size="icon" aria-label={t.close}>
+        <Icon name="x" />
+      </DialogClose>
+    </form>
+  </div>
+  <p id="chat-hint" class="chat-hint">{t.hint}</p>
+  <div id="chat-preview" class="chat-preview">
+    <p id="chat-empty" class="chat-empty">{t.empty}</p>
+    <ol id="chat-thread" class="chat-thread" aria-label={t.thread}></ol>
+  </div>
+  <template id="chat-entry">
+    <li class="chat-entry">
+      <div class="chat-content"></div>
+      <div class="chat-tools">
+        <Button type="button" variant="ghost" size="icon" data-action="edit"><Icon name="pencil" /></Button>
+        <Button type="button" variant="ghost" size="icon" data-action="flip"><Icon name="arrow-left-right" /></Button>
+        <Button type="button" variant="ghost" size="icon" data-action="up"><Icon name="arrow-up" /></Button>
+        <Button type="button" variant="ghost" size="icon" data-action="down"><Icon name="arrow-down" /></Button>
+        <Button type="button" variant="ghost" size="icon" data-action="delete"><Icon name="trash" /></Button>
+      </div>
+    </li>
+  </template>
+  <div class="chat-composer">
+    <Segmented
+      id="chat-side"
+      name="chat-side"
+      visualSize="sm"
+      aria-label={t.side}
+      value="left"
+      options={[{ label: t.left, value: 'left' }, { label: t.right, value: 'right' }]}
+    />
+    <div class="chat-field">
+      <Label for="chat-text">{t.message}</Label>
+      <Textarea id="chat-text" rows={2} maxlength="160" placeholder={t.placeholder} autocomplete="off" enterkeyhint="send" />
+    </div>
+    <div class="chat-row">
+      <Button id="chat-add" type="button" variant="outline">
+        <Icon name="plus" />
+        <span id="chat-add-label">{t.messages.add}</span>
+      </Button>
+      <Button id="chat-cancel" type="button" variant="ghost" hidden>{t.messages.cancel}</Button>
+      <Button id="chat-sticker" type="button" variant="outline" aria-expanded="false" aria-controls="chat-picker">
+        <Icon name="sticker" />
+        <span id="chat-sticker-label">{t.sticker}</span>
+      </Button>
+    </div>
+  </div>
+  <div id="chat-picker" class="chat-picker" hidden>
+    <Input type="search" id="chat-search" placeholder={t.search} aria-label={t.search} autocomplete="off" maxlength="60" />
+    <fieldset id="chat-options" class="chat-options" aria-label={t.picker} data-items={JSON.stringify(active.map(item => [item.id, item[lang], item[other], item.keywords]))}>
+      <template id="chat-option">
+        <Button type="button" variant="ghost" class="chat-option" />
+      </template>
+    </fieldset>
+    <p id="chat-none" class="chat-hint" hidden>{t.messages.noResults}</p>
+  </div>
+  <div class="actions chat-actions">
+    <Button id="chat-export" type="button" class="primary" disabled>
+      <Icon name="download" />
+      {t.download}
+    </Button>
+    <Button id="chat-clear" type="button" variant="ghost" disabled>
+      <Icon name="x" />
+      {t.clear}
+    </Button>
+    <span id="chat-count" class="chat-count"></span>
+  </div>
+  <output id="chat-status" class="chat-status" aria-live="polite"></output>
+</Dialog>
+
+<script>
+  import { setupConversation } from '../lib/conversation'
+
+  setupConversation()
+</script>

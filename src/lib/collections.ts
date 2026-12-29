@@ -1,3 +1,4 @@
+import { readDraft, writeDraft } from './draft'
 import { parseShared, sharedFragment, showCode } from './shared-collection'
 
 const minStickers = 3
@@ -201,6 +202,32 @@ export function setupCollections(): Collections {
   let pendingDelete = ''
   let pendingReplace = ''
   let busy = false
+  // The draft is saved once favorites are known, and not while a shared link is shown unchanged.
+  let ready = false
+  let fromLink = false
+  const draft = readDraft()
+  if (draft) {
+    chosen = draft.ids.filter(id => byId.has(id)).slice(0, maxStickers)
+    cover = draft.cover
+    opened = new Set(draft.opened.filter(id => chosen.includes(id)))
+    for (const id of draft.seen) known.add(id)
+    name.value = cleanName(draft.name)
+  }
+
+  function persist() {
+    if (!ready || fromLink) return
+    writeDraft({
+      ids: chosen,
+      cover,
+      name: name.value.slice(0, maxName),
+      opened: chosen.filter(id => opened.has(id) && !favorites.has(id)),
+      seen: [...known]
+    })
+  }
+  /** A change made here turns a shared or opened pack into this browser's draft. */
+  function edited() {
+    fromLink = false
+  }
 
   const announce = (message: string) => {
     status.value = message
@@ -292,6 +319,7 @@ export function setupCollections(): Collections {
       input.disabled = input.closest('[data-retired]') !== null || (!input.checked && count >= maxStickers)
     }
     renderOrder(ids)
+    persist()
   }
 
   function renderSaved(keep?: string) {
@@ -358,6 +386,7 @@ export function setupCollections(): Collections {
       if (chosen.length < maxStickers) choose(id)
     }
     for (const id of known) if (!favorites.has(id)) known.delete(id)
+    ready = true
     renderPicker()
     sync()
   }
@@ -380,12 +409,14 @@ export function setupCollections(): Collections {
   picker.addEventListener('change', event => {
     const input = event.target
     if (!(input instanceof HTMLInputElement) || input.name !== 'collection-sticker') return
+    edited()
     if (input.checked && selected().length < maxStickers) choose(input.value)
     else deselect(input.value)
     sync()
   })
   element(root, '#collections-all', HTMLButtonElement).addEventListener('click', () => {
     // Keeps the current order and adds the rest in gallery order.
+    edited()
     chosen = selected()
     for (const tile of tiles) {
       const id = tile.dataset.id ?? ''
@@ -396,6 +427,7 @@ export function setupCollections(): Collections {
       announce(format(copy.tooMany, { max: maxStickers }))
   })
   element(root, '#collections-none', HTMLButtonElement).addEventListener('click', () => {
+    edited()
     chosen = []
     sync()
   })
@@ -410,6 +442,8 @@ export function setupCollections(): Collections {
     chosen = ids
     clearCode()
     if (pendingReplace) resetReplace()
+    edited()
+    persist()
   })
   orderList.addEventListener('click', event => {
     const button = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('[data-cover]') : null
@@ -418,6 +452,8 @@ export function setupCollections(): Collections {
     clearCode()
     resetReplace()
     syncCover()
+    edited()
+    persist()
     announce(format(copy.coverSet, { name: byId.get(cover)?.dataset.caption ?? cover }))
   })
 
@@ -450,6 +486,8 @@ export function setupCollections(): Collections {
   })
   name.addEventListener('input', () => {
     if (pendingReplace) resetReplace()
+    edited()
+    persist()
   })
 
   list.addEventListener('change', () => {
@@ -464,8 +502,10 @@ export function setupCollections(): Collections {
       renderSaved()
       return
     }
+    edited()
     const missing = load(entry.ids, entry.cover)
     name.value = entry.name
+    persist()
     announce(
       format(copy.opened, { name: entry.name, count: chosen.length }) +
         (missing ? ` ${format(copy.missing, { count: missing })}` : '')
@@ -553,6 +593,8 @@ export function setupCollections(): Collections {
       announce(copy.sharedInvalid)
       return
     }
+    // The shared pack replaces the view, not the saved draft, until it is edited here.
+    fromLink = true
     const missing = load(shared.ids, shared.cover)
     name.value = ''
     renderSaved('')

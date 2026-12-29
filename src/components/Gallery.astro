@@ -8,6 +8,7 @@ import { appearsIn, type Character, castOf, characterPath, characters } from '..
 import { copy } from '../lib/copy'
 import { packUpdate } from '../lib/updates'
 import Collections from './Collections.astro'
+import Conversation from './Conversation.astro'
 import Offline from './Offline.astro'
 
 interface Props {
@@ -51,7 +52,7 @@ const filters = [
       <span id="gallery-label" data-favorites={t.favorites}>
         {pack || character ? 'Stickers' : t.all}
       </span>
-      <span class="count" aria-live="polite" aria-atomic="true">
+      <span class="count">
         {items.length}
       </span>
     </h2>
@@ -71,6 +72,24 @@ const filters = [
       </Button>
     </div>
   </div>
+  <fieldset class="emoji-shortcuts interactive" aria-label={t.emojiShortcuts}>
+    {t.emoji.map(([symbol = '', name = '']) => {
+      const label = t.emojiSearch.replace('{name}', name)
+      return (
+        <Button variant="ghost" size="icon" class="emoji" data-emoji={symbol} aria-pressed="false" aria-label={label} title={label}>
+          <span aria-hidden="true">{symbol}</span>
+        </Button>
+      )
+    })}
+  </fieldset>
+  <output
+    id="search-status"
+    class="visually-hidden"
+    aria-live="polite"
+    data-one={t.resultOne}
+    data-many={t.resultMany}
+    data-empty={t.empty}
+  ></output>
   <fieldset class="filters interactive" aria-label={t.filter}>
     <Button class="filter" liquid data-filter="all" aria-pressed="true" variant="ghost">
       <Icon name="layout-grid" />
@@ -108,10 +127,16 @@ const filters = [
     {!pack && !character && <>
       <Button variant="ghost" class="interactive" data-filter="new" aria-pressed="false">{t.newItems}</Button>
       <Button variant="ghost" class="interactive" data-filter="recent" aria-pressed="false">{t.recent}</Button>
+      <Button variant="ghost" class="interactive" id="clear-recent" data-cleared={t.recentCleared} hidden>{t.clearRecent}</Button>
       <Button variant="ghost" class="interactive" id="daily">{t.daily}</Button>
     </>}
     <Button variant="ghost" class="interactive" id="random">{t.random}</Button>
+    <Button id="chat-open" variant="ghost" class="interactive" aria-haspopup="dialog">
+      <Icon name="message-circle" />
+      {lang === 'es' ? 'Armar conversación' : 'Build a chat'}
+    </Button>
   </div>
+  <Conversation lang={lang} />
   {!pack && !character && <div hidden id="personal"><Offline lang={lang} /><Collections lang={lang} /></div>}
   <div class="wall">
     {items.map(({ item, parent, topics }, index) => (

@@ -234,3 +234,49 @@
 .discover [hidden] {
   display: none;
 }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.emoji-shortcuts {
+  display: flex;
+  border: 0;
+  padding: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  justify-content: flex-end;
+  gap: 2px;
+  margin: 10px 0 -12px;
+}
+.emoji.ui-button {
+  --ui-button-radius: 50%;
+  flex: 0 0 40px;
+  height: 40px;
+  font-size: 1.2rem;
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+.emoji.ui-button:hover {
+  border-color: #dfddd8;
+}
+.emoji.ui-button[aria-pressed="true"] {
+  background: #eee8ff;
+  border-color: hsl(var(--ink));
+}
+.emoji.ui-button:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 1px;
+}
+.emoji-shortcuts [hidden] {
+  display: none;
+}
+@media (max-width: 720px) {
+  .emoji-shortcuts {
+    justify-content: flex-start;
+  }
+}

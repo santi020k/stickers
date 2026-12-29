@@ -46,13 +46,13 @@ for (const lang of ['es', 'en'] as const) {
     await page.keyboard.press('ArrowRight')
     await share.click()
     const id = await page.locator('.tile').nth(1).getAttribute('data-id')
-    await expect(page.locator('html')).toHaveAttribute('data-shared', `${page.url()}#sticker-${id}`)
+    await expect(page.locator('html')).toHaveAttribute('data-shared', `${page.url()}s/${id}/`)
     await Array.fromAsync(['AbortError', 'NotAllowedError'], async failure => {
       await page.evaluate(name => {
         document.documentElement.dataset.failure = name
       }, failure)
       await share.click()
-      await expect(page.locator('#feedback')).toHaveText(failure === 'AbortError' ? '' : `${page.url()}#sticker-${id}`)
+      await expect(page.locator('#feedback')).toHaveText(failure === 'AbortError' ? '' : `${page.url()}s/${id}/`)
     })
     await page.keyboard.press('Escape')
     await expect(page.locator('#preview')).not.toBeVisible()
