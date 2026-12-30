@@ -4,9 +4,9 @@
   "overridesHash": "a7ad39cb8be01c3e01b1deb1ee045d65b44848a6cc58bd72fe6ac35a44297005",
   "globals": [],
   "generation": {
-    "version": "1.1.0",
-    "inputs": "f41340f4464b7d4c75ab5158892400f707fb74d05962d390ff5a990ace3cb9da",
-    "config": "732e09708104fb7a8a6dd02c10aea1f49a69f4521b7163e40b9f3eebfa2ee6f7"
+    "version": "1.2.0",
+    "inputs": "92b8c2248820e90364f0b7be0686e0be571622c4ad85b540452a463b4a174340",
+    "config": "43560125d211ba913ae229b244b91e675a1a326a02588c24f3aff8f0833fd2bb"
   },
   "rules": [
     "complexity/noBannedTypes",

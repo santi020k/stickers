@@ -44,10 +44,11 @@
     "spellcheck": "tilde check",
     "test": "pnpm run test:ci && pnpm run test:e2e",
     "test:assets": "node --test scripts/packs.test.mjs",
-    "test:ci": "node --test scripts/*.test.mjs",
+    "test:ci": "turbo run test:source",
     "test:e2e": "playwright test",
     "test:e2e:install": "playwright install chromium webkit",
     "test:planner": "node .github/check-incremental.mjs",
+    "test:source": "node --test scripts/*.test.mjs",
     "verify": "bash scripts/verify.sh"
   },
   "lint-staged": {
@@ -81,6 +82,7 @@
     "lighthouse": "13.9.1",
     "lint-staged": "17.7.1",
     "sharp": "0.35.6",
+    "turbo": "2.11.17",
     "typescript": "6.0.3",
     "typescript-7": "npm:typescript@7.1.2",
     "vite": "8.4.6",

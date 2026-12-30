@@ -17,3 +17,4 @@ playwright-report/
 .pnpm-store/
 .quality/cache/
 quality.sarif
+.turbo/
