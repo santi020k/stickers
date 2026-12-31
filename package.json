@@ -60,8 +60,8 @@
     "@fontsource-variable/bricolage-grotesque": "^6.0.1",
     "@fontsource-variable/caveat": "^6.0.1",
     "@fontsource-variable/dm-sans": "^6.0.0",
-    "@santi020k/lumen-astro": "7.1.0",
-    "@santi020k/lumen-core": "7.1.0",
+    "@santi020k/lumen-astro": "7.2.0",
+    "@santi020k/lumen-core": "7.2.0",
     "astro": "7.5.3",
     "fflate": "^0.8.4"
   },

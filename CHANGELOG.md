@@ -32,7 +32,7 @@
 
 - Keep saved collections intact when favorites change and ask before replacing one. Show the minimum pack size in Spanish, keep filters when switching languages, offer pack downloads on character pages and follow the visible order when tabbing through recent stickers. ([78ff603](https://github.com/santi020k/stickers/commit/78ff603b426588dabb76827321b5e49c017f4015))
 
-- Update the gallery to Lumen 7.1. Return to the top of long sticker lists and see when a preview link has been copied. ([b97c6a7](https://github.com/santi020k/stickers/commit/b97c6a74cd3e123118da224135bd1e5e30e0d28e))
+- Update the gallery to Lumen 7.2. Return to the top of long sticker lists and see when a preview link has been copied. ([b97c6a7](https://github.com/santi020k/stickers/commit/b97c6a74cd3e123118da224135bd1e5e30e0d28e))
 
 - Mark Modo Santi and Modo dev as retired while keeping all 42 stickers available for download. ([f41b395](https://github.com/santi020k/stickers/commit/f41b3953d206d228ef8bcb325e459226f9692a93))
 
