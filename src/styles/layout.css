@@ -59,9 +59,20 @@ img {
   max-width: 100%;
   height: auto;
 }
-[hidden],
-html:not(.ready) .interactive {
+[hidden] {
   display: none;
+}
+/* Reserve space for controls until scripts load to keep the grid in place. */
+html:not(.ready) .interactive {
+  visibility: hidden;
+}
+@media (scripting: none) {
+  html:not(.ready) .interactive {
+    display: none;
+  }
+  html:not(.ready) .wall {
+    margin-top: 24px;
+  }
 }
 :focus-visible {
   outline: 3px solid var(--ui-focus-ring);
@@ -308,9 +319,6 @@ footer .shell {
 footer a {
   font-weight: 700;
   color: hsl(var(--ink));
-}
-html:not(.ready) .wall {
-  margin-top: 24px;
 }
 .detail .back {
   display: inline-flex;
