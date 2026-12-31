@@ -1,6 +1,8 @@
 export const copy = {
   es: {
     characters: 'Personajes',
+    characterDescription: (name: string) =>
+      `Explorá los stickers de ${name} para WhatsApp. Probá sus reacciones en un chat y descargá tus favoritas o el pack completo.`,
     newItems: 'Lo último de Zero',
     recent: 'Recientes',
     daily: 'Sticker del día',
@@ -111,6 +113,8 @@ export const copy = {
   },
   en: {
     characters: 'Characters',
+    characterDescription: (name: string) =>
+      `Browse ${name} stickers for WhatsApp. Preview reactions in a chat and download your favorites or the entire pack.`,
     newItems: 'Latest from Zero',
     recent: 'Recent',
     daily: 'Sticker of the day',

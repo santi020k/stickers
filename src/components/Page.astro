@@ -38,8 +38,7 @@ const characterPacks = character
   : []
 const site = { siteName: 'Stickers by Santi020k', siteUrl: Astro.site ?? Astro.url.origin }
 const manifest = parseRouteManifest(rawManifest)
-// Both home pages share the original card. Each pack page has its own.
-const cardPath = name ? path(lang) : '/'
+const cardPath = path(lang)
 const card = getRouteManifestRoute(manifest, cardPath)
 const image = getRouteManifestImage(manifest, cardPath)
 if (!card?.alt || !image?.url) throw new Error(`Missing social image for ${cardPath}. Run pnpm run generate:og.`)
@@ -47,7 +46,7 @@ const description = pack ? `${pack[lang]} ${pack.stickers.length} stickers ${t.f
 const title = character ? `${character.name} · ${t.characters}` : name
 const page = {
   title: title ? `${title} · ${t.title}` : `${t.title} ${t.forWhatsApp}`,
-  description: character ? `${character.name} · ${t.characters} · ${t.description}` : description,
+  description: character ? t.characterDescription(character.name) : description,
   pathname: path(lang),
   locale: lang === 'es' ? 'es_CO' : 'en_US',
   alternateLocales: [lang === 'es' ? 'en_US' : 'es_CO'],

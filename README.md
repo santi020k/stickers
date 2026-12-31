@@ -193,6 +193,10 @@ by file and rule. It can reuse successful Tilde, Knip, Astro Doctor, Pawl and co
 checks in `.quality/cache/`. Run `pnpm run quality --no-cache` for a fresh result or
 `pnpm run verify` to run the suite serially without the native CLI.
 
+Every build runs `pnpm run inspect:metadata` after the SEO audit. It uses the same Santi OG inspector
+as the live deployment, reading the sitemap, HTML, images and icons from `dist/` without contacting
+production. Warnings and errors fail the PR build. Both checks inspect up to 10,000 pages.
+
 Each full run audits dependencies and checks the catalog and committed social cards
 before the build can regenerate files. Once the Node tests and Astro type checks pass,
 Quality runs `ci:check --site` through `verify --site` for a fresh build, metadata and
@@ -201,7 +205,8 @@ privacy checks, and Playwright on Chromium and mobile WebKit.
 - Run `pnpm run lint:sync` after changing [Pawl policy](pawl.config.mjs). Review both generated Biome files.
 - Run `pnpm run generate:og` after changing a pack's name, color, cover or archive, a font, or
   [the original share image](public/share.png). Santi OG draws a card for each pack page in both
-  languages, and the home pages share the original image. A name that does not fit in two lines
+  languages. The Spanish home page keeps the original artwork. The English home card shows Zero and the
+  catalog totals. A name that does not fit in two lines
   stops the command. Commit [the cards and their manifest](public/og/) with
   [the cache record](.og-cache.json), so a fresh checkout can verify them.
 - Run `pnpm run build` before standalone browser tests, Lighthouse or preview. The build
