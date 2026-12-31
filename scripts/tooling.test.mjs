@@ -178,3 +178,15 @@ test('only the verified artifact publish step receives and checks production cre
   assert.ok(quality.includes('revision_file: dist/release.json'))
   assert.match(quality, /revision_url: https:\/\/stickers\.santi020k\.com\/release\.json/u)
 })
+
+test('PR builds and production inspect the sitemap with the same OG version', async () => {
+  const { scripts, devDependencies } = JSON.parse(await readFile('package.json', 'utf8'))
+  const deployment = await readFile('.github/workflows/deploy-web.yml', 'utf8')
+  const inspection = deployment.split('\n  inspect:\n')[1]
+  assert.ok(scripts.postbuild.includes('pnpm run inspect:metadata'))
+  assert.equal(scripts['inspect:metadata'], 'node scripts/inspect-metadata.mjs')
+  assert.ok(inspection.includes(`og-version: ${devDependencies['@santi020k/og']}`))
+  assert.ok(inspection.includes('sitemap: true'))
+  assert.ok(inspection.includes('limit: 10000'))
+  assert.ok(inspection.includes('fail-on-warnings: true'))
+})

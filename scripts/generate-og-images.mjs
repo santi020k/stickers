@@ -76,7 +76,20 @@ const renderPack = createPresetRenderer({
 
 const share = 'public/share.png'
 
-// The home pages share one authored PNG. Its card passes the same bytes through, so regeneration never changes it.
+function englishHomeCard() {
+  const card = packCard(
+    packs.find(pack => pack.id === 'zero'),
+    'en'
+  )
+  card.output = 'og/en/home.jpg'
+  card.route.pathname = '/en/'
+  card.data.title = 'WhatsApp stickers'
+  card.data.summary = `${packs.length} packs · ${packs.reduce((sum, pack) => sum + pack.stickers.length, 0)} stickers`
+  card.route.alt = `${card.data.title} · ${card.data.summary}`
+  return card
+}
+
+// The Spanish home page keeps the authored PNG. Its card passes the same bytes through, so regeneration never changes it.
 async function renderShare({ width, height, format }) {
   const bytes = await readFile(new URL(share, root))
   const image = await sharp(bytes).metadata()
@@ -105,6 +118,7 @@ export default defineConfig({
       },
       sources: [share]
     },
+    englishHomeCard(),
     ...packs.flatMap(pack => ['es', 'en'].map(lang => packCard(pack, lang))),
     ...characters.flatMap(character => ['es', 'en'].map(lang => characterCard(character, lang)))
   ],

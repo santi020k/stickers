@@ -163,5 +163,7 @@ jobs:
         with:
           urls: https://stickers.santi020k.com/
           sitemap: true
+          limit: 10000
+          fail-on-warnings: true
           # The OG version that package.json pins.
           og-version: 2.0.1

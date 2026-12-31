@@ -23,8 +23,10 @@ const { lang, pack, sticker } = Astro.props
 const { id } = sticker
 const site = { siteName: 'Stickers by Santi020k', siteUrl: Astro.site ?? Astro.url.origin }
 const path = (locale: Locale) => `${home(locale)}s/${id}/`
+const title = `${sticker[lang]} · ${pack.name}`
+const brandedTitle = `${title} · ${copy[lang].title}`
 const page = {
-  title: `${sticker[lang]} · ${pack.name} · ${copy[lang].title}`,
+  title: brandedTitle.length <= 60 ? brandedTitle : title,
   description: `${sticker[lang]} · ${pack[lang]}`,
   pathname: path(lang),
   locale: lang === 'es' ? 'es_CO' : 'en_US',
@@ -34,7 +36,7 @@ const page = {
     { language: 'en', href: path('en') },
     { language: 'x-default', href: path('es') }
   ],
-  image: { alt: sticker[lang], url: `/social/${id}.jpg`, width: 1200, height: 630 }
+  image: { alt: sticker[lang], url: `${home(lang)}social/${id}.jpg`, width: 1200, height: 630 }
 }
 const schema = webPageSchema({
   type: 'WebPage',

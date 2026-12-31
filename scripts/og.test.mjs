@@ -21,10 +21,10 @@ test('the committed social cards are current without a previous build', () => {
   const tracked = spawnSync('git', ['ls-files', '--', '.og-cache.json', 'public/og', 'public/share.png'], {
     encoding: 'utf8'
   })
-  // The cache, the manifest, the home card and one card per pack or character and language.
+  // The cache, the manifest, both home cards and one card per pack or character and language.
   assert.equal(
     tracked.stdout.trim().split('\n').length,
-    3 + (packs.length + characters.length) * 2,
+    4 + (packs.length + characters.length) * 2,
     'Commit every generated card'
   )
 })
@@ -36,10 +36,13 @@ test('every pack has its own card in both languages and the home card keeps its 
   assert.deepEqual(await readFile(join(stagingDirectory, 'default/share.png')), await readFile('public/share.png'))
 
   const { routes } = JSON.parse(await readFile('public/og/manifest.json', 'utf8'))
-  const paths = ['es', 'en'].flatMap(lang => [
-    ...packs.map(pack => route(lang, pack)),
-    ...characters.map(character => characterPath(lang, character))
-  ])
+  const paths = [
+    home('en'),
+    ...['es', 'en'].flatMap(lang => [
+      ...packs.map(pack => route(lang, pack)),
+      ...characters.map(character => characterPath(lang, character))
+    ])
+  ]
   assert.deepEqual(Object.keys(routes).sort(), [home('es'), ...paths].sort())
   assert.match(routes['/'].images[0].url, /^\/share\.png\?v=[a-f0-9]{12}$/u)
   await Promise.all(

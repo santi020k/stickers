@@ -1,5 +1,11 @@
 # @santi020k/stickers
 
+## 0.2.1
+
+### Patch Changes
+
+- Give Spanish and English links distinct social previews and check the full sitemap for metadata warnings before deployment.
+
 ## 0.2.0
 
 ### Minor Changes

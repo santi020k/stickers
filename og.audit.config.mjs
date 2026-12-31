@@ -7,16 +7,15 @@ import { home, packs, route } from './src/lib/catalog.ts'
 import { characterPath, characters } from './src/lib/characters.ts'
 
 // Audit every card against the complete catalog, including pages omitted by a broken build.
-// Both home pages share the original card, and each pack page has its own.
 const routes = Object.fromEntries(
   ['es', 'en'].flatMap(lang => [
-    [home(lang), { ...manifest.routes['/'], pathname: home(lang) }],
+    [home(lang), manifest.routes[home(lang)]],
     ...packs.map(pack => [route(lang, pack), manifest.routes[route(lang, pack)]]),
     ...characters.map(person => [characterPath(lang, person), manifest.routes[characterPath(lang, person)]]),
     ...packs.flatMap(pack =>
       pack.stickers.map(sticker => {
         const pathname = `${home(lang)}s/${sticker.id}/`
-        const output = `social/${sticker.id}.jpg`
+        const output = `${home(lang).slice(1)}social/${sticker.id}.jpg`
         return [
           pathname,
           {
