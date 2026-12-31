@@ -25,8 +25,10 @@ overrides:
   fflate@0.7: ^0.7.5
   sharp: ^0.35.6
   # Use patched matchers for Astro Doctor and the build tools.
-  "glob@>=9.0.0 <14.0.2": ^14.0.6
-  "minimatch@>=7.0.0 <11.0.1": ^11.0.9
+  "glob@>=9.0.0 <15.0.14": ^15.0.14
+  "minimatch@>=7.0.0 <11.0.26": ^11.0.26
+  # Miniflare, through Wrangler, still requests the affected ws 8.23.1.
+  "miniflare>ws": 8.23.4
   # SVGO 4, through Astro, still requests css-what 7 and css-select 6 with its affected domutils 3.
   # css-select 7 keeps the three functions SVGO calls and accepts the patched domutils 4.
   "svgo>css-what": 8.1.0
