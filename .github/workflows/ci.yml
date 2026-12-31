@@ -1,4 +1,5 @@
 name: CI
+run-name: ${{ github.event_name == 'pull_request' && format('Check Stickers · PR {0} · base {1}', github.event.pull_request.number, github.event.pull_request.base.sha) || 'Check Stickers' }}
 
 on:
   pull_request:
@@ -18,34 +19,31 @@ concurrency:
   cancel-in-progress: ${{ github.event.action != 'edited' }}
 
 jobs:
-  web:
+  checks:
+    needs: plan
+    if: fromJSON(needs.plan.outputs.jobs).checks
     name: Repository verification
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      TURBO_CACHE: ${{ github.event_name == 'pull_request' && 'local:rw,remote:r' || 'local:rw,remote:rw' }}
+      TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
-        env:
-          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/ms-playwright
+        uses: santi020k/quality/actions/setup-pnpm@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
         with:
           cache-save: default-branch
           node-version-file: ".node-version"
-          playwright-browsers: chromium webkit
           quality-cache: "true"
           quality-cache-path: ${{ runner.temp }}/quality-cache
           quality-cache-key: stickers-ci
           quality-cache-save: default-branch
-
-      - name: Validate pull request title
-        if: github.event_name == 'pull_request'
-        env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
-        # `--message=` keeps a title that starts with "-" from being read as an option.
-        run: pnpm exec quality commit check --message="$PR_TITLE"
 
       - name: Install Tilde languages
         run: pnpm exec tilde install
@@ -59,31 +57,112 @@ jobs:
       - name: Check santi020k tool versions
         run: pnpm exec quality stack check
 
-      - name: Verify repository
-        uses: santi020k/quality@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
+      - name: Run mandatory graph checks
+        uses: santi020k/quality/actions/impact-jobs@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
         with:
-          version: v4.6.0
-          changed-only: "false"
-          report-level: warning
-          fail-level: warning
-          require-checks: "true"
-          prune-cache: "true"
+          command: run
+          nodes: ${{ toJSON(fromJSON(needs.plan.outputs.nodes).checks) }}
+      - name: Verify repository-wide inputs
+        run: |
+          pnpm run quality --exclude audit,unit,types,site,og-audit
+          pnpm exec quality cache prune
 
-  impact-plan:
+  verify:
+    needs: plan
+    if: fromJSON(needs.plan.outputs.jobs).verify
+    name: Unit and type checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TURBO_CACHE: ${{ github.event_name == 'pull_request' && 'local:rw,remote:r' || 'local:rw,remote:rw' }}
+      TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm workspace
+        uses: santi020k/quality/actions/setup-pnpm@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+        with:
+          cache-save: default-branch
+          node-version-file: ".node-version"
+      - name: Repository and catalog tests
+        if: fromJSON(needs.plan.outputs.steps).verify.unit
+        run: pnpm run quality --only unit
+      - name: Astro type checking
+        if: fromJSON(needs.plan.outputs.steps).verify.types
+        run: pnpm run quality --only types
+
+  web:
+    needs: plan
+    if: fromJSON(needs.plan.outputs.jobs).web
+    name: Browser (${{ matrix.project }})
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix).web }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm workspace
+        uses: santi020k/quality/actions/setup-pnpm@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/ms-playwright
+        with:
+          cache-save: default-branch
+          node-version-file: ".node-version"
+          playwright-browsers: ${{ matrix.browser }}
+      - name: Build and test the selected browser
+        uses: santi020k/quality/actions/impact-jobs@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+        env:
+          PLAYWRIGHT_PROJECT: ${{ matrix.project }}
+        with:
+          command: run
+          nodes: ${{ toJSON(fromJSON(needs.plan.outputs.nodes).web) }}
+
+  plan:
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      jobs: ${{ steps.impact.outputs.jobs }}
+      nodes: ${{ steps.impact.outputs.nodes }}
+      matrix: ${{ steps.select.outputs.matrix }}
+      steps: ${{ steps.select.outputs.steps }}
     name: Quality impact plan
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           persist-credentials: false
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
-      - name: Record shadow plan
+        uses: santi020k/quality/actions/setup-quality@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+      - name: Test CI and Lighthouse plans offline
+        run: node .github/check-incremental.mjs
+      - name: Validate pull request title
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        # `--message=` keeps a title that starts with "-" from being read as an option.
+        run: quality commit check --message="$PR_TITLE"
+
+      - name: Select checks and verify earlier results
+        id: select
+        uses: santi020k/quality/actions/incremental-ci@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+      - name: Record impact plan
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           EVENT_NAME: ${{ github.event_name }}
+          RUN_WEB: ${{ fromJSON(steps.select.outputs.jobs).web }}
           HEAD_REF: ${{ github.head_ref }}
         run: |
           set -euo pipefail
@@ -92,7 +171,20 @@ jobs:
           else
             quality impact plan --full --format json > "$RUNNER_TEMP/quality-impact-plan.json"
           fi
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+          # A retry or expired result can require browsers even on a docs-only PR.
+          # Never let the base diff suppress a requested lane or omit its build.
+          if [[ "$RUN_WEB" == true ]] && ! jq -e 'any(.selected[]; .id == "browser")' "$RUNNER_TEMP/quality-impact-plan.json" > /dev/null; then
+            quality impact plan --full --format json > "$RUNNER_TEMP/quality-impact-plan.json"
+          fi
+      - name: Select affected jobs
+        id: impact
+        uses: santi020k/quality/actions/impact-jobs@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+        with:
+          command: select
+          plan: ${{ runner.temp }}/quality-impact-plan.json
+          jobs: ${{ steps.select.outputs.jobs }}
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: quality-impact-${{ github.run_attempt }}
           path: ${{ runner.temp }}/quality-impact-plan.json
@@ -102,14 +194,11 @@ jobs:
   gate:
     name: Quality gate
     if: always()
-    needs: [web, impact-plan]
+    needs: [plan, checks, verify, web]
     runs-on: ubuntu-latest
     steps:
-      - name: Require validation and planning
-        env:
-          WEB: ${{ needs.web.result }}
-          IMPACT: ${{ needs.impact-plan.result }}
-        run: |
-          for result in "$WEB" "$IMPACT"; do
-            [[ "$result" == success ]] || exit 1
-          done
+      - name: Verify all required checks
+        uses: santi020k/quality/actions/incremental-ci@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+        with:
+          command: gate
+          needs: ${{ toJSON(needs) }}

@@ -1,0 +1,87 @@
+{
+  "zero": {
+    "date": "2026-12-27",
+    "added": 1,
+    "total": 13
+  },
+  "zero-extra": {
+    "date": "2026-12-27",
+    "added": 6,
+    "total": 6
+  },
+  "zero-memes": {
+    "date": "2026-12-27",
+    "added": 6,
+    "total": 6
+  },
+  "con-zero": {
+    "date": "2026-12-27",
+    "added": 6,
+    "total": 6
+  },
+  "zero-sin-contexto": {
+    "date": "2026-12-29",
+    "added": 15,
+    "total": 15
+  },
+  "la-quincena": {
+    "date": "2026-12-29",
+    "added": 15,
+    "total": 15
+  },
+  "modo-apps": {
+    "date": "2026-12-27",
+    "added": 1,
+    "total": 17
+  },
+  "modo-ci": {
+    "date": "2026-12-27",
+    "added": 1,
+    "total": 13
+  },
+  "la-manada": {
+    "date": "2026-12-27",
+    "added": 1,
+    "total": 13
+  },
+  "noah": {
+    "date": "2026-12-27",
+    "added": 1,
+    "total": 13
+  },
+  "modo-aleja": {
+    "date": "2026-12-27",
+    "added": 20,
+    "total": 28
+  },
+  "con-aleja": {
+    "date": "2026-12-27",
+    "added": 19,
+    "total": 26
+  },
+  "modo-papa": {
+    "date": "2026-12-27",
+    "added": 18,
+    "total": 26
+  },
+  "santi-al-dia": {
+    "date": "2026-12-27",
+    "added": 15,
+    "total": 15
+  },
+  "el-duo": {
+    "date": "2026-12-27",
+    "added": 1,
+    "total": 9
+  },
+  "el-consejo": {
+    "date": "2026-12-27",
+    "added": 1,
+    "total": 29
+  },
+  "memes-del-parche": {
+    "date": "2026-12-27",
+    "added": 1,
+    "total": 9
+  }
+}

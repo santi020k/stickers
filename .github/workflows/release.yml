@@ -21,13 +21,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           persist-credentials: false
 
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
+        uses: santi020k/quality/actions/setup-quality@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+
+      - name: Check version files
+        run: quality release sync --check
 
       - name: Show what merging releases
         run: quality release status --since "origin/$GITHUB_BASE_REF" --format markdown >> "$GITHUB_STEP_SUMMARY"
@@ -41,7 +45,8 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           # The token stays out of .git/config, so installing and building the project cannot
@@ -49,7 +54,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
+        uses: santi020k/quality/actions/setup-pnpm@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
         with:
           cache-save: default-branch
           node-version-file: .node-version
@@ -58,7 +63,7 @@ jobs:
         run: pnpm exec tilde install
 
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
+        uses: santi020k/quality/actions/setup-quality@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
 
       - name: Maintain the release pull request
         env:

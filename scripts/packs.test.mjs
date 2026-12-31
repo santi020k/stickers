@@ -35,12 +35,16 @@ test('Sticker Maker links point to distinct public pages for known packs or add-
   assert.equal(pages.size, Object.keys(stickerMaker).length)
 })
 
-test('El Culto contains 44 individually addressable stickers across three packs', () => {
+test('El Culto contains 47 individually addressable stickers across three packs', () => {
   const collection = packs.filter(pack => pack.project === 'El Culto')
   assert.deepEqual(
     collection.map(pack => pack.stickers.length),
-    [8, 28, 8]
+    [9, 29, 9]
   )
+  const additions = collection.flatMap(pack => (pack.extra ? [pack.stickers.length - pack.extra.start] : []))
+  assert.deepEqual(additions, [9])
+  assert.equal(packs.length, 19)
+  assert.equal(packs.flatMap(pack => pack.stickers).length, 301)
   const ids = packs.flatMap(pack => pack.stickers.map(sticker => sticker.id))
   assert.equal(ids.length, new Set(ids).size)
 })
@@ -50,16 +54,22 @@ test('Santi020k packs have distinct tray icons and the expected sticker counts',
   assert.deepEqual(
     personal.map(pack => [pack.id, pack.stickers.length]),
     [
-      ['zero', 12],
-      ['modo-apps', 16],
-      ['modo-ci', 12],
-      ['la-manada', 12],
-      ['noah', 12],
-      ['modo-aleja', 8],
-      ['con-aleja', 8],
-      ['modo-papa', 8],
-      ['modo-santi', 8],
-      ['modo-dev', 8]
+      ['zero', 13],
+      ['zero-extra', 6],
+      ['zero-memes', 6],
+      ['con-zero', 6],
+      ['zero-sin-contexto', 15],
+      ['la-quincena', 15],
+      ['modo-apps', 17],
+      ['modo-ci', 13],
+      ['la-manada', 13],
+      ['noah', 13],
+      ['modo-aleja', 28],
+      ['con-aleja', 26],
+      ['modo-papa', 26],
+      ['santi-al-dia', 15],
+      ['modo-santi', 21],
+      ['modo-dev', 21]
     ]
   )
   const icons = await Promise.all(
@@ -69,6 +79,95 @@ test('Santi020k packs have distinct tray icons and the expected sticker counts',
     })
   )
   assert.equal(new Set(icons.map(icon => createHash('sha256').update(icon).digest('hex'))).size, personal.length)
+})
+
+test('new Zero reactions have distinct captions across the catalog', () => {
+  const additions = packs.filter(pack =>
+    ['zero-extra', 'zero-memes', 'con-zero', 'zero-sin-contexto', 'la-quincena'].includes(pack.id)
+  )
+  const existing = packs.filter(pack => !additions.includes(pack))
+  for (const lang of ['es', 'en']) {
+    const caption = sticker =>
+      sticker[lang]
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[^a-z0-9]/gu, '')
+    const seen = new Set(existing.flatMap(pack => pack.stickers.map(caption)))
+    for (const sticker of additions.flatMap(pack => pack.stickers)) {
+      assert.ok(!seen.has(caption(sticker)), sticker.id)
+      seen.add(caption(sticker))
+    }
+  }
+})
+
+test('Zero sin contexto and La quincena keep their archive order', () => {
+  const order = id => packs.find(pack => pack.id === id)?.stickers.map(sticker => sticker.id)
+  assert.deepEqual(
+    order('zero-sin-contexto'),
+    [
+      'caja',
+      'cuchillo',
+      'derretido',
+      'espia',
+      'rendido',
+      'corazon',
+      'incendio',
+      'globo',
+      'palomitas',
+      'aplauso',
+      'lagrimas',
+      'escondido',
+      'lupa',
+      'bandera',
+      'cohete'
+    ].map(id => `zero-${id}`)
+  )
+  assert.deepEqual(
+    order('la-quincena'),
+    [
+      'pagaron',
+      'vacio',
+      'nequi',
+      'casa',
+      'deuda',
+      'caro',
+      'merezco',
+      'compras',
+      'invitas',
+      'ahorro',
+      'facturas',
+      'descuento',
+      'transferencia',
+      'prestamo',
+      'pago'
+    ].map(id => `quincena-${id}`)
+  )
+})
+
+test('the six Zero packs stay together at the front of the catalog', () => {
+  assert.deepEqual(
+    packs.slice(0, 6).map(pack => pack.id),
+    ['zero', 'zero-extra', 'zero-memes', 'con-zero', 'zero-sin-contexto', 'la-quincena']
+  )
+})
+
+test('only the two mustache packs are retired from future updates', () => {
+  assert.deepEqual(
+    packs.filter(pack => pack.deprecated).map(pack => pack.id),
+    ['modo-santi', 'modo-dev']
+  )
+})
+
+test('retired reactions keep their direct downloads outside the active catalog', async () => {
+  const ids = new Set(packs.flatMap(pack => pack.stickers.map(sticker => sticker.id)))
+  const removed = ['mi-turno', 'modo-zombi', 'mis-amores', 'aleja-te-adoro', 'te-lo-dije', 'sin-peleas', 'todo-tuyo']
+  await Promise.all(
+    removed.map(async id => {
+      assert.ok(!ids.has(id), id)
+      const image = await sharp(`public/stickers/${id}.webp`).metadata()
+      assert.deepEqual([image.width, image.height, image.format], [512, 512, 'webp'], id)
+    })
+  )
 })
 
 for (const pack of packs) {

@@ -19,7 +19,7 @@ export function gallery(pack?: Pack) {
   if (pack) return pack.stickers
   // Lead with a mix of characters and reactions, keeping the download order intact.
   const featured = [
-    'quiubo',
+    'santi-que-mas-pues',
     'aleja-holaaa',
     'lumen-ya-se',
     'noah-buen-dia',
@@ -29,13 +29,13 @@ export function gallery(pack?: Pack) {
     'zero-te-escucho',
     'manada-llegamos',
     'tengo-otra-idea',
-    'a-produccion',
+    'santi-dale',
     'roadscore-vamonos',
     'pawl-eso-ya-estaba',
     'yo-viendo-el-chisme',
     'aleja-aja',
     'kloeh-porfa',
-    'te-lo-dije',
+    'aleja-obvio-reina',
     'postlens-borra-esa',
     'noah-para-vos',
     'dormir',

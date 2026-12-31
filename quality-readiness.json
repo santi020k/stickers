@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "workflow": { "name": "CI", "path": ".github/workflows/ci.yml", "event": "pull_request" },
+  "max_evidence_age_hours": 4,
+  "jobs": [
+    { "name": "Quality impact plan", "hosted_only": true },
+    { "name": "Quality gate", "needs": ["Quality impact plan"], "rerun": ["pnpm", "run", "quality", "--no-cache"] }
+  ],
+  "tools": [
+    { "name": "node", "version": "22.24.0", "compare": "exact" },
+    { "name": "pnpm", "version": "12.31.0", "compare": "exact" },
+    { "name": "quality", "version": "5.1.0", "compare": "exact" }
+  ]
+}

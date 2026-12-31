@@ -4,6 +4,8 @@ import ButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
 import Dialog from '@santi020k/lumen-astro/components/Dialog'
 import DialogClose from '@santi020k/lumen-astro/components/DialogClose'
 import Icon from '@santi020k/lumen-astro/components/Icon'
+import Input from '@santi020k/lumen-astro/components/Input'
+import Label from '@santi020k/lumen-astro/components/Label'
 import type { Locale } from '../lib/catalog'
 import { copy } from '../lib/copy'
 
@@ -12,14 +14,52 @@ interface Props {
 }
 const { lang } = Astro.props
 const t = copy[lang]
+const tools = {
+  es: {
+    message: 'Tu mensaje',
+    placeholder: 'Escribí lo que te dijeron…',
+    restore: 'Restaurar la pregunta',
+    copyImage: 'Copiar imagen',
+    copiedImage: '¡Imagen copiada!',
+    copyFailed: 'No se pudo copiar la imagen. Probá con la descarga.',
+    share: 'Compartir sticker',
+    shared: '¡Sticker compartido!',
+    failed: 'No se pudo compartir. Probá con la descarga.',
+    related: 'Reacciones parecidas'
+  },
+  en: {
+    message: 'Your message',
+    placeholder: 'Type what they said…',
+    restore: 'Restore the question',
+    copyImage: 'Copy image',
+    copiedImage: 'Image copied!',
+    copyFailed: 'Couldn’t copy the image. Try downloading it instead.',
+    share: 'Share sticker',
+    shared: 'Sticker shared!',
+    failed: "Couldn't share it. Download it and try again.",
+    related: 'Similar reactions'
+  }
+}[lang]
 ---
 
 <Dialog id="preview" aria-labelledby="caption" closedby="any">
   <div class="modal-bar">
     <span id="position"></span>
+    <Button
+      id="copy"
+      variant="ghost"
+      size="icon"
+      title={t.copyLink}
+      aria-label={t.copyLink}
+      data-copied={t.copied}
+    >
+      <Icon living="copy" />
+    </Button>
+    <Button id="share-link" size="icon" variant="ghost" aria-label={t.shareLink} title={t.shareLink} hidden>
+      <Icon name="link" />
+    </Button>
     <Button id="night" size="icon" variant="ghost" aria-label={t.dark} aria-pressed="false">
-      <Icon name="moon" />
-      <Icon name="sun" />
+      <Icon living={['moon', 'sun']} />
     </Button>
     <form method="dialog">
       <DialogClose type="submit" variant="ghost" size="icon" aria-label={t.close}>
@@ -42,10 +82,25 @@ const t = copy[lang]
       4:20 <Icon name="check-check" />
     </span>
   </div>
+  <div class="prompt-editor">
+    <Label for="message">{tools.message}</Label>
+    <div class="prompt-field">
+      <Input
+        id="message"
+        placeholder={tools.placeholder}
+        autocomplete="off"
+        enterkeyhint="done"
+        maxlength="120"
+      />
+      <Button id="restore" variant="ghost" size="icon" title={tools.restore} aria-label={tools.restore} hidden>
+        <Icon name="rotate-ccw" />
+      </Button>
+    </div>
+  </div>
   <div class="caption-line">
     <div>
       <a id="source" href={lang === 'en' ? '/en/' : '/'}>{t.allPacks}</a>
-      <h2 aria-live="polite" id="caption">
+      <h2 aria-live="polite" id="caption" tabindex="-1">
         {t.preview}
       </h2>
     </div>
@@ -59,15 +114,42 @@ const t = copy[lang]
       {t.save}
     </ButtonLink>
     <Button
-      id="copy"
+      id="copy-image"
+      variant="outline"
+      data-copied={tools.copiedImage}
+      data-failed={tools.copyFailed}
+      hidden
+    >
+      <Icon name="copy" />
+      {tools.copyImage}
+    </Button>
+    <Button
+      id="share"
       variant="outline"
       size="icon"
-      title={t.copyLink}
-      aria-label={t.copyLink}
-      data-copied={t.copied}
+      title={tools.share}
+      aria-label={tools.share}
+      data-shared={tools.shared}
+      data-failed={tools.failed}
+      hidden
     >
-      <Icon name="link" />
+      <Icon name="share-2" />
     </Button>
   </div>
+  <Button id="add-to-chat" variant="ghost">
+    <Icon name="message-circle" />
+    {lang === 'es' ? 'Agregar al chat' : 'Add to chat'}
+  </Button>
   <output id="feedback"></output>
+  <section id="related" class="related" aria-labelledby="related-title" hidden>
+    <h3 id="related-title">{tools.related}</h3>
+    <ul id="related-list" class="related-list"></ul>
+    <template id="related-item">
+      <li>
+        <Button variant="ghost" class="related-item">
+          <img alt="" width="64" height="64" decoding="async" />
+        </Button>
+      </li>
+    </template>
+  </section>
 </Dialog>

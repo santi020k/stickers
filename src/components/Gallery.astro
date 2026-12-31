@@ -1,26 +1,40 @@
 ---
 import Button from '@santi020k/lumen-astro/components/Button'
+import Collapsible from '@santi020k/lumen-astro/components/Collapsible'
 import Icon from '@santi020k/lumen-astro/components/Icon'
 import Image from '@santi020k/lumen-astro/components/Image'
 import Input from '@santi020k/lumen-astro/components/Input'
 import { gallery, imageUrl, type Locale, type Pack, packs, route, thumbnails } from '../lib/catalog'
+import { appearsIn, type Character, castOf, characterPath, characters } from '../lib/characters'
 import { copy } from '../lib/copy'
+import { groupTopics, pickFilter, picks } from '../lib/groups'
+import { packUpdate } from '../lib/updates'
+import Collections from './Collections.astro'
+import Conversation from './Conversation.astro'
+import Offline from './Offline.astro'
 
 interface Props {
   lang: Locale
+  character?: Character | undefined
   pack?: Pack | undefined
 }
-const { lang, pack } = Astro.props
+const { lang, pack, character } = Astro.props
 const t = copy[lang]
+const updates = (pack ? [pack] : packs).map(packUpdate)
+const latest = updates.map(update => update?.date ?? '').sort().at(-1)
+const additions = new Set(updates.flatMap(update => update?.date === latest ? update?.stickers ?? [] : []))
 const sharedTopics: readonly string[] = pack?.topics ?? []
 const items = gallery(pack).map(item => {
   const parent = packs.find(set => set.stickers.includes(item))
   if (!parent) throw new Error(`Missing pack for ${item.id}`)
   const mood = ['no', 'yes', 'social'].includes(item.mood) ? 'reactions' : item.mood
-  return { item, parent, topics: [mood, ...parent.topics] }
-})
+  const topics = [mood, ...parent.topics, ...groupTopics(parent, item.id)]
+  if (additions.has(item)) topics.push('added')
+  if (['zero-sin-contexto', 'la-quincena'].includes(parent.id)) topics.push('new')
+  return { item, parent, topics }
+}).filter(({ item, parent }) => !character || appearsIn(character, parent.id, item.id))
+const addedCount = items.filter(({ item }) => additions.has(item)).length
 const filters = [
-  { id: 'all', icon: 'layout-grid' },
   { id: 'reactions', icon: 'face-slightly-smiling' },
   { id: 'pets', icon: 'paw-print' },
   { id: 'dev', icon: 'code-xml' },
@@ -29,6 +43,10 @@ const filters = [
   { id: 'celebrate', icon: 'party-popper' },
   { id: 'council', icon: 'gavel' }
 ] as const
+// Curated reactions appear wherever at least three of them are on the page.
+const reactionPicks = picks
+  .map(pick => ({ pick, count: items.filter(({ topics }) => topics.includes(pickFilter(pick))).length }))
+  .filter(({ count }) => count >= 3)
 ---
 
 <section id="gallery" class="gallery" aria-labelledby="gallery-title" tabindex="-1">
@@ -38,9 +56,9 @@ const filters = [
         <Icon name="arrow-left" />
       </a>
       <span id="gallery-label" data-favorites={t.favorites}>
-        {pack ? 'Stickers' : t.all}
+        {pack || character ? 'Stickers' : t.all}
       </span>
-      <span class="count" aria-live="polite" aria-atomic="true">
+      <span class="count">
         {items.length}
       </span>
     </h2>
@@ -60,32 +78,117 @@ const filters = [
       </Button>
     </div>
   </div>
-  <fieldset class="filters interactive" aria-label={t.filter}>
-    {filters.map(
-      ({ id, icon }, index) =>
-        (id === 'all' || (!sharedTopics.includes(id) && items.some(s => s.topics.includes(id)))) && (
-          <Button
-            class="filter"
-            data-filter={id}
-            aria-pressed={index === 0 ? 'true' : 'false'}
-            variant="ghost"
-          >
-            <Icon name={icon} />
-            {t.moods[index]}
+  <output
+    id="search-status"
+    class="visually-hidden"
+    aria-live="polite"
+    data-one={t.resultOne}
+    data-many={t.resultMany}
+    data-empty={t.empty}
+  ></output>
+  <!-- The curated reactions come first; the other topics wait under “More filters”. A collection and one topic combine. -->
+  <fieldset class="filters picks interactive" aria-label={t.filter}>
+    <Button class="filter" liquid data-filter="all" aria-pressed="true" variant="ghost">
+      <Icon name="layout-grid" />
+      {t.moods[0]}
+    </Button>
+    {reactionPicks.map(({ pick, count }) => (
+      <Button
+        class="filter pick"
+        liquid
+        data-filter={pickFilter(pick)}
+        data-label={pick[lang]}
+        aria-pressed="false"
+        aria-label={`${pick[lang]} (${count})`}
+        variant="ghost"
+      >
+        <span aria-hidden="true">{pick.emoji}</span>
+        {pick[lang]}
+      </Button>
+    ))}
+  </fieldset>
+  <Collapsible class="more-filters interactive" icon="chevron" open={reactionPicks.length === 0 || undefined}>
+    <summary>{t.moreFilters}</summary>
+    <fieldset class="filters" aria-label={t.moreFilters}>
+      {addedCount > 0 && addedCount < items.length && (
+        <Button class="filter" liquid data-filter="added" data-label={t.added} aria-pressed="false" variant="ghost">
+          <Icon name="sparkles" />
+          <span>{t.added} (<span id="added-count">{addedCount}</span>)</span>
+        </Button>
+      )}
+      {filters.map(
+        ({ id, icon }, index) =>
+          (!sharedTopics.includes(id) && items.some(s => s.topics.includes(id))) && (
+            <Button
+              class="filter"
+              liquid
+              data-filter={id}
+              data-label={t.moods[index + 1]}
+              aria-pressed="false"
+              variant="ghost"
+            >
+              <Icon name={icon} />
+              {t.moods[index + 1]}
+            </Button>
+          )
+      )}
+    </fieldset>
+    <fieldset class="emoji-shortcuts interactive" aria-label={t.emojiShortcuts}>
+      {t.emoji.map(([symbol = '', name = '']) => {
+        const label = t.emojiSearch.replace('{name}', name)
+        return (
+          <Button variant="ghost" size="icon" class="emoji" data-emoji={symbol} aria-pressed="false" aria-label={label} title={label}>
+            <span aria-hidden="true">{symbol}</span>
           </Button>
         )
-    )}
+      })}
+    </fieldset>
+  </Collapsible>
+  <fieldset class="active-filters interactive" aria-label={t.activeFilters} hidden>
+    {(['group', 'topic'] as const).map(kind => (
+      <Button class="filter active-filter" liquid variant="ghost" data-remove={kind} data-template={t.removeFilter} hidden>
+        <span class="active-filter-name"></span>
+        <Icon name="x" />
+      </Button>
+    ))}
   </fieldset>
+  <div class="discover">
+    {!pack && <details>
+      <summary>{t.characters}</summary>
+      <nav aria-label={t.characters}>
+        {characters.map(person => <a href={characterPath(lang, person)} aria-current={character === person ? 'page' : undefined}>{person.name}</a>)}
+      </nav>
+    </details>}
+    {!pack && !character && <>
+      <Button variant="ghost" class="interactive" data-filter="new" data-label={t.newItems} aria-pressed="false">{t.newItems}</Button>
+      <Button variant="ghost" class="interactive" data-filter="recent" data-label={t.recent} aria-pressed="false">{t.recent}</Button>
+      <Button variant="ghost" class="interactive" id="clear-recent" data-cleared={t.recentCleared} hidden>{t.clearRecent}</Button>
+      <Button variant="ghost" class="interactive" id="daily">{t.daily}</Button>
+    </>}
+    <Button variant="ghost" class="interactive" id="random">{t.random}</Button>
+    <Button id="chat-open" variant="ghost" class="interactive" aria-haspopup="dialog">
+      <Icon name="message-circle" />
+      {lang === 'es' ? 'Armar conversación' : 'Build a chat'}
+    </Button>
+  </div>
+  <Conversation lang={lang} />
+  {!pack && !character && <div hidden id="personal"><Offline lang={lang} /><Collections lang={lang} /></div>}
   <div class="wall">
     {items.map(({ item, parent, topics }, index) => (
       <article
         class="tile"
         data-id={item.id}
+        data-retired={parent.deprecated ? "true" : undefined}
+        data-conversation={[item.prompt.es, item.prompt.en].join(" ")}
         data-topics={topics.join(' ')}
         data-pack={parent.name}
-        data-text={[item.es, item.en, parent.name, parent.project, item.keywords].join(' ')}
+        data-project={parent.project}
         data-prompt={item.prompt[lang]}
         data-caption={item[lang]}
+        data-alt={item[lang === 'es' ? 'en' : 'es']}
+        data-mood={item.mood}
+        data-keywords={item.keywords}
+        data-cast={castOf(parent.id, item.id).join(' ')}
         data-page={route(lang, parent)}
       >
         <a
@@ -120,7 +223,7 @@ const filters = [
   <div id="empty" hidden>
     <Icon name="search-x" size="xl" />
     <h3>{t.empty}</h3>
-    <p>{t.tryAgain}</p>
+    <p id="empty-tip" data-recent={t.noRecent}>{t.tryAgain}</p>
     <Button id="reset" variant="outline">
       {t.reset}
     </Button>

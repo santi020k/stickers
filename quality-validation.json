@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "global_inputs": [
+    "quality-validation.json",
+    "package.json",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    ".node-version",
+    ".quality-version"
+  ],
+  "nodes": {
+    "planner": { "inputs": [".github/", "quality-impact.json"], "command": "pnpm", "args": ["run", "test:planner"] },
+    "contracts": {
+      "inputs": ["scripts/", "src/", "public/", ".github/", "quality.yml"],
+      "command": "pnpm",
+      "args": ["run", "test:ci"]
+    }
+  }
+}

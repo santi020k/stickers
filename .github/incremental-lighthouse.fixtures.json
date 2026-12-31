@@ -1,0 +1,80 @@
+{
+  "scenarios": [
+    {
+      "name": "Failed measurements retry after a test edit",
+      "changed": ["tests/example.ts"],
+      "failed": ["measure"],
+      "run": ["measure"]
+    },
+    { "name": "README edit reuses measurements", "changed": ["README.md"], "run": [] },
+    {
+      "name": "guide and gallery capture reuse measurements",
+      "changed": ["docs/guide.md", "docs/gallery.webp"],
+      "run": []
+    },
+    { "name": "change file reuses measurements", "changed": [".changeset/next.md"], "run": [] },
+    { "name": "unit test change reuses measurements", "changed": ["scripts/packs.test.mjs"], "run": [] },
+    {
+      "name": "browser test change reuses measurements",
+      "changed": ["tests/example.ts", "playwright.config.ts"],
+      "run": []
+    },
+    {
+      "name": "verification scripts reuse measurements",
+      "changed": ["scripts/verify.sh", "scripts/prepush.sh"],
+      "run": []
+    },
+    {
+      "name": "failed measurement retries after a README edit",
+      "changed": ["README.md"],
+      "failed": ["measure"],
+      "run": ["measure"]
+    },
+    { "name": "catalog change runs measurements", "changed": ["src/data/packs.json"], "run": ["measure"] },
+    { "name": "social image change runs measurements", "changed": ["public/share.png"], "run": ["measure"] },
+    {
+      "name": "OG generator change runs measurements",
+      "changed": ["scripts/generate-og-images.mjs"],
+      "run": ["measure"]
+    },
+    { "name": "budget change runs measurements", "changed": ["scripts/lighthouse-budgets.ts"], "run": ["measure"] },
+    { "name": "Astro config change runs measurements", "changed": ["astro.config.ts"], "run": ["measure"] },
+    { "name": "lockfile change runs measurements", "changed": ["pnpm-lock.yaml"], "run": ["measure"] },
+    { "name": "Node version change runs measurements", "changed": [".node-version"], "run": ["measure"] },
+    { "name": "Quality version change runs measurements", "changed": [".quality-version"], "run": ["measure"] },
+    {
+      "name": "planner config change runs measurements",
+      "changed": [".github/incremental-lighthouse.json"],
+      "run": ["measure"]
+    },
+    {
+      "name": "workflow change runs measurements",
+      "changed": [".github/workflows/lighthouse.yml"],
+      "run": ["measure"]
+    },
+    { "name": "unknown path runs measurements", "changed": ["unknown.config"], "run": ["measure"] },
+    {
+      "name": "rename out of source runs measurements",
+      "changed": ["README.md", "src/data/file.ts"],
+      "run": ["measure"]
+    },
+    {
+      "name": "test edit on a run just inside the age limit reuses measurements",
+      "changed": ["tests/example.ts"],
+      "ageHours": 3,
+      "run": []
+    },
+    {
+      "name": "test edit on a run at the age limit runs measurements",
+      "changed": ["tests/example.ts"],
+      "ageHours": 4,
+      "run": ["measure"]
+    },
+    {
+      "name": "test edit on the oldest allowed run runs measurements",
+      "changed": ["tests/example.ts"],
+      "ageHours": 336,
+      "run": ["measure"]
+    }
+  ]
+}

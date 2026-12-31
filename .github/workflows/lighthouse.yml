@@ -1,4 +1,5 @@
 name: Lighthouse
+run-name: ${{ github.event_name == 'pull_request' && format('Measure website performance · PR {0} · base {1}', github.event.pull_request.number, github.event.pull_request.base.sha) || 'Measure website performance' }}
 
 on:
   workflow_dispatch:
@@ -8,6 +9,11 @@ on:
       - "public/**"
       - "scripts/**"
       - ".github/workflows/lighthouse.yml"
+      - ".github/incremental-lighthouse.json"
+      - ".quality-version"
+      - ".og-cache.json"
+      - "og.audit.config.mjs"
+      - "tsconfig.json"
       - ".node-version"
       - "astro.config.ts"
       - "package.json"
@@ -20,14 +26,46 @@ permissions:
   contents: read
 
 jobs:
-  lighthouse:
+  plan:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      jobs: ${{ steps.select.outputs.jobs }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Select checks and verify earlier results
+        id: select
+        uses: santi020k/quality/actions/incremental-ci@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+        with:
+          config: .github/incremental-lighthouse.json
+
+      # The build normally scans all tracked files, including test and documentation changes.
+      - name: Set up the pnpm workspace
+        uses: santi020k/quality/actions/setup-pnpm@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+        if: fromJSON(steps.select.outputs.jobs).measure == false
+        with:
+          cache-save: default-branch
+          node-version-file: ".node-version"
+      - if: fromJSON(steps.select.outputs.jobs).measure == false
+        run: pnpm run check:privacy --source-only
+
+  measure:
+    needs: plan
+    if: fromJSON(needs.plan.outputs.jobs).measure
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: santi020k/quality/actions/setup-pnpm@be1ea8337496156d502aa213df69ec4a28a06f2a # v4.6.0
+      - name: Set up the pnpm workspace
+        uses: santi020k/quality/actions/setup-pnpm@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
         with:
           cache-save: default-branch
           node-version-file: ".node-version"
@@ -41,3 +79,14 @@ jobs:
           path: .lighthouseci/
           include-hidden-files: true
           retention-days: 7
+
+  lighthouse:
+    if: always()
+    needs: [plan, measure]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify all required checks
+        uses: santi020k/quality/actions/incremental-ci@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+        with:
+          command: gate
+          needs: ${{ toJSON(needs) }}

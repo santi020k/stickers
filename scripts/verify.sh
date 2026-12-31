@@ -14,13 +14,20 @@ case "${1:-}" in
     pnpm run lint
     pnpm run check
     ;;
-  --site) ;;
-  *) echo "Usage: pnpm run verify [--site]" >&2; exit 2 ;;
+  --site | --browser) ;;
+  *) echo "Usage: pnpm run verify [--site|--browser]" >&2; exit 2 ;;
 esac
 
-pnpm run build
+# The impact graph builds on this runner before invoking the browser node.
+if [[ "${1:-}" != --browser ]]; then
+  pnpm run build
+fi
 pnpm run check:og
 # Playwright sets FORCE_COLOR for the server and workers. Passing both flags
 # makes Node warn before each process starts.
 unset NO_COLOR
-pnpm run test:e2e
+if [[ "${1:-}" == --browser && -n "${PLAYWRIGHT_PROJECT:-}" ]]; then
+  pnpm run test:e2e --project="$PLAYWRIGHT_PROJECT"
+else
+  pnpm run test:e2e
+fi

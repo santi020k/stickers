@@ -1,0 +1,13 @@
+---
+import { Page } from '@/components/layout'
+import { type Character, characters } from '@/lib/characters'
+
+export function getStaticPaths() {
+  return characters.map(character => ({ params: { character: character.id }, props: { character } }))
+}
+interface Props {
+  character: Character
+}
+---
+
+<Page lang="en" character={Astro.props.character} />

@@ -20,10 +20,16 @@ dialog.ui-dialog::backdrop {
   margin: 0;
 }
 #install form {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
+  border-radius: 50%;
   float: right;
 }
 #guide h2 {
   padding-top: 6px;
+  margin-bottom: 12px;
   font-size: 1.9rem;
   max-width: 90%;
 }
@@ -48,9 +54,48 @@ dialog.ui-dialog::backdrop {
   margin: 10px 0;
 }
 .stores a {
+  text-wrap: pretty;
   text-decoration: underline;
   text-underline-offset: 3px;
   font-weight: 700;
+}
+#guide .method {
+  margin-top: 22px;
+}
+#guide .method > a {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  margin-top: 8px;
+  text-decoration: underline;
+}
+.troubleshooting {
+  margin-bottom: 18px;
+}
+.troubleshooting summary {
+  font-weight: 700;
+}
+.troubleshooting p {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+}
+.trust {
+  flex: 1;
+}
+.trust summary {
+  font-weight: 700;
+  color: hsl(var(--ink));
+}
+.trust ul {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 0;
+  padding-left: 20px;
+  max-width: 62ch;
+  line-height: 1.5;
+}
+footer .shell:has(.trust) {
+  padding-top: 0;
 }
 .tip {
   padding: 14px 16px;
@@ -75,13 +120,10 @@ dialog.ui-dialog::backdrop {
   gap: 6px;
 }
 .modal-bar .ui-icon,
-.actions :where(#copy) .ui-icon,
+.actions :where(#copy-image, #share) .ui-icon,
+.prompt-field .ui-icon,
 .chat .ui-icon {
   --ui-icon-size: 20px;
-}
-:where(#night[aria-pressed="false"]) .ui-icon:last-child,
-:where(#night[aria-pressed="true"]) .ui-icon:first-child {
-  display: none;
 }
 .chat {
   background-color: #f1ece2;
@@ -89,6 +131,8 @@ dialog.ui-dialog::backdrop {
   background-size: 14px 14px;
   border-radius: 18px;
   padding: 18px 12px 14px;
+  /* Horizontal swipes change the sticker; vertical ones still scroll the dialog. */
+  touch-action: pan-y;
 }
 .chat.dark {
   background-color: #172724;
@@ -104,6 +148,7 @@ dialog.ui-dialog::backdrop {
   margin-left: 6px;
   font-weight: 520;
   font-size: 0.95rem;
+  overflow-wrap: anywhere;
 }
 .dark #question {
   background: #324942;
@@ -144,6 +189,35 @@ dialog.ui-dialog::backdrop {
   --ui-icon-size: 14px;
   color: #78e3ff;
 }
+.prompt-editor {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+}
+.prompt-editor .ui-label {
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: hsl(var(--ink-muted));
+}
+.prompt-field {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+#message {
+  flex: 1;
+  min-width: 0;
+}
+#restore {
+  flex-shrink: 0;
+}
+:is(#restore, #share)[hidden] {
+  display: none;
+}
+#share[aria-disabled="true"] {
+  cursor: progress;
+  opacity: 0.6;
+}
 .caption-line {
   margin: 18px 0;
   gap: 10px;
@@ -173,7 +247,7 @@ dialog.ui-dialog::backdrop {
 #save {
   flex: 1;
 }
-#copy {
+#share {
   width: 48px;
   height: 48px;
   border: var(--border);
@@ -185,4 +259,63 @@ dialog.ui-dialog::backdrop {
   text-align: center;
   font-size: 0.92rem;
   overflow-wrap: anywhere;
+}
+#caption:focus {
+  outline: none;
+}
+#caption:focus-visible {
+  outline: 3px solid var(--ui-focus-ring);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.related {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: var(--border);
+}
+.related[hidden] {
+  display: none;
+}
+#related-title {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: hsl(var(--ink-muted));
+}
+.related-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.related-item.ui-button {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 6px;
+  border-radius: 14px;
+  background: hsl(var(--surface));
+  border: var(--border);
+}
+#related .related-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #related .related-item img {
+    transition: transform 0.15s ease;
+  }
+  #related .related-item:hover img {
+    transform: scale(1.06);
+  }
+}
+#add-to-chat {
+  width: 100%;
+  margin-top: 6px;
+}
+#add-to-chat[hidden] {
+  display: none;
 }

@@ -157,6 +157,25 @@
     transform: translateY(-2%) scale(1.075) rotate(-3deg);
   }
 }
+/* Hearts sit at the top right of each tile, so the button keeps to the bottom left corner. */
+.to-top.ui-back-to-top {
+  inset-inline: max(16px, env(safe-area-inset-left)) auto;
+  inset-block-end: max(16px, env(safe-area-inset-bottom));
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: var(--border);
+  background: white;
+  color: hsl(var(--ink));
+  box-shadow: 0 5px 15px #33211a14;
+}
+.to-top.ui-back-to-top:hover {
+  background: white;
+  border-color: hsl(var(--ink));
+}
+.to-top .ui-icon {
+  --ui-icon-size: 20px;
+}
 #empty,
 #empty-saved {
   text-align: center;
@@ -174,4 +193,84 @@
 #empty-saved p {
   margin-bottom: 20px;
   color: hsl(var(--ink-muted));
+}
+.discover {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: -10px 0 16px;
+  color: hsl(var(--brand));
+}
+.discover .ui-button,
+.discover summary,
+.discover a {
+  color: inherit;
+  font: 700 0.91rem var(--ui-font);
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.discover details {
+  position: relative;
+}
+.discover nav {
+  display: grid;
+  position: absolute;
+  top: 100%;
+  background: white;
+  border: var(--border);
+  border-radius: 18px;
+  z-index: 3;
+  box-shadow: 0 8px 22px #23173814;
+  min-width: 155px;
+  padding: 6px;
+}
+.discover a:hover,
+.discover a[aria-current],
+.discover [aria-pressed="true"] {
+  background: #eee8ff;
+  border-radius: 20px;
+}
+.discover [hidden] {
+  display: none;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.emoji-shortcuts {
+  display: flex;
+  border: 0;
+  padding: 2px;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 10px 0 0;
+}
+.emoji.ui-button {
+  --ui-button-radius: 50%;
+  flex: 0 0 clamp(32px, 9.25vw, 40px);
+  height: 40px;
+  font-size: 1.2rem;
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+.emoji.ui-button:hover {
+  border-color: #dfddd8;
+}
+.emoji.ui-button[aria-pressed="true"] {
+  background: #eee8ff;
+  border-color: hsl(var(--ink));
+}
+.emoji.ui-button:focus-visible {
+  outline: 2px solid hsl(var(--ink));
+  outline-offset: 1px;
+}
+.emoji-shortcuts [hidden] {
+  display: none;
 }

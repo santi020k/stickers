@@ -1,0 +1,20 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "agentGuidance": false,
+  "cacheMaxAge": "7d",
+  "cacheMaxSize": "250MB",
+  "globalEnv": ["CI", "QUALITY_TASK_RUNTIME"],
+  "tasks": {
+    "test:source": {
+      "outputs": []
+    },
+    "test:e2e": {
+      "cache": false,
+      "passThroughEnv": ["CHROME_PATH"]
+    },
+    "build": {
+      "cache": false,
+      "passThroughEnv": ["PROD", "PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID", "QUALITY_JOB_BUDGET"]
+    }
+  }
+}

@@ -1,44 +1,60 @@
 ---
+import BackToTop from '@santi020k/lumen-astro/components/BackToTop'
 import Button from '@santi020k/lumen-astro/components/Button'
 import ButtonLink from '@santi020k/lumen-astro/components/ButtonLink'
+import Collapsible from '@santi020k/lumen-astro/components/Collapsible'
 import Dialog from '@santi020k/lumen-astro/components/Dialog'
 import DialogClose from '@santi020k/lumen-astro/components/DialogClose'
 import Icon from '@santi020k/lumen-astro/components/Icon'
 import Image from '@santi020k/lumen-astro/components/Image'
 import Link from '@santi020k/lumen-astro/components/Link'
 import SkipLink from '@santi020k/lumen-astro/components/SkipLink'
+import UIPrimitives from '@santi020k/lumen-astro/runtime'
 import { getRouteManifestImage, getRouteManifestRoute, parseRouteManifest } from '@santi020k/og'
 import MetadataHead from '@santi020k/og/astro/head'
 import { breadcrumbSchema, composeJsonLd, serializeJsonLd, webPageSchema } from '@santi020k/og/schema'
 import rawManifest from '../../public/og/manifest.json'
 import { home, type Locale, type Pack, packs, packUrl, route } from '../lib/catalog'
+import { appearsIn, type Character, characterPath } from '../lib/characters'
 import { copy } from '../lib/copy'
+import { groupFilter, groups, stickerCount } from '../lib/groups'
+import { packUpdate } from '../lib/updates'
 import { Artwork, Gallery, Guide, InstallLink, Preview } from './index'
 import '../styles'
 
 interface Props {
   lang: Locale
+  character?: Character
   pack?: Pack
 }
-const { lang, pack } = Astro.props
+const { lang, pack, character } = Astro.props
+const path = (locale: Locale) => character ? characterPath(locale, character) : route(locale, pack)
+const name = character?.name ?? pack?.name
 const t = copy[lang]
+const update = pack && packUpdate(pack)
+// Every pack with a sticker on the character page, such as La manada for the dogs.
+const characterPacks = character
+  ? packs.filter(set => set.stickers.some(item => appearsIn(character, set.id, item.id)))
+  : []
 const site = { siteName: 'Stickers by Santi020k', siteUrl: Astro.site ?? Astro.url.origin }
 const manifest = parseRouteManifest(rawManifest)
 // Both home pages share the original card. Each pack page has its own.
-const cardPath = pack ? route(lang, pack) : '/'
+const cardPath = name ? path(lang) : '/'
 const card = getRouteManifestRoute(manifest, cardPath)
 const image = getRouteManifestImage(manifest, cardPath)
 if (!card?.alt || !image?.url) throw new Error(`Missing social image for ${cardPath}. Run pnpm run generate:og.`)
+const description = pack ? `${pack[lang]} ${pack.stickers.length} stickers ${t.forWhatsApp}.` : t.description
+const title = character ? `${character.name} · ${t.characters}` : name
 const page = {
-  title: pack ? `${pack.name} · ${t.title}` : `${t.title} ${t.forWhatsApp}`,
-  description: pack ? `${pack[lang]} ${pack.stickers.length} stickers ${t.forWhatsApp}.` : t.description,
-  pathname: route(lang, pack),
+  title: title ? `${title} · ${t.title}` : `${t.title} ${t.forWhatsApp}`,
+  description: character ? `${character.name} · ${t.characters} · ${t.description}` : description,
+  pathname: path(lang),
   locale: lang === 'es' ? 'es_CO' : 'en_US',
   alternateLocales: [lang === 'es' ? 'en_US' : 'es_CO'],
   alternates: [
-    { language: 'es', href: route('es', pack) },
-    { language: 'en', href: route('en', pack) },
-    { language: 'x-default', href: route('es', pack) }
+    { language: 'es', href: path('es') },
+    { language: 'en', href: path('en') },
+    { language: 'x-default', href: path('es') }
   ],
   image: { alt: card.alt, url: image.url, width: image.width, height: image.height }
 }
@@ -50,10 +66,10 @@ const schema = webPageSchema({
   url: new URL(page.pathname, site.siteUrl),
   image: new URL(image.url, site.siteUrl)
 })
-const breadcrumbs = pack
+const breadcrumbs = name
   ? breadcrumbSchema([
       { name: t.title, url: new URL(home(lang), site.siteUrl) },
-      { name: pack.name, url: new URL(page.pathname, site.siteUrl) }
+      { name, url: new URL(page.pathname, site.siteUrl) }
     ])
   : undefined
 const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
@@ -67,6 +83,7 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
     <MetadataHead {page} {site} />
     <meta name="theme-color" content="#faf9f6" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href={`${home(lang)}manifest.webmanifest`} />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline type="application/ld+json" set:html={serializeJsonLd(composeJsonLd(schema, breadcrumbs))} />
   </head>
@@ -93,7 +110,7 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
             {(['es', 'en'] as const).map(locale => (
               <li>
                 <a
-                  href={route(locale, pack)}
+                  href={path(locale)}
                   hreflang={locale}
                   lang={locale}
                   aria-label={locale === 'en' ? 'English' : 'Español'}
@@ -108,7 +125,21 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
       </div>
     </header>
     <main id="main" class="shell">
-      {pack ? (
+      {character && (
+        <section class="detail">
+          <a class="back" href={home(lang)}><Icon name="arrow-left" />{t.allPacks}</a>
+          <h1>{character.name}</h1>
+          <div class="actions">
+            {characterPacks.map(set => (
+              <ButtonLink class="primary" href={packUrl(set)} download={`${set.id}.wastickers`}>
+                <Icon name="download" />
+                {t.download} · {set.name}
+              </ButtonLink>
+            ))}
+          </div>
+        </section>
+      )}
+      {pack && (
         <section class="detail">
           <a class="back" href={home(lang)}>
             <Icon name="arrow-left" />
@@ -121,7 +152,16 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
                 {pack.project} <span>·</span> {pack.stickers.length} stickers
               </p>
               <h1>{pack.name}</h1>
-              <p>{pack[lang]}</p>
+              <p>{pack[lang]}{pack.deprecated && <strong> {t.retiredPack}</strong>}</p>
+              {update && (
+                <div class="pack-update">
+                  {update.stickers.length === pack.stickers.length ? t.released : t.updated}{' '}
+                  <time datetime={update.date}>
+                    {new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(update.date))}
+                  </time>
+                  {update.stickers.length < pack.stickers.length && ` · +${update.stickers.length} ${update.stickers.length === 1 ? 'sticker' : 'stickers'}`}
+                </div>
+              )}
               <div class="actions">
                 <InstallLink lang={lang} pack={pack} />
                 <ButtonLink class="primary" href={packUrl(pack)} download={`${pack.id}.wastickers`}>
@@ -144,7 +184,8 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
             </div>
           )}
         </section>
-      ) : (
+      )}
+      {!pack && !character && (
         <section class="featured" aria-labelledby="featured-title">
           <div class="section-row">
             <h1 id="featured-title">
@@ -173,50 +214,81 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
               </svg>
               {t.featured}
             </span>
-            <div class="pack-controls interactive">
-              <Button id="packs-prev" aria-controls="packs" aria-label={t.previousPacks} variant="outline" size="icon">
-                <Icon name="chevron-left" />
-              </Button>
-              <Button id="packs-next" aria-controls="packs" aria-label={t.nextPacks} variant="outline" size="icon">
-                <Icon name="chevron-right" />
-              </Button>
-            </div>
           </div>
-          <div class="packs" id="packs">
-            {packs.map((set, index) => (
-              <article class:list={['pack', set.color]}>
-                <a class="pack-link" aria-label={`${t.open} · ${set.name}`} href={route(lang, set)}>
-                  <Artwork
-                    pack={set}
-                    sizes="(max-width: 720px) 136px, (max-width: 950px) 14vw, (max-width: 1180px) 11vw, 96px"
-                    loading={index < 5 ? 'eager' : 'lazy'}
-                  />
-                  <div class="summary">
-                    <h2>{set.name}</h2>
-                    <p>
-                      {set.project} <span>·</span> {set.stickers.length} stickers
-                    </p>
+          <!-- Each group opens without scripts and keeps the original pack cards, links and downloads. -->
+          <div class="groups" id="packs">
+            {groups.map(group => {
+              const [lead] = group.packs
+              const total = stickerCount(group)
+              return (
+                <details
+                  id={groupFilter(group)}
+                  class:list={['group', lead?.color, { retired: group.retired }]}
+                  name="pack-groups"
+                  data-group={groupFilter(group)}
+                  data-label={group[lang]}
+                >
+                  <summary>
+                    {lead && !group.retired && (
+                      <Artwork
+                        pack={lead}
+                        tag="span"
+                        sizes="(max-width: 720px) 20vw, (max-width: 1180px) 14vw, 80px"
+                      />
+                    )}
+                    <span class="group-summary">
+                      <span class="group-name">{group[lang]}</span>
+                      <span class="group-meta">
+                        {t.groupPacks.replace('{count}', String(group.packs.length))} <span>·</span> {total} stickers
+                      </span>
+                    </span>
+                  </summary>
+                  <div class="group-body">
+                    {group.retired && <p class="group-note">{t.groupRetired}</p>}
+                    <Button class="show-group interactive" variant="outline" data-show={groupFilter(group)} aria-controls="gallery">
+                      <Icon name="layout-grid" />
+                      {t.groupShow.replace('{count}', String(total))}
+                    </Button>
+                    <div class="packs">
+                      {group.packs.map(set => (
+                        <article class:list={['pack', set.color]}>
+                          <a class="pack-link" aria-label={`${t.open} · ${set.name}`} href={route(lang, set)}>
+                            <Artwork
+                              pack={set}
+                              sizes="(max-width: 720px) 136px, (max-width: 1180px) 12vw, 96px"
+                              loading="lazy"
+                            />
+                            <div class="summary">
+                              <h2>{set.name}</h2>
+                              <p>
+                                {set.project} <span>·</span> {set.stickers.length} stickers
+                              </p>
+                            </div>
+                          </a>
+                          <div class="pack-actions">
+                            <InstallLink lang={lang} pack={set} card />
+                            <ButtonLink
+                              class="round"
+                              variant="unstyled"
+                              ariaLabel={`${t.download} · ${set.name}`}
+                              title={`${t.download} · ${set.name}`}
+                              href={packUrl(set)}
+                              download={`${set.id}.wastickers`}
+                            >
+                              <Icon name="download" size="lg" />
+                            </ButtonLink>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
                   </div>
-                </a>
-                <div class="pack-actions">
-                  <InstallLink lang={lang} pack={set} card />
-                  <ButtonLink
-                    class="round"
-                    variant="unstyled"
-                    ariaLabel={`${t.download} · ${set.name}`}
-                    title={`${t.download} · ${set.name}`}
-                    href={packUrl(set)}
-                    download={`${set.id}.wastickers`}
-                  >
-                    <Icon name="download" size="lg" />
-                  </ButtonLink>
-                </div>
-              </article>
-            ))}
+                </details>
+              )
+            })}
           </div>
         </section>
       )}
-      <Gallery lang={lang} pack={pack} />
+      <Gallery character={character} lang={lang} pack={pack} />
       <section id="guide">
         <Guide lang={lang} pack={pack} />
       </section>
@@ -236,7 +308,29 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
           El Culto <Icon name="arrow-up-right" />
         </Link>
       </div>
+      <div class="shell">
+        <Collapsible id="install-app" class="trust" icon="plus">
+          <summary>{lang === 'es' ? 'Agregar la galería a la pantalla de inicio' : 'Add the gallery to your home screen'}</summary>
+          <p>{lang === 'es'
+            ? 'En el menú del navegador, elegí «Instalar aplicación» o «Agregar a la pantalla de inicio». En Safari, abrí primero el menú Compartir.'
+            : 'Open the browser menu and choose “Install app” or “Add to Home Screen”. In Safari, open the Share menu first.'}</p>
+        </Collapsible>
+      </div>
+      <div class="shell">
+        <Collapsible id="trust" class="trust" icon="plus">
+          <summary>{t.trustTitle}</summary>
+          <ul>
+            <li>{t.trustUse}</li>
+            <li>{t.trustFavorites}</li>
+            <li>{analyticsToken ? t.trustAnalytics : t.trustNoAnalytics}</li>
+            <li>{t.trustRemoval}</li>
+          </ul>
+        </Collapsible>
+      </div>
     </footer>
+    <BackToTop class="to-top" revealAfter={800} focusTarget="#main" aria-label={t.backToTop} title={t.backToTop}>
+      <Icon name="arrow-up" />
+    </BackToTop>
     <Preview lang={lang} />
     <Dialog id="install" closedby="any" aria-labelledby="guide-title">
       <form method="dialog">
@@ -245,6 +339,7 @@ const analyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_ID
         </DialogClose>
       </form>
     </Dialog>
+    <UIPrimitives />
     <script>
       import '../lib/interactions'
     </script>
