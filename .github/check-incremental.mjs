@@ -26,11 +26,11 @@ for (const workflow of ['ci', 'lighthouse']) {
   const path = `.github/workflows/${workflow}.yml`
   const source = readFileSync(path, 'utf8')
   const title = source.match(/^run-name: (.+)$/mu)?.[1]
-  const workflowName = workflow === 'ci' ? 'CI' : 'Lighthouse'
-  assert.ok(
-    title?.includes(
-      `format('${workflowName} · PR {0} · base {1}', github.event.pull_request.number, github.event.pull_request.base.sha)`
-    ),
+  // The run title prefix is the human-readable label each workflow shows in the Actions list.
+  const workflowName = workflow === 'ci' ? 'Check Stickers' : 'Measure website performance'
+  assert.equal(
+    title,
+    `\${{ github.event_name == 'pull_request' && format('${workflowName} · PR {0} · base {1}', github.event.pull_request.number, github.event.pull_request.base.sha) || '${workflowName}' }}`,
     path
   )
   const display = `${workflowName} · PR 7 · base ${base}`
