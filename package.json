@@ -58,12 +58,12 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",
-    "@fontsource-variable/bricolage-grotesque": "^6.0.1",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
     "@fontsource-variable/caveat": "^6.0.1",
-    "@fontsource-variable/dm-sans": "^6.0.0",
+    "@fontsource-variable/dm-sans": "^6.0.1",
     "@santi020k/lumen-astro": "7.2.0",
     "@santi020k/lumen-core": "7.2.0",
-    "astro": "7.5.3",
+    "astro": "7.5.4",
     "fflate": "^0.8.4"
   },
   "devDependencies": {
@@ -75,7 +75,7 @@
     "@santi020k/og": "2.0.1",
     "@santi020k/pawl": "1.2.0",
     "@santi020k/pawl-policy": "1.2.0",
-    "@santi020k/quality": "5.1.0",
+    "@santi020k/quality": "5.2.0",
     "@santi020k/tilde": "1.1.0",
     "@types/node": "^22.20.8",
     "chrome-launcher": "1.2.3",
@@ -83,7 +83,7 @@
     "lighthouse": "13.9.1",
     "lint-staged": "17.7.1",
     "sharp": "0.35.6",
-    "turbo": "2.11.17",
+    "turbo": "2.11.18",
     "typescript": "6.0.3",
     "typescript-7": "npm:typescript@7.1.2",
     "vite": "8.4.6",
