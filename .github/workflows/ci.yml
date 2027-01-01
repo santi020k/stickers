@@ -36,7 +36,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+        uses: santi020k/quality/actions/setup-pnpm@0208a18d1c9c6fb01dcde37236b95e6468c95e11 # v5.2.0
         with:
           cache-save: default-branch
           node-version-file: ".node-version"
@@ -58,7 +58,7 @@ jobs:
         run: pnpm exec quality stack check
 
       - name: Run mandatory graph checks
-        uses: santi020k/quality/actions/impact-jobs@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+        uses: santi020k/quality/actions/impact-jobs@0208a18d1c9c6fb01dcde37236b95e6468c95e11 # v5.2.0
         with:
           command: run
           nodes: ${{ toJSON(fromJSON(needs.plan.outputs.nodes).checks) }}
@@ -84,7 +84,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+        uses: santi020k/quality/actions/setup-pnpm@0208a18d1c9c6fb01dcde37236b95e6468c95e11 # v5.2.0
         with:
           cache-save: default-branch
           node-version-file: ".node-version"
@@ -111,7 +111,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up pnpm workspace
-        uses: santi020k/quality/actions/setup-pnpm@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+        uses: santi020k/quality/actions/setup-pnpm@0208a18d1c9c6fb01dcde37236b95e6468c95e11 # v5.2.0
         env:
           PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/ms-playwright
         with:
@@ -119,7 +119,7 @@ jobs:
           node-version-file: ".node-version"
           playwright-browsers: ${{ matrix.browser }}
       - name: Build and test the selected browser
-        uses: santi020k/quality/actions/impact-jobs@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+        uses: santi020k/quality/actions/impact-jobs@0208a18d1c9c6fb01dcde37236b95e6468c95e11 # v5.2.0
         env:
           PLAYWRIGHT_PROJECT: ${{ matrix.project }}
         with:
@@ -145,7 +145,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Set up Quality
-        uses: santi020k/quality/actions/setup-quality@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+        uses: santi020k/quality/actions/setup-quality@0208a18d1c9c6fb01dcde37236b95e6468c95e11 # v5.2.0
       - name: Test CI and Lighthouse plans offline
         run: node .github/check-incremental.mjs
       - name: Validate pull request title
@@ -157,7 +157,7 @@ jobs:
 
       - name: Select checks and verify earlier results
         id: select
-        uses: santi020k/quality/actions/incremental-ci@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+        uses: santi020k/quality/actions/incremental-ci@0208a18d1c9c6fb01dcde37236b95e6468c95e11 # v5.2.0
       - name: Record impact plan
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -178,7 +178,7 @@ jobs:
           fi
       - name: Select affected jobs
         id: impact
-        uses: santi020k/quality/actions/impact-jobs@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+        uses: santi020k/quality/actions/impact-jobs@0208a18d1c9c6fb01dcde37236b95e6468c95e11 # v5.2.0
         with:
           command: select
           plan: ${{ runner.temp }}/quality-impact-plan.json
@@ -198,7 +198,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Verify all required checks
-        uses: santi020k/quality/actions/incremental-ci@beb2498b9d447eb992ceb3f96f4f919037ec32e9 # v5.1.0
+        uses: santi020k/quality/actions/incremental-ci@0208a18d1c9c6fb01dcde37236b95e6468c95e11 # v5.2.0
         with:
           command: gate
           needs: ${{ toJSON(needs) }}
